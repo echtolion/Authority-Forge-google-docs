@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #333333;
+        color: #ffffff;
+        margin: 0;
+        padding: 20px;
+      }
+
+      h2 {
+        color: #ffb612;
+      }
+
+      .input-field {
+        margin-bottom: 10px;
+      }
+
+      label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 5px;
+      }
+
+      input[type="text"] {
+        width: 100%;
+        padding: 5px; 
+        border-radius: 3px; 
+        border: none; 
+        background-color: #555555; 
+        color: #ffffff;
+      }
+
+      .created-by a {
+        color: white;
+      }
+
+      .light-mode .created-by a {
+        color: black;
+      }
+
+      button {
+        background-color: #4CAF50; 
+        color: white; 
+        padding: 10px; 
+        border-radius: 3px; 
+        border: none; 
+        cursor: pointer;
+      }
+      
+      button:hover {
+        background-color: #45a049;  
+      }
+
+      .mode-buttons {
+        margin-top: 20px;  
+        display: flex;
+        justify-content: center;
+      }
+
+      .mode-buttons button:last-child {
+        margin-left: 20px;
+      }
+      
+      .center-button {
+        display: flex;
+        justify-content: center;
+      }
+
+      .created-by {
+        margin-top: 20px;
+        text-align: center;
+        color: #ffb612;
+      }
+
+      .created-by a {
+        color: white;
+      }
+
+      .light-mode .created-by a {
+        color: black;
+      }
+
+      .dark-mode .created-by {
+        color: #ffffff;
+      }
+    </style>
+    <script>
+      function toggleLightMode() {
+        document.body.classList.add("light-mode");
+        document.body.style.backgroundColor = "#f2f2f2";
+        document.body.style.color = "#000000";
+        var inputs = document.getElementsByTagName("input");
+        for (var i = 0; i < inputs.length; i++) {
+            inputs[i].style.backgroundColor = "#ffffff";
+            inputs[i].style.color = "#000000";
+        }
+        var buttons = document.getElementsByTagName("button");
+        for (var i = 0; i < buttons.length; i++) {
+            buttons[i].style.backgroundColor = "#4CAF50";
+            buttons[i].style.color = "white";
+        }
+        
+        var createdByTextElement = document.querySelector(".created-by");
+        createdByTextElement.classList.add("light-mode");
+      }
+
+      function toggleDarkMode() {
+        document.body.classList.remove("light-mode");
+        document.body.style.backgroundColor = "#333333";
+        document.body.style.color = "#ffffff";
+        var inputs = document.getElementsByTagName("input");
+        for (var i = 0; i < inputs.length; i++) {
+            inputs[i].style.backgroundColor = "#555555";
+            inputs[i].style.color = "#ffffff";
+        }
+        var buttons = document.getElementsByTagName("button");
+        for (var i = 0; i < buttons.length; i++) {
+            buttons[i].style.backgroundColor = "#4CAF50";
+            buttons[i].style.color = "white";
+        }
+        
+        var createdByTextElement = document.querySelector(".created-by");
+        createdByTextElement.classList.add("dark-mode");
+      }
+    </script>
+  </head>
+  <body>
+    <h2>YouTube Video Idea for Unique Features & Compare Competitor</h2>
+
+    <div class="input-field">
+      <label for="language">Language:</label>
+      <input type="text" id="language" name="language" placeholder="Enter the language here">
+    </div>
+
+    <div class="input-field">
+      <label for="tone">Tone of Voice:</label>
+      <input type="text" id="tone" name="tone" placeholder="Enter the tone of voice here">
+    </div>
+
+    <div class="input-field">
+      <label for="audience">Audience:</label>
+      <input type="text" id="audience" name="audience" placeholder="Enter the target audience here">
+    </div>
+
+    <div class="input-field">
+      <label for="product">Product:</label>
+      <input type="text" id="product" name="product" placeholder="Enter the product here">
+    </div>
+
+    <div class="input-field">
+      <label for="uniqueness">Uniqueness:</label>
+      <input type="text" id="uniqueness" name="uniqueness" placeholder="Enter the uniqueness here">
+    </div>
+
+    <div class="input-field">
+      <label for="competitor1">Main Competitor:</label>
+      <input type="text" id="competitor1" name="competitor1" placeholder="Enter the main competitor here">
+    </div>
+
+    <div class="input-field">
+      <label for="competitorbenefit1">Competitor Benefit 1:</label>
+      <input type="text" id="competitorbenefit1" name="competitorbenefit1" placeholder="Enter competitor benefit 1 here">
+    </div>
+
+    <div class="input-field">
+      <label for="competitorbenefit2">Competitor Benefit 2:</label>
+      <input type="text" id="competitorbenefit2" name="competitorbenefit2" placeholder="Enter competitor benefit 2 here">
+    </div>
+
+    <div class="input-field">
+      <label for="intent">Intent:</label>
+      <input type="text" id="intent" name="intent" placeholder="Enter the intent here">
+    </div>
+
+    <div class="input-field">
+      <label for="number">Number of Video Ideas:</label>
+      <input type="number" id="number" name="number" placeholder="Enter the number of video ideas">
+    </div>
+
+    <div class="center-button">
+      <button onclick="generateYoutubeuniquefeaturesPrompt()">Generate Video Ideas</button>
+    </div>
+
+    <div class="mode-buttons">
+      <button onclick="toggleLightMode()">Light Mode</button>
+      <button onclick="toggleDarkMode()">Dark Mode</button>
+    </div>
+
+    <div class="created-by light-mode">
+      Created by Shane Brunson |
+      <a href="https://authority-forge.com">Authority-forge.com</a>
+    </div>
+
+        <div>
+          <ol style="padding-top: 1em; color: #ffb612;">
+            <li style="padding-bottom: 1em;"><b>Language:</b> Specifies the language for the video idea.</li>
+            <li style="padding-bottom: 1em;"><b>Tone of Voice:</b> Specifies the desired tone of voice for the video.</li>
+            <li style="padding-bottom: 1em;"><b>Audience:</b> Specifies the target audience for the video.</li>
+            <li style="padding-bottom: 1em;"><b>Product:</b> Refers to the product or service being showcased in the video.</li>
+            <li style="padding-bottom: 1em;"><b>Uniqueness:</b> Describes the unique features and benefits of the product.</li>
+            <li style="padding-bottom: 1em;"><b>Main Competitor:</b> Refers to the main competitor in the industry.</li>
+            <li style="padding-bottom: 1em;"><b>Competitor Benefit 1:</b> Represents one of the benefits offered by the main competitor.</li>
+            <li style="padding-bottom: 1em;"><b>Competitor Benefit 2:</b> Represents another benefit offered by the main competitor.</li>
+            <li style="padding-bottom: 1em;"><b>Intent:</b> Describes the purpose or objective of the video.</li>
+            <li style="padding-bottom: 1em;"><b>Number of Video Ideas:</b> Specifies the desired number of video ideas to be generated.</li>
+          </ol>
+        </div>
+
+    <script>
+      function generateYoutubeuniquefeaturesPrompt() {
+        var language = document.getElementById("language").value;
+        var tone = document.getElementById("tone").value;
+        var audience = document.getElementById("audience").value;
+        var product = document.getElementById("product").value;
+        var uniqueness = document.getElementById("uniqueness").value;
+        var competitor1 = document.getElementById("competitor1").value;
+        var competitorbenefit1 = document.getElementById("competitorbenefit1").value;
+        var competitorbenefit2 = document.getElementById("competitorbenefit2").value;
+        var intent = document.getElementById("intent").value;
+        var number = document.getElementById("number").value;
+
+        google.script.run.generateYoutubeuniquefeaturesPrompt(
+          language,
+          tone,
+          audience,
+          product,
+          uniqueness,
+          competitor1,
+          competitorbenefit1,
+          competitorbenefit2,
+          intent,
+          number
+        );
+      }
+    </script>
+  </body>
+</html>

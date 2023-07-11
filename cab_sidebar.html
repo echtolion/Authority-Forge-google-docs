@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #333333;
+        color: #ffffff;
+        margin: 0;
+        padding: 20px;
+      }
+
+      h2 {
+        color: #ffb612;
+      }
+
+      .input-field {
+        margin-bottom: 10px;
+      }
+
+      label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 5px;
+      }
+
+      input[type="text"] {
+          width:100%;
+          padding :5px; 
+          border-radius :3px; 
+          border:none; 
+          background-color:#555555; 
+          color:#ffffff;
+      }
+
+      button {
+          background-color:#4CAF50; 
+          color:white; 
+          padding :10px; 
+          border-radius :3px; 
+          border:none; 
+          cursor:pointer;
+      }
+
+      button:hover {
+         background-color:#45a049;  
+      }
+
+      .mode-buttons {
+         margin-top: 20px;  
+         display:flex;
+         justify-content:center;
+      }
+
+      .mode-buttons button:last-child {
+        margin-left: 20px; /* Add margin-left for spacing */
+      }
+      
+      .center-button {
+        display: flex;
+        justify-content: center;
+      }
+
+      .created-by {
+        margin-top: 20px;
+        text-align: center;
+        color: #ffb612; /* Set the color to yellow */
+      }
+
+      .created-by a {
+        color: white; /* Set the color to white */
+      }
+
+      .light-mode .created-by a {
+        color: black; /* Set the color to black in light mode */
+      }
+
+      .dark-mode .created-by a {
+        color: white; /* Set the color to white in dark mode */
+      }
+    </style>
+    <script>
+      function toggleLightMode() {
+          document.body.classList.add("light-mode");
+          document.body.style.backgroundColor = "#f2f2f2";
+          document.body.style.color = "#000000";
+          var inputs = document.getElementsByTagName("input");
+          for (var i = 0; i < inputs.length; i++) {
+              inputs[i].style.backgroundColor = "#ffffff";
+              inputs[i].style.color = "#000000";
+          }
+          var buttons = document.getElementsByTagName("button");
+          for (var i = 0; i < buttons.length; i++) {
+              buttons[i].style.backgroundColor = "#4CAF50";
+              buttons[i].style.color = "white";
+          }
+      }
+
+      function toggleDarkMode() {
+          document.body.classList.remove("light-mode");
+          document.body.style.backgroundColor = "#333333";
+          document.body.style.color = "#ffffff";
+          var inputs = document.getElementsByTagName("input");
+          for (var i = 0; i < inputs.length; i++) {
+              inputs[i].style.backgroundColor = "#555555";
+              inputs[i].style.color = "#ffffff";
+          }
+          var buttons = document.getElementsByTagName("button");
+          for (var i = 0; i < buttons.length; i++) {
+              buttons[i].style.backgroundColor = "#4CAF50";
+              buttons[i].style.color = "white";
+          }
+          
+          var createdByTextElement= document.querySelector(".created-by");
+          createdByTextElement.classList.add("dark-mode");
+      }
+    </script>
+  </head>
+  
+  <body>
+    <h2>CAB Prompt Generator</h2>
+
+    <div class="input-field">
+      <label for="role">Role:</label>
+      <input type="text" id="role" name="role">
+    </div>
+
+    <div class="input-field">
+      <label for="language">Language:</label>
+      <input type="text" id="language" name="language">
+    </div>
+
+    <div class="input-field">
+      <label for="product">Product:</label>
+      <input type="text" id="product" name="product">
+    </div>
+
+    <div class="input-field">
+      <label for="tone">Tone:</label>
+      <input type="text" id="tone" name="tone">
+    </div>
+
+    <div class="input-field">
+      <label for="message">Brand Message:</label>
+      <input type="text" id="message" name="message">
+    </div>
+
+    <div class="input-field">
+      <label for="benefits">Benefits:</label> 
+      <input type="text" id="benefits" name="benefits">
+    </div>
+
+    <div class="input-field">
+      <label for="buyer">Buyer:</label> 
+      <input type="text" id="buyer" name="buyer">
+    </div>
+
+    <div class="center-button">
+      <button onclick="generateCabPrompt()">Generate Prompt</button>
+    </div>
+
+    <!-- Add mode buttons and image -->
+    <div class="mode-buttons">
+      <button onclick="toggleLightMode()">Light Mode</button>
+      <button onclick="toggleDarkMode()">Dark Mode</button>
+    </div>
+
+    <!-- Add Created by Shane Brunson Authority forge AI -->
+    <div class="created-by light-mode">
+      Created by Shane Brunson |
+      <a href="#">Authority-forge.com</a>
+    </div>
+        <div>
+          <ol style="padding-top: 1em; color: #FFB612;">
+            <li style="padding-bottom: 1em;"><b>Role:</b> Represents the role of the expert who is writing the sales copy.</li>
+            <li style="padding-bottom: 1em;"><b>Language:</b> Specifies the language supported by ChatGPT.</li>
+            <li style="padding-bottom: 1em;"><b>Tone:</b> Describes the tone or emotional quality that should be conveyed in the copy.</li>
+            <li style="padding-bottom: 1em;"><b>Keyword:</b> Refers to the primary keyword or topic around which the copy should be centered.</li>
+            <li style="padding-bottom: 1em;"><b>Action:</b> Specifies the desired action that the reader should be prompted to take.</li>
+            <li style="padding-bottom: 1em;"><b>Problem:</b> Describes a common problem or challenge that the target audience faces.</li>
+            <li style="padding-bottom: 1em;"><b>Target Audience:</b> Represents the specific group of people or audience for whom the sales copy is intended.</li>
+            <li style="padding-bottom: 1em;"><b>Benefits 1:</b> Refers to the first benefit that the service or product offers to the audience.</li>
+            <li style="padding-bottom: 1em;"><b>Benefits 2:</b> Represents the second benefit that the service or product offers to the audience.</li>
+            <li style="padding-bottom: 1em;"><b>Advantage 1:</b> Specifies the first unique advantage or selling point of the product or service being promoted.</li>
+            <li style="padding-bottom: 1em;"><b>Advantage 2:</b> Represents the second unique advantage or selling point of the product or service being promoted.</li>
+            <li style="padding-bottom: 1em;"><b>Advantage 3:</b> Describes the third unique advantage or selling point of the product or service being promoted.</li>
+          </ol>
+        </div>
+    <script>
+      // Generate the prompt on button click
+      function generateCabPrompt() {
+        // Get the values from the input fields
+        var role = document.getElementById("role").value;
+        var language = document.getElementById("language").value;
+        var product = document.getElementById("product").value;
+        var tone = document.getElementById("tone").value;
+        var message = document.getElementById("message").value;
+        var benefits = document.getElementById("benefits").value;
+        var buyer = document.getElementById("buyer").value;
+
+        // Call the server-side function with the input values
+        google.script.run.generateCabPrompt(role, language, product, tone, message, benefits, buyer);
+      }
+    </script>
+  </body>
+</html>

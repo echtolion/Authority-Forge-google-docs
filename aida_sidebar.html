@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #333333;
+        color: #ffffff;
+        margin: 0;
+        padding: 20px;
+      }
+
+      h2 {
+        color: #ffb612;
+      }
+
+      .input-field {
+        margin-bottom: 10px;
+      }
+
+      label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 5px;
+      }
+
+      input[type="text"] {
+          width:100%;
+          padding :5px; 
+          border-radius :3px; 
+          border:none; 
+          background-color:#555555; 
+          color:#ffffff;
+
+/* Light Mode */
+background-color:#ffffff; 
+color:#000000;
+
+/* Dark Mode */
+background-color:#555555; 
+color:#ffffff;
+
+}
+
+button {
+    background-color:#4CAF50; 
+    color:white; 
+    padding :10px; 
+    border-radius :3px; 
+    border:none; 
+    cursor:pointer;
+
+/* Light Mode */
+background-color:#4CAF50; 
+color:white;
+
+/* Dark Mode */
+background-color:#4CAF50; 
+color:white;
+
+}
+.light-mode ol {
+    color: #000000;
+  }
+button:hover {
+   background-color:#45a049;  
+}
+
+.mode-buttons {
+     margin-top: 20px;  
+     display:flex;
+     justify-content:center;
+}
+
+.mode-buttons button:last-child {
+  margin-left: 20px; /* Add margin-left for spacing */
+}
+      
+.center-button {
+  display: flex;
+  justify-content: center;
+}
+
+.created-by {
+  margin-top: 20px;
+  text-align: center;
+  color: #ffb612; /* Set the color to yellow */
+}
+
+.created-by a {
+  color: white; /* Set the color to white */
+}
+
+.light-mode .created-by a {
+  color: black; /* Set the color to black in light mode */
+}
+
+.dark-mode .created-by a {
+  color: white; /* Set the color to white in dark mode */
+}
+    </style>
+ <script>
+      function toggleLightMode() {
+          document.body.classList.add("light-mode");
+          document.body.style.backgroundColor = "#f2f2f2";
+          document.body.style.color = "#000000";
+          var inputs = document.getElementsByTagName("input");
+          for (var i = 0; i < inputs.length; i++) {
+              inputs[i].style.backgroundColor = "#ffffff";
+              inputs[i].style.color = "#000000";
+          }
+          var buttons = document.getElementsByTagName("button");
+          for (var i = 0; i < buttons.length; i++) {
+              buttons[i].style.backgroundColor = "#4CAF50";
+              buttons[i].style.color = "white";
+          }
+      }
+
+      function toggleDarkMode() {
+          document.body.classList.remove("light-mode");
+          document.body.style.backgroundColor = "#333333";
+          document.body.style.color = "#ffffff";
+          var inputs = document.getElementsByTagName("input");
+          for (var i = 0; i < inputs.length; i++) {
+              inputs[i].style.backgroundColor = "#555555";
+              inputs[i].style.color = "#ffffff";
+          }
+          var buttons = document.getElementsByTagName("button");
+          for (var i = 0; i < buttons.length; i++) {
+              buttons[i].style.backgroundColor = "#4CAF50";
+              buttons[i].style.color = "white";
+          }
+          
+           var createdByTextElement= document.querySelector(".created-by");
+           createdByTextElement.classList.add("dark-mode");
+      }
+
+      // Generate the prompt on button click
+      function generateAidaPrompt() {
+        // Get the values from the input fields
+        var role = document.getElementById("role").value;
+        var product = document.getElementById("product").value;
+        var language = document.getElementById("language").value;
+        var type = document.getElementById("type").value;
+        var tone = document.getElementById("tone").value;
+        var benefit1 = document.getElementById("benefit1").value;
+        var benefit2 = document.getElementById("benefit2").value;
+        var benefit3 = document.getElementById("benefit3").value;
+        var brand = document.getElementById("brand").value;
+
+        // Call the server-side function with the input values
+        google.script.run.generateAidaPrompt(role, product, language, type, tone, benefit1, benefit2, benefit3, brand);
+      }
+    </script>
+  </head>
+  
+  <body>
+    <h2>AIDA Prompt Generator</h2>
+
+    <div class="input-field">
+      <label for="role">Role:</label>
+      <input type="text" id="role" name="role">
+    </div>
+
+    <div class="input-field">
+      <label for="product">Product:</label>
+      <input type="text" id="product" name="product">
+    </div>
+
+    <div class="input-field">
+      <label for="language">Language:</label>
+      <input type="text" id="language" name="language">
+    </div>
+
+    <div class="input-field">
+      <label for="type">Type:</label>
+      <input type="text" id="type" name="type">
+    </div>
+
+    <div class="input-field">
+      <label for="tone">Tone:</label>
+      <input type="text" id="tone" name= "tone">
+    </div>
+
+    <div class= "input-field">
+      <label for= "benefit1">Benefit 1:</label>
+      <input type= "text" id= "benefit1" name= "benefit1">
+    </div>
+
+    <div class= "input-field">
+      <label for= "benefit2">Benefit 2:</label>
+      <input type= "text" id= "benefit2" name= "benefit2">
+    </div>
+
+    <div class="input-field">
+      <label for="benefit3">Benefit 3:</label>
+      <input type="text" id="benefit3" name="benefit3">
+    </div>
+
+    <div class="input-field">
+      <label for="brand">Brand:</label>
+      <input type="text" id="brand" name="brand">
+    </div>
+
+    <!-- Add more input fields for other parameters -->
+
+    <div class="center-button">
+        <button onclick="generateAidaPrompt()">Generate Prompt</button>
+      </div>
+
+      <!-- Add mode buttons and image -->
+      <div class="mode-buttons">
+        <button onclick="toggleLightMode()">Light Mode</button>
+        <button onclick="toggleDarkMode()">Dark Mode</button>
+      </div>
+
+      <!-- Add Created by Shane Brunson Authority forge AI -->
+     <div class="created-by light-mode">
+      Created by Shane Brunson |
+      <a href="https://authority-forge.com">Authority-forge.com</a>
+     </div>
+      <div>
+        <h3>Tips:</h3>
+        <ol style="padding-top: 1em; color: #ffb612;">
+          <li style="padding-bottom: 1em;"><strong>Role:</strong> What role the writer should take on. Example: digital marketeer.</li>
+          <li style="padding-bottom: 1em;"><strong>Product/Service:</strong> You describe your product or service, example: Landscaping company.</li>
+          <li style="padding-bottom: 1em;"><strong>Language:</strong> You can set the language to any supported language for ChatGPT.</li>
+          <li style="padding-bottom: 1em;"><strong>Type:</strong> You can set the format type, example: Landing Page.</li>
+          <li style="padding-bottom: 1em;"><strong>Tone:</strong> You can set the tone of the writer, example: Professional And Stern.</li>
+          <li style="padding-bottom: 1em;"><strong>Benefits:</strong> You can describe the benefits of your service or product here.</li>
+          <li style="padding-bottom: 1em;"><strong>Brand:</strong> Name of company or brand here.</li>
+        </ol>
+      </div>
+  </body>
+</html>

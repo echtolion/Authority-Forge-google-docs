@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #333333;
+        color: #ffffff;
+        margin: 0;
+        padding: 20px;
+      }
+
+      h2 {
+        color: #ffb612;
+      }
+
+      .input-field {
+        margin-bottom: 10px;
+      }
+
+      label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 5px;
+      }
+
+      input[type="text"] {
+          width:100%;
+          padding :5px; 
+          border-radius :3px; 
+          border:none; 
+          background-color:#555555; 
+          color:#ffffff;
+
+/* Light Mode */
+background-color:#ffffff; 
+color:#000000;
+
+/* Dark Mode */
+background-color:#555555; 
+color:#ffffff;
+
+}
+.created-by a {
+  color: white;
+}
+
+.light-mode .created-by a {
+  color: black;
+}
+button {
+  background-color:#4CAF50; 
+  color:white; 
+  padding :10px; 
+  border-radius :3px; 
+  border:none; 
+  cursor:pointer;
+
+/* Light Mode */
+background-color:#4CAF50; 
+color:white;
+
+/* Dark Mode */
+background-color:#4CAF50; 
+color:white;
+
+}
+
+button:hover {
+  background-color:#45a049;  
+}
+
+.mode-buttons {
+  margin-top: 20px;  
+  display:flex;
+  justify-content:center;
+}
+
+.mode-buttons button:last-child {
+  margin-left: 20px; /* Add margin-left for spacing */
+}
+      
+.center-button {
+  display: flex;
+  justify-content: center;
+}
+
+.created-by {
+  margin-top: 20px;
+  text-align: center;
+  color: #ffb612; /* Set the color to yellow */
+}
+
+.created-by a {
+  color: white; /* Set the color to white */
+}
+
+.light-mode .created-by a {
+  color: black; /* Set the color to black in light mode */
+}
+
+.dark-mode .created-by {
+  color: #ffffff;
+}
+    </style>
+    <script>
+      function toggleLightMode() {
+        document.body.classList.add("light-mode");
+        document.body.style.backgroundColor = "#f2f2f2";
+        document.body.style.color = "#000000";
+        var inputs = document.getElementsByTagName("input");
+        for (var i = 0; i < inputs.length; i++) {
+            inputs[i].style.backgroundColor = "#ffffff";
+            inputs[i].style.color = "#000000";
+        }
+        var buttons = document.getElementsByTagName("button");
+        for (var i = 0; i < buttons.length; i++) {
+            buttons[i].style.backgroundColor = "#4CAF50";
+            buttons[i].style.color = "white";
+        }
+        
+        var createdByTextElement = document.querySelector(".created-by");
+        createdByTextElement.classList.add("light-mode");
+      }
+
+      function toggleDarkMode() {
+        document.body.classList.remove("light-mode");
+        document.body.style.backgroundColor = "#333333";
+        document.body.style.color = "#ffffff";
+        var inputs = document.getElementsByTagName("input");
+        for (var i = 0; i < inputs.length; i++) {
+            inputs[i].style.backgroundColor = "#555555";
+            inputs[i].style.color = "#ffffff";
+        }
+        var buttons = document.getElementsByTagName("button");
+        for (var i = 0; i < buttons.length; i++) {
+            buttons[i].style.backgroundColor = "#4CAF50";
+            buttons[i].style.color = "white";
+        }
+        
+        var createdByTextElement = document.querySelector(".created-by");
+        createdByTextElement.classList.add("dark-mode");
+      }
+    </script>
+  </head>
+
+  <body>
+    <h2>BAB Prompt Generator</h2>
+
+    <div class="input-field">
+      <label for="role">Role:</label>
+      <input type="text" id="role" name="role" placeholder="Enter the role here">
+    </div>
+
+    <div class="input-field">
+      <label for="language">Language:</label>
+      <input type="text" id="language" name="language" placeholder="Enter the language here">
+    </div>
+
+    <div class="input-field">
+      <label for="keyword">Keyword:</label>
+      <input type="text" id="keyword" name="keyword" placeholder="Enter the keyword here">
+    </div>
+
+    <div class="input-field">
+      <label for="challenge">Challenge:</label>
+      <input type="text" id="challenge" name="challenge" placeholder="Enter the challenge here">
+    </div>
+
+    <div class="input-field">
+      <label for="product">Product:</label>
+      <input type="text" id="product" name="product" placeholder="Enter the product here">
+    </div>
+
+    <div class="input-field">
+      <label for="benefits1">Benefits 1:</label>
+      <input type="text" id="benefits1" name="benefits1" placeholder="Enter the first benefit here">
+    </div>
+
+    <div class="input-field">
+      <label for="benefits2">Benefits 2:</label>
+      <input type="text" id="benefits2" name="benefits2" placeholder="Enter the second benefit here">
+    </div>
+
+    <div class="input-field">
+      <label for="benefits3">Benefits 3:</label>
+      <input type="text" id="benefits3" name="benefits3" placeholder="Enter the third benefit here">
+    </div>
+
+    <div class="input-field">
+      <label for="solution">Solution:</label>
+      <input type="text" id="solution" name="solution" placeholder="Enter the solution here">
+    </div>
+
+    <!-- Add more input fields if needed -->
+
+    <div class="center-button">
+      <button onclick="generateBabPrompt()">Generate Prompt</button>
+    </div>
+
+    <!-- Add mode buttons and image -->
+    <div class="mode-buttons">
+      <button onclick="toggleLightMode()">Light Mode</button>
+      <button onclick="toggleDarkMode()">Dark Mode</button>
+    </div>
+
+    <!-- Add Created by Shane Brunson Authority forge AI -->
+    <div class="created-by light-mode">
+      Created by Shane Brunson |
+      <a href="https://authority-forge.com">Authority-forge.com</a>
+        <div>
+          <ol style="padding-top: 1em;">
+            <li style="padding-bottom: 1em;"><b>Role:</b> Represents the role of the expert who is writing the article.</li>
+            <li style="padding-bottom: 1em;"><b>Language:</b> Specifies the language in which the article should be written.</li>
+            <li style="padding-bottom: 1em;"><b>Keyword:</b> Refers to the primary keyword or topic around which the article should be centered.</li>
+            <li style="padding-bottom: 1em;"><b>Challenge:</b> Describes a common challenge or problem that the target audience faces.</li>
+            <li style="padding-bottom: 1em;"><b>Product:</b> Represents the product or solution that the article is promoting.</li>
+            <li style="padding-bottom: 1em;"><b>Benefits 1, 2, 3:</b> Refers to the benefits that the product or solution offers to the audience.</li>
+            <li style="padding-bottom: 1em;"><b>Solution:</b> Describes the solution that the product or service provides to the audience.</li>
+          </ol>
+        </div>
+  <script>
+  // Generate the prompt on button click
+  function generateBabPrompt() {
+    // Get the values from the input fields
+    var role = document.getElementById("role").value;
+    var language = document.getElementById("language").value;
+    var keyword = document.getElementById("keyword").value;
+    var challenge = document.getElementById("challenge").value;
+    var product = document.getElementById("product").value;
+    var benefits1 = document.getElementById("benefits1").value;
+    var benefits2 = document.getElementById("benefits2").value;
+    var benefits3 = document.getElementById("benefits3").value;
+    var solution = document.getElementById("solution").value;
+
+    // Call the server-side function with the input values
+    google.script.run.generateBabPrompt(
+      role,
+      language,
+      keyword,
+      challenge,
+      product,
+      benefits1,
+      benefits2,
+      benefits3,
+      solution
+    );
+  }
+</script>
+  </body>
+</html>

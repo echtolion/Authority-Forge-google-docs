@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #333333;
+        color: #ffffff;
+        margin: 0;
+        padding: 20px;
+      }
+
+      h2 {
+        color: #ffb612;
+      }
+
+      .input-field {
+        margin-bottom: 10px;
+      }
+
+      label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 5px;
+      }
+
+      input[type="text"] {
+        width: 100%;
+        padding: 5px; 
+        border-radius: 3px; 
+        border: none; 
+        background-color: #555555; 
+        color: #ffffff;
+      }
+
+      .created-by a {
+        color: white;
+      }
+
+      .light-mode .created-by a {
+        color: black;
+      }
+
+      button {
+        background-color: #4CAF50; 
+        color: white; 
+        padding: 10px; 
+        border-radius: 3px; 
+        border: none; 
+        cursor: pointer;
+      }
+      
+      button:hover {
+        background-color: #45a049;  
+      }
+
+      .mode-buttons {
+        margin-top: 20px;  
+        display: flex;
+        justify-content: center;
+      }
+
+      .mode-buttons button:last-child {
+        margin-left: 20px;
+      }
+      
+      .center-button {
+        display: flex;
+        justify-content: center;
+      }
+
+      .created-by {
+        margin-top: 20px;
+        text-align: center;
+        color: #ffb612;
+      }
+
+      .created-by a {
+        color: white;
+      }
+
+      .light-mode .created-by a {
+        color: black;
+      }
+
+      .dark-mode .created-by {
+        color: #ffffff;
+      }
+    </style>
+    <script>
+      function toggleLightMode() {
+        document.body.classList.add("light-mode");
+        document.body.style.backgroundColor = "#f2f2f2";
+        document.body.style.color = "#000000";
+        var inputs = document.getElementsByTagName("input");
+        for (var i = 0; i < inputs.length; i++) {
+            inputs[i].style.backgroundColor = "#ffffff";
+            inputs[i].style.color = "#000000";
+        }
+        var buttons = document.getElementsByTagName("button");
+        for (var i = 0; i < buttons.length; i++) {
+            buttons[i].style.backgroundColor = "#4CAF50";
+            buttons[i].style.color = "white";
+        }
+        
+        var createdByTextElement = document.querySelector(".created-by");
+        createdByTextElement.classList.add("light-mode");
+      }
+
+      function toggleDarkMode() {
+        document.body.classList.remove("light-mode");
+        document.body.style.backgroundColor = "#333333";
+        document.body.style.color = "#ffffff";
+        var inputs = document.getElementsByTagName("input");
+        for (var i = 0; i < inputs.length; i++) {
+            inputs[i].style.backgroundColor = "#555555";
+            inputs[i].style.color = "#ffffff";
+        }
+        var buttons = document.getElementsByTagName("button");
+        for (var i = 0; i < buttons.length; i++) {
+            buttons[i].style.backgroundColor = "#4CAF50";
+            buttons[i].style.color = "white";
+        }
+        
+        var createdByTextElement = document.querySelector(".created-by");
+        createdByTextElement.classList.add("dark-mode");
+      }
+    </script>
+  </head>
+  <body>
+    <h2>Generate YouTube Video Ideas - Overcome Objective</h2>
+
+    <div class="input-field">
+      <label for="language">Language:</label>
+      <input type="text" id="language" name="language" placeholder="Enter the language here">
+    </div>
+
+    <div class="input-field">
+      <label for="tone">Tone of Voice:</label>
+      <input type="text" id="tone" name="tone" placeholder="Enter the tone of voice here">
+    </div>
+
+    <div class="input-field">
+      <label for="audience">Audience:</label>
+      <input type="text" id="audience" name="audience" placeholder="Enter the target audience here">
+    </div>
+
+    <div class="input-field">
+      <label for="product">Product:</label>
+      <input type="text" id="product" name="product" placeholder="Enter the product here">
+    </div>
+
+    <div class="input-field">
+      <label for="objection1">Objection 1:</label>
+      <input type="text" id="objection1" name="objection1" placeholder="Enter the first objection here">
+    </div>
+
+    <div class="input-field">
+      <label for="objection2">Objection 2:</label>
+      <input type="text" id="objection2" name="objection2" placeholder="Enter the second objection here">
+    </div>
+
+    <div class="input-field">
+      <label for="concern1">Concern 1:</label>
+      <input type="text" id="concern1" name="concern1" placeholder="Enter the first concern here">
+    </div>
+
+    <div class="input-field">
+      <label for="concern2">Concern 2:</label>
+      <input type="text" id="concern2" name="concern2" placeholder="Enter the second concern here">
+    </div>
+
+    <div class="input-field">
+      <label for="overcome1">Overcome 1:</label>
+      <input type="text" id="overcome1" name="overcome1" placeholder="Enter how to overcome the first concern here">
+    </div>
+
+    <div class="input-field">
+      <label for="overcome2">Overcome 2:</label>
+      <input type="text" id="overcome2" name="overcome2" placeholder="Enter how to overcome the second concern here">
+    </div>
+
+    <div class="input-field">
+      <label for="number">Number of Video Ideas:</label>
+      <input type="text" id="number" name="number" placeholder="Enter the number of video ideas here">
+    </div>
+
+    <div class="center-button">
+      <button onclick="generateYoutubeovercomeobjectivePrompt()">Generate Video Ideas</button>
+    </div>
+
+    <div class="mode-buttons">
+      <button onclick="toggleLightMode()">Light Mode</button>
+      <button onclick="toggleDarkMode()">Dark Mode</button>
+    </div>
+
+    <div class="created-by light-mode">
+      Created by Shane Brunson |
+      <a href="https://authority-forge.com">Authority-forge.com</a>
+    </div>
+
+    <div>
+      <ol style="padding-top: 1em; color: #ffb612;">
+        <li style="padding-bottom: 1em;"><b>Language:</b> Specifies the language for the video ideas.</li>
+        <li style="padding-bottom: 1em;"><b>Tone of Voice:</b> Specifies the desired tone for the video ideas.</li>
+        <li style="padding-bottom: 1em;"><b>Audience:</b> Specifies the target audience for the video ideas.</li>
+        <li style="padding-bottom: 1em;"><b>Product:</b> Specifies the product or topic of the videos.</li>
+        <li style="padding-bottom: 1em;"><b>Objection 1:</b> Specifies the first objection to overcome.</li>
+        <li style="padding-bottom: 1em;"><b>Objection 2:</b> Specifies the second objection to overcome.</li>
+        <li style="padding-bottom: 1em;"><b>Concern 1:</b> Specifies the first concern to address.</li>
+        <li style="padding-bottom: 1em;"><b>Concern 2:</b> Specifies the second concern to address.</li>
+        <li style="padding-bottom: 1em;"><b>Overcome 1:</b> Specifies how to overcome the first concern.</li>
+        <li style="padding-bottom: 1em;"><b>Overcome 2:</b> Specifies how to overcome the second concern.</li>
+        <li style="padding-bottom: 1em;"><b>Number of Video Ideas:</b> Specifies the desired number of video ideas to generate.</li>
+      </ol>
+    </div>
+    <script>
+      function generateYoutubeovercomeobjectivePrompt() {
+        var language = document.getElementById("language").value;
+        var tone = document.getElementById("tone").value;
+        var audience = document.getElementById("audience").value;
+        var product = document.getElementById("product").value;
+        var objection1 = document.getElementById("objection1").value;
+        var objection2 = document.getElementById("objection2").value;
+        var concern1 = document.getElementById("concern1").value;
+        var concern2 = document.getElementById("concern2").value;
+        var overcome1 = document.getElementById("overcome1").value;
+        var overcome2 = document.getElementById("overcome2").value;
+        var number = document.getElementById("number").value;
+
+        google.script.run.generateYoutubeovercomeobjectivePrompt(
+          language,
+          tone,
+          audience,
+          product,
+          objection1,
+          objection2,
+          concern1,
+          concern2,
+          overcome1,
+          overcome2,
+          number
+        );
+      }
+    </script>
+  </body>
+</html>

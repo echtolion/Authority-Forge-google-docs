@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style>
+      .input-field {
+        margin-bottom: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Enter API Key</h2>
+    <div class="input-field">
+      <label for="api_key">API Key:</label>
+      <input type="text" id="api_key" name="api_key">
+    </div>
+    <button onclick="saveApiKey()">Save API Key</button>
+
+    <script>
+      function saveApiKey() {
+        var apiKey = document.getElementById("api_key").value;
+        google.script.run.saveApiKey(apiKey);
+        google.script.host.close();
+      }
+    </script>
+  </body>
+</html>

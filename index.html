@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Authorization Required</h2>
+    <p>Please click the button below to authorize the script:</p>
+    <button onclick="authorize()">Authorize</button>
+
+    <script>
+      function authorize() {
+        google.script.run.authCallback();
+        google.script.host.close(); // Close the sidebar after authorization
+      }
+    </script>
+         <form id="authorizationForm" action="javascript:authorize()">
+       <input type="hidden" name="state" value="<?= stateToken ?>">
+       <!-- Other form elements -->
+       <button type="submit">Authorize</button>
+     </form>
+  </body>
+</html>
