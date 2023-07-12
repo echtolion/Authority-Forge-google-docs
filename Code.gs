@@ -125,17 +125,23 @@ function getStripeProductID(email) {
     var response = UrlFetchApp.fetch(url, options);
     var data = JSON.parse(response.getContentText());
     
+    Logger.log("Customer API Response: " + JSON.stringify(data)); // Log the response content
+    
     if (data && data.data && data.data.length > 0) {
       var customerId = data.data[0].id;
       var subscriptionUrl = 'https://api.stripe.com/v1/subscriptions?customer=' + customerId;
       var subscriptionResponse = UrlFetchApp.fetch(subscriptionUrl, options);
       var subscriptionData = JSON.parse(subscriptionResponse.getContentText());
+      
+      Logger.log("Subscription API Response: " + JSON.stringify(subscriptionData)); // Log the response content
 
       if (subscriptionData && subscriptionData.data && subscriptionData.data.length > 0) {
         var productId = subscriptionData.data[0].plan.product;
         var productUrl = 'https://api.stripe.com/v1/products/' + productId;
         var productResponse = UrlFetchApp.fetch(productUrl, options);
         var productData = JSON.parse(productResponse.getContentText());
+        
+        Logger.log("Product API Response: " + JSON.stringify(productData)); // Log the response content
 
         if (productData && productData.id) {
           return productData.id;
