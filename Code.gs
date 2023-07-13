@@ -97,7 +97,9 @@ function authCallback(request) {
     createMenu(productId);
 
     // Close the OAuth window after successful authorization
-    return HtmlService.createHtmlOutput('<script>window.close();</script>');
+    google.script.host.close(); // Close the sidebar
+
+    return; // Exit the function
   } else {
     DocumentApp.getUi().alert('Authorization denied');
   }
@@ -4537,3 +4539,267 @@ function generateEmailmarketinggen(
   body.appendParagraph(generatedText);
 }
 //END PROMPT//
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// SHOW ACTIONABLE BLOG TITLES SIDEBAR //
+function showActionablelogtitlesSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('actionablelogtitles_sidebar.html')
+    .setTitle('ACTIONABLE BLOG TITLES');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// GENERATE ACTIONABLE BLOG TITLES //
+function generateActionableBlogTitles(keywords, topic) {
+  var prompt = "Generate 3 actionable blog titles for the topic '" + topic + "' using the keywords: " + keywords;
+
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content;
+
+  // Append the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+}
+//END PROMPT//
+
+// SHOW BLOG IDEAS SIDEBAR //
+function showBlogideasSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('blogideas_sidebar.html')
+    .setTitle('BLOG IDEAS');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// GENERATE BLOG IDEAS //
+function generateBlogIdeas(topic, wordCount) {
+  var prompt = "Generate " + wordCount + " blog ideas for the topic '" + topic + "'.";
+
+var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content;
+
+  // Append the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+}
+//END PROMPT//
+
+// FUNCTION FOR Call to Action Blog Titles
+function showCalltoactionblogtitlesSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('calltoactionblogtitles_sidebar')
+    .setTitle('Call to Action Blog Titles Prompt Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+function generateCalltoactionblogtitlesPrompt(language, tone, number) {
+  // Create a prompt for generating Call to Action blog titles
+  var prompt = "As a content writer, I need catchy and effective blog titles with a call to action. Writing in " + language + " and in a " + tone + " tone, generate " + number + " Call to Action blog titles.";
+
+  // Logic for generating prompt through OpenAI API
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content;
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+
+  // Append the generated text as a new paragraph
+  body.appendParagraph(generatedText);
+}
+
+// FUNCTION FOR Catchy Blog Titles
+function showCatchyblogtitlesSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('catchyblogtitles_sidebar')
+    .setTitle('Catchy Blog Titles Prompt Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+function generateCatchyblogtitlesPrompt(language, tone, number) {
+  // Create a prompt for generating catchy blog titles
+  var prompt = "As a content writer, I need catchy blog titles for my articles. Writing in " + language + " and in a " + tone + " tone, generate " + number + " catchy blog titles.";
+
+  // Logic for generating prompt through OpenAI API
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content;
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+
+  // Append the generated text as a new paragraph
+  body.appendParagraph(generatedText);
+}
+
