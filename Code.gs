@@ -40,17 +40,17 @@ function logout() {
   PropertiesService.getUserProperties().deleteProperty('userEmail');
   PropertiesService.getUserProperties().deleteProperty('userId');
   PropertiesService.getUserProperties().deleteProperty('productId');
-
+  
   // Get the authorization URL
   var authorizationUrl = oAuth2Service.getAuthorizationUrl();
-
+  
   // Create the sidebar content with the authorization URL
   var html = HtmlService.createHtmlOutput(
     '<h2>Authorization Required</h2>' +
     '<p>Please authorize the script by clicking the link below:</p>' +
     '<a href="' + authorizationUrl + '" target="_blank">Authorize</a>'
   );
-
+  
   // Show the sidebar with the authorization content
   DocumentApp.getUi().showSidebar(html);
 }
