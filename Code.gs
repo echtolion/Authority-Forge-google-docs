@@ -190,7 +190,8 @@ function createFreeMenu() {
     .addItem('Generate AAE Prompt', 'showAaeSidebar')
     .addItem('AIDA (Attention-Interest-Desire-Action)', 'showAidaSidebar')
     .addItem('BAB (Before-After-Bridge)', 'showBabSidebar')
-    .addItem('VAE (Value, Authority, Emotion)', 'showVaeSidebar');
+    .addItem('VAE (Value, Authority, Emotion)', 'showVaeSidebar')
+    .addItem("In Bound lead for B2B", "showInboundleadSidebar");
 
   return freeTierMenu;
 }
@@ -269,9 +270,13 @@ function createProMenu() {
         .addItem('Google My Business Posts', 'showGooglemybusinesstenpostsSidebar')
         .addItem('LinkedIn Hooks','showLinkedinhooksSidebar')
       )
-      .addSubMenu(ui.createMenu('Google')
+      .addSubMenu(ui.createMenu('LinkedIn')
         .addItem('LinkedIn Bio','showLinkedinbioSidebar')
         .addItem('LinkedIn Hashtag Maker','showHashtagmakerSidebar')
+      )
+      .addSubMenu(ui.createMenu('E-Mail & Phone Marketing')
+        .addItem("Cold Calling Phone Script For Service to Business", "showPhonescriptSidebar")
+        .addItem("In Bound lead for B2B", "showInboundleadSidebar")
       )
     );
 
@@ -4194,6 +4199,142 @@ function generateHashtagmaker(
   "Create a hashtags for:" +
    keyword1 + 
    "that are often used on social media platforms in a list format.";
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content;
+
+  // Append the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+}
+//END PROMPT//
+
+
+
+
+
+////////////////////// Start EMAIL and PHone ScripT Prompts /////////////////////
+
+
+// GENERATE PROMPT TO CREATE A PHONES Cold CALL SCRIPT//
+function showPhonescriptSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('phonescript_sidebar.html')
+    .setTitle('Phone Cold Sales Script');
+  DocumentApp.getUi().showSidebar(html);
+}
+// GENERATE PROMPT FOR PHONES SALES SCRIPT//
+function generateColdSalesScript(
+  language,
+  tone,
+  product,
+  prospect
+  ) {
+  // Create a prompt
+  var prompt = " Write in this language " +
+  language +
+  " in this tone of voice " + 
+  tone +
+  "acting as a professional salsman write a cold call phone script with yes and no questions for a service" +
+  product + "calling clients in business of" +
+  prospect +
+  "pain points and solutions.  Write the script in a friendly and consultative tone. Do not use high pressure sales tactics. Include natural conversational flow with detailed explanations and relate benefits back to the prospect's needs. Write the script in bullet points and paragraphs. Format it for the caller to be able to loosly follow, Supply a few responses for each yes/no the prospect might give. Give a few Possible Responses for each section of the script. remember this is a cold call script so we are calling the prospect."
+   ;
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content;
+
+  // Append the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+}
+//END PROMPT//
+
+
+
+
+
+
+
+
+
+
+// GENERATE PROMPT TO CREATE INBOUND PHONE LEAD SCRIPT//
+function showInboundleadSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('inboundlead_sidebar.html')
+    .setTitle('Phone Inbound Lead Script');
+  DocumentApp.getUi().showSidebar(html);
+}
+// GENERATE PROMPT FOR PHONES SALES SCRIPT//
+function generateInboundcallScript(
+  language,
+  tone,
+  product,
+  prospect
+  ) {
+  // Create a prompt
+  var prompt = " Write in this language " +
+  language +
+  " in this tone of voice " + 
+  tone +
+  "acting as a professional salsman create an inbound call phone script with yes and no questions for a service" +
+  product + "calling clients in business of" +
+  prospect +
+  "pain points and solutions.  Write the script in a friendly and consultative tone. Do not use high pressure sales tactics. Include natural conversational flow with detailed explanations and relate benefits back to the prospect's needs. Write the script in bullet points and paragraphs. Format it for the caller to be able to loosly follow, Supply a few responses for each yes/no the prospect might give. Give a few Possible yes and no Responses for each section of the script. Remember this is an inbound call"
+   ;
   var temperature = 0.6;
   var maxTokens = 2096;
 
