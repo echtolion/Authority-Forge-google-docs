@@ -1,11 +1,7 @@
-/// This function creates the drop-down menu with the given functions
-// It is run when the script is opened or when the script is refreshed
-
 function onInstall(e) {
   onOpen(e);
 }
 
-// Function called when the script is opened or refreshed
 function onOpen() {
   var oAuth2Service = getOAuth2Service();
   if (!oAuth2Service.hasAccess()) {
@@ -38,58 +34,6 @@ function onOpen() {
   }
 }
 
-// Log the product ID
-function logProductID(productId) {
-  console.log('Product ID: ' + productId);
-}
-
-// Store the product ID in Script Properties
-function storeProductID(productId) {
-  var scriptProperties = PropertiesService.getScriptProperties();
-  scriptProperties.setProperty('productId', productId);
-}
-
-// Retrieve the stored product ID from Script Properties
-function getStoredProductID() {
-  var scriptProperties = PropertiesService.getScriptProperties();
-  return scriptProperties.getProperty('productId');
-}
-
-function logProductID(productId) {
-  console.log('Product ID: ' + productId); // Log the product ID
-}
-
-function logProductID(productId) {
-  Logger.log('Product ID: ' + productId);
-}
-function createMenu(productId) {
-  var ui = DocumentApp.getUi();
-
-  // Determine the menu to display based on the product ID
-  var menuToShow;
-
-  if (productId === 'prod_OEnexj9dKiv2mT') {
-    menuToShow = createFreeMenu();
-  } else if (productId === 'prod_OEnfyQhPrL0SRW') {
-    menuToShow = createBasicMenu();
-  } else if (productId === 'prod_OEniGlGs94xzZF') {
-    menuToShow = createProMenu();
-  } else {
-    menuToShow = createFreeMenu(); // Default to free menu if no product ID found
-  }
-
-  // Display the menu
-  ui.createMenu('Authority Forge')
-    .addItem("Buy", "showPayPrompt")
-    .addItem("Enter API Key", "showApiKeyPrompt")
-    .addSubMenu(ui.createMenu('Authority Forge 3.5+')
-      .addSubMenu(menuToShow)
-    )
-    .addSeparator()
-    .addItem("Logout", "logout") // Add the logout option to the menu
-    .addToUi();
-}
-
 function logout() {
   var oAuth2Service = getOAuth2Service();
   oAuth2Service.reset();
@@ -111,50 +55,93 @@ function logout() {
   DocumentApp.getUi().showSidebar(html);
 }
 
+function getOAuth2Service() {
+  var scriptProperties = PropertiesService.getScriptProperties();
+  var clientSecret = scriptProperties.getProperty('client_secret');
+
+  return OAuth2.createService('google')
+    .setAuthorizationBaseUrl('https://accounts.google.com/o/oauth2/auth')
+    .setTokenUrl('https://accounts.google.com/o/oauth2/token')
+    .setClientId('117722112617-h7844dbt8e07p126ivcjf5p064cb1dj4.apps.googleusercontent.com')
+    .setClientSecret(clientSecret)
+    .setCallbackFunction('authCallback')
+    .setPropertyStore(PropertiesService.getUserProperties())
+    .setScope('https://www.googleapis.com/auth/drive')
+    .setParam('login_hint', Session.getEffectiveUser().getEmail())
+    .setParam('access_type', 'offline')
+    .setParam('prompt', 'consent');
+}
+
+function authCallback(request) {
+  var oAuth2Service = getOAuth2Service();
+  var isAuthorized = oAuth2Service.handleCallback(request);
+  if (isAuthorized) {
+    // Save the user's email and ID here for later reference
+    var userEmail = Session.getActiveUser().getEmail();
+    var userId = Session.getActiveUser().getUserLoginId();
+
+    // Store the user's email and ID as user properties
+    PropertiesService.getUserProperties().setProperty('userEmail', userEmail);
+    PropertiesService.getUserProperties().setProperty('userId', userId);
+
+    // Get the product ID for the user
+    var productId = getStripeProductID(userEmail);
+
+    // Log the product ID
+    logProductID(productId);
+
+    // Store the product ID in user properties
+    PropertiesService.getUserProperties().setProperty('productId', productId);
+
+    // Call the createMenu function with the product ID
+    createMenu(productId);
+
+    // Close the OAuth window after successful authorization
+    return HtmlService.createHtmlOutput('<script>window.close();</script>');
+  } else {
+    DocumentApp.getUi().alert('Authorization denied');
+  }
+}
+
 function getStripeProductID(email) {
-  var apiKey = 'sk_test_51MUWjqJ08n79l9Ykw7mFeIcjNaXQKdqC7xb6Mqxl0AWZj07uVwmUlShrK494RMMSCgqanzD6s3svZpyu3qA45JhO00slHdbAHC'; // Replace with your Stripe API key
+  var scriptProperties = PropertiesService.getScriptProperties();
+  var stripeApiKey = scriptProperties.getProperty('stripe_api_key');
 
   try {
     var url = 'https://api.stripe.com/v1/customers?email=' + email;
     var options = {
       method: 'GET',
       headers: {
-        Authorization: 'Bearer ' + apiKey
-      }
+        Authorization: 'Bearer ' + stripeApiKey,
+      },
     };
     var response = UrlFetchApp.fetch(url, options);
     var data = JSON.parse(response.getContentText());
-    
-    Logger.log("Customer API Response: " + JSON.stringify(data)); // Log the response content
-    
+
     if (data && data.data && data.data.length > 0) {
       var customerId = data.data[0].id;
-      var subscriptionUrl = 'https://api.stripe.com/v1/subscriptions?customer=' + customerId;
+      var subscriptionUrl =
+        'https://api.stripe.com/v1/subscriptions?customer=' + customerId;
       var subscriptionResponse = UrlFetchApp.fetch(subscriptionUrl, options);
       var subscriptionData = JSON.parse(subscriptionResponse.getContentText());
-      
-      Logger.log("Subscription API Response: " + JSON.stringify(subscriptionData)); // Log the response content
 
       if (subscriptionData && subscriptionData.data && subscriptionData.data.length > 0) {
         var productId = subscriptionData.data[0].plan.product;
         var productUrl = 'https://api.stripe.com/v1/products/' + productId;
         var productResponse = UrlFetchApp.fetch(productUrl, options);
         var productData = JSON.parse(productResponse.getContentText());
-        
-        Logger.log("Product API Response: " + JSON.stringify(productData)); // Log the response content
 
         if (productData && productData.id) {
           return productData.id;
         }
       }
     }
-    return 'free'; // Return default value if no product ID found
+    return 'free';
   } catch (error) {
-    Logger.log("Error getting Stripe product ID: " + error.message);
-    return 'free'; // Return default value in case of an error
+    console.log('Error getting Stripe product ID: ' + error.message);
+    return 'free';
   }
 }
-
 
 function storeProductID(productId) {
   PropertiesService.getUserProperties().setProperty('productId', productId);
@@ -164,15 +151,46 @@ function getStoredProductID() {
   return PropertiesService.getUserProperties().getProperty('productId');
 }
 
+function logProductID(productId) {
+  Logger.log('Product ID: ' + productId);
+}
+
+function createMenu(productId) {
+  var ui = DocumentApp.getUi();
+
+  // Determine the menu to display based on the product ID
+  var menuToShow;
+
+  if (productId === 'prod_OEnexj9dKiv2mT') {
+    menuToShow = createFreeMenu();
+  } else if (productId === 'prod_OEnfyQhPrL0SRW') {
+    menuToShow = createBasicMenu();
+  } else if (productId === 'prod_OEniGlGs94xzZF') {
+    menuToShow = createProMenu();
+  } else {
+    menuToShow = createFreeMenu();
+  }
+
+  // Display the menu
+  ui.createMenu('Authority Forge')
+    .addItem('Buy', 'showPayPrompt')
+    .addItem('Enter API Key', 'showApiKeyPrompt')
+    .addSubMenu(menuToShow)
+    .addSeparator()
+    .addItem('Logout', 'logout')
+    .addToUi();
+}
 
 function createFreeMenu() {
   var ui = DocumentApp.getUi();
 
   // Create the free tier menu
-  var freeTierMenu = ui.createMenu('Free Tier')
+  var freeTierMenu = ui
+    .createMenu('Free Tier')
     .addItem('Generate AAE Prompt', 'showAaeSidebar')
-    .addItem('AIDA (AIDA Attention-Interest-Desire-Action)', 'showAidaSidebar');
-    // Add other free tier items here
+    .addItem('AIDA (Attention-Interest-Desire-Action)', 'showAidaSidebar')
+    .addItem('BAB (Before-After-Bridge)', 'showBabSidebar')
+    .addItem('VAE (Value, Authority, Emotion)', 'showVaeSidebar');
 
   return freeTierMenu;
 }
@@ -181,10 +199,10 @@ function createBasicMenu() {
   var ui = DocumentApp.getUi();
 
   // Create the basic tier menu
-  var basicTierMenu = ui.createMenu('Basic Tier')
+  var basicTierMenu = ui
+    .createMenu('Basic Tier')
     .addItem('Generate Content For Persona', 'showContentPersonaSidebar')
     .addItem('Hook (Hook, Offer, Offer, Kicker)', 'showHookSidebar');
-    // Add other basic tier items here
 
   return basicTierMenu;
 }
@@ -194,9 +212,35 @@ function createProMenu() {
 
   // Create the pro tier menu
   var proTierMenu = ui.createMenu('Pro Tier')
-    .addItem('Generate A Advertising Plan around a Product,& Demographic', 'generateAdvertiserplan')
-    .addItem('Generate better CTR Titles', 'generateBetterctr');
-    // Add other pro tier items here
+    .addSubMenu(ui.createMenu('Copy Writing')
+      .addItem('AIDA (AIDA Attention-Interest-Desire-Action)', 'showAidaSidebar')
+      .addItem('ACCA (Attention-Comprehension-Conviction-Action)', 'showAccaSidebar')
+      .addItem('BAB (Before-After-Bridge)', 'showBabSidebar')
+      .addItem('CAB (Clarity, Arousal, Benefits)', 'showCabSidebar')
+      .addItem('C&A (Complication and Answer)', 'showCandaSidebar')
+      .addItem('CTA (Call to Action)', 'showCtaSidebar')
+      .addItem('DDDD (Direct, Differentiate, Dramatize, Demand)', 'showDdddSidebar')
+      .addItem('Danny Iny’s 6+1 Formula', 'showDannySidebar')
+      .addItem('FAB (Features-Advantages-Benefits)', 'showFabSidebar')
+      .addItem('FOG (Features, Objectives, Gains)', 'showFogSidebar')
+      .addItem('FSI (Feature, Solution, Impact)', 'showFsiSidebar')
+      .addItem('FPP (Features, Pictures, Price)', 'showFppSidebar')
+      .addItem('Hook (Hook, Offer, Offer, Kicker)', 'showHookSidebar')
+      .addItem('KISS (Keep It Simple, Stupid)', 'showKissSidebar')
+      .addItem('P2P (Personalize, Promise, Prove)', 'showP2pSidebar')
+      .addItem('PAPA (Promise, Agitate, Prove, Ask)', 'showPapaSidebar')
+      .addItem('P.A.S (Problem, Agitate, Solution)', 'showPasSidebar')
+      .addItem('PPP (Passion, Promise, Prove)', 'showPppSidebar')
+      .addItem('PPPP of Marketing for Product/Service', 'showPpppSidebar')
+      .addItem('SCORE (Simple, Concise, Outcome-driven, Relevant and Emotional)', 'showScoreSidebar')
+      .addItem('SLAP (Stop, Look, Act, Purchase)', 'showSlapSidebar')
+      .addItem('SSS (Star-Story-Solution)', 'showStarstorysolutionSidebar')
+      .addItem('SOP (String of Pearls)', 'showStringofpearlsSidebar')
+      .addItem('SW (So What?)', 'showSowhatSidebar')
+      .addItem('USP (Unique Selling Proposition)', 'showUspSidebar')
+      .addItem('VAE (Value, Authority, Emotion)', 'showVaeSidebar')
+      .addItem('WIIFM (What’s In It For Me)', 'showWiifmSidebar')
+      .addItem('YAN (You, Action, Now)', 'showYanSidebar'));
 
   return proTierMenu;
 }
