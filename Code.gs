@@ -191,7 +191,7 @@ function createFreeMenu() {
     .addItem('AIDA (Attention-Interest-Desire-Action)', 'showAidaSidebar')
     .addItem('BAB (Before-After-Bridge)', 'showBabSidebar')
     .addItem('VAE (Value, Authority, Emotion)', 'showVaeSidebar')
-    .addItem("In Bound lead for B2B", "showInboundleadSidebar");
+    .addItem('E-Mail Marketing Product/Service Gen', 'showEmailmarketinggenSidebar');
 
   return freeTierMenu;
 }
@@ -277,6 +277,7 @@ function createProMenu() {
       .addSubMenu(ui.createMenu('E-Mail & Phone Marketing')
         .addItem("Cold Calling Phone Script For Service to Business", "showPhonescriptSidebar")
         .addItem("In Bound lead for B2B", "showInboundleadSidebar")
+        .addItem('E-Mail Marketing Product/Service Gen', 'ShowEmailmarketinggenSidebar')
       )
     );
 
@@ -4334,6 +4335,66 @@ function generateInboundcallScript(
   product + "calling clients in business of" +
   prospect +
   "pain points and solutions.  Write the script in a friendly and consultative tone. Do not use high pressure sales tactics. Include natural conversational flow with detailed explanations and relate benefits back to the prospect's needs. Write the script in bullet points and paragraphs. Format it for the caller to be able to loosly follow, Supply a few responses for each yes/no the prospect might give. Give a few Possible yes and no Responses for each section of the script. Remember this is an inbound call"
+   ;
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content;
+
+  // Append the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+}
+//END PROMPT//
+
+// GENERATE PROMPT FOR E-MAIL MARKETING PRODUCT OR SERVICE //
+function showEmailmarketinggenSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('emailmarketinggen_sidebar.html')
+    .setTitle('E-MAIL MARKETING PRODUCT OR SERVICE');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+function generateEmailmarketinggen(
+  language,
+  tone,
+  product,
+  description
+  ) {
+  // Create a prompt
+  var prompt = " Write in this language " +
+  language +
+  " in this tone of voice " + 
+  tone +
+  "Acting as a marketing professional, write an email that promotes this " +
+   product +
+  ", Description:" +
+   description;
    ;
   var temperature = 0.6;
   var maxTokens = 2096;
