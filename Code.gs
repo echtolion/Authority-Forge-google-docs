@@ -50,35 +50,27 @@ var FirebaseConfig = (function() {
 })();
 
 function fetchAndActivateRemoteConfig() {
-  return new Promise(function(resolve, reject) {
-    var apiUrl = 'https://firebaseremoteconfig.googleapis.com/v1/projects/' + firebaseConfig.projectId + '/remoteConfig';
+  var apiUrl = 'https://firebaseremoteconfig.googleapis.com/v1/projects/' + firebaseConfig.projectId + '/remoteConfig';
 
-    var options = {
-      method: 'GET',
-      headers: {
-        Authorization: 'Bearer ' + getAccessToken(),
-      },
+  var options = {
+    method: 'GET',
+    headers: {
+      Authorization: 'Bearer ' + getAccessToken(),
+    },
+  };
+
+  var response = UrlFetchApp.fetch(apiUrl, options);
+  if (response.getResponseCode() === 200) {
+    var data = JSON.parse(response.getContentText());
+    var parameters = data.parameters || {};
+    firebaseConfig = {
+      projectId: data.projectId,
+      client_secret: parameters.client_secret?.defaultValue?.value || '',
+      stripe_api_key: parameters.stripe_api_key?.defaultValue?.value || '',
     };
-
-    UrlFetchApp.fetch(apiUrl, options)
-      .then(function(response) {
-        if (response.getResponseCode() === 200) {
-          var data = JSON.parse(response.getContentText());
-          var parameters = data.parameters || {};
-          firebaseConfig = {
-            projectId: data.projectId,
-            client_secret: parameters.client_secret?.defaultValue?.value || '',
-            stripe_api_key: parameters.stripe_api_key?.defaultValue?.value || '',
-          };
-          resolve();
-        } else {
-          reject(new Error('Error fetching remote config: ' + response.getResponseCode()));
-        }
-      })
-      .catch(function(error) {
-        reject(error);
-      });
-  });
+  } else {
+    throw new Error('Error fetching remote config: ' + response.getResponseCode());
+  }
 }
 
 
