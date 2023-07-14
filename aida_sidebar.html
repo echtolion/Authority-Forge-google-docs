@@ -148,9 +148,8 @@ button:hover {
         var benefit2 = document.getElementById("benefit2").value;
         var benefit3 = document.getElementById("benefit3").value;
         var brand = document.getElementById("brand").value;
-
         // Call the server-side function with the input values
-        google.script.run.generateAidaPrompt(role, product, language, type, tone, benefit1, benefit2, benefit3, brand);
+        google.script.run.generateAidaPrompt(role, product, language, type, tone, benefit1, benefit2, benefit3, brand, temperature, maxTokens);
       }
     </script>
   </head>
@@ -203,11 +202,21 @@ button:hover {
       <input type="text" id="brand" name="brand">
     </div>
 
+    <div class="input-field">
+      <label for="brand">Temperature:</label>
+      <input type="text" id="temperature" name="temperature">
+    </div>
+
+    <div class="input-field">
+      <label for="brand">Max Tokens:</label>
+      <input type="text" id="maxTokens" name="maxTokens">
+    </div>
+
     <!-- Add more input fields for other parameters -->
 
     <div class="center-button">
-        <button onclick="generateAidaPrompt()">Generate Prompt</button>
-      </div>
+      <button onclick="generateAidaPrompt()">Generate Prompt</button>
+    </div>
 
       <!-- Add mode buttons and image -->
       <div class="mode-buttons">
@@ -230,6 +239,8 @@ button:hover {
           <li style="padding-bottom: 1em;"><strong>Tone:</strong> You can set the tone of the writer, example: Professional And Stern.</li>
           <li style="padding-bottom: 1em;"><strong>Benefits:</strong> You can describe the benefits of your service or product here.</li>
           <li style="padding-bottom: 1em;"><strong>Brand:</strong> Name of company or brand here.</li>
+          <li style="padding-bottom: 1em;"><strong>Model Temperature:</strong> 0.0 to 1.</li>
+          <li style="padding-bottom: 1em;"><strong>Max Tokens:</strong> 2096 max on 3.5</li>
         </ol>
       </div>
   </body>

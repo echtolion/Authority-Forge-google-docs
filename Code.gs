@@ -234,7 +234,7 @@ function createProMenu() {
   // Create the pro tier menu
   var proTierMenu = ui.createMenu('Pro Tier')
     .addSubMenu(ui.createMenu('Copy Writing')
-      .addItem('AIDA (AIDA Attention-Interest-Desire-Action)', 'showAidaSidebar')
+      //.addItem('AIDA (AIDA Attention-Interest-Desire-Action)', 'showAidaSidebar')
       .addItem('ACCA (Attention-Comprehension-Conviction-Action)', 'showAccaSidebar')
       .addItem('BAB (Before-After-Bridge)', 'showBabSidebar')
       .addItem('CAB (Clarity, Arousal, Benefits)', 'showCabSidebar')
@@ -570,11 +570,10 @@ function showAidaSidebar() {
   DocumentApp.getUi().showSidebar(html);
 }
 
-// FUNCTION FOR AIDA Attention-Interest-Desire-Action
-function generateAidaPrompt(role, product, language, type, tone, benefit1, benefit2,benefit3, brand) {
+function generateAidaPrompt(role, product, language, type, tone, benefit1, benefit2, benefit3, brand,) {
   // Create a prompt using the provided parameters
-  var prompt = "As a " + role + ", I want you to create marketing copy for " + product + " using the AIDA framework. AIDA stands for Attention, Interest, Desire, and Action. Please provide compelling content for each element. include a call to action at the end, do not metion AIDA framework or that you are a" + role +". Writing in this language" + language +" create a" + type + "for" + product + "in this" + tone + "Grab attention with a strong headline,Generate interest with a compelling introduction, reate desire with a clear benefit statement, the benefits are " + benefit1 + benefit2 + benefit3 + "then finish with a strong call to action for " + product + brand + "make sure to use strong verbs and action words.";
-  
+  var prompt = "As a " + role + ", I want you to create marketing copy for " + product + " using the AIDA framework. AIDA stands for Attention, Interest, Desire, and Action. Please provide compelling content for each element. include a call to action at the end, do not mention the AIDA framework or that you are a " + role + ". Writing in this language " + language + ", create a " + type + " for " + product + " in this " + tone + ". Grab attention with a strong headline, generate interest with a compelling introduction, relate desire with a clear benefit statement. The benefits are " + benefit1 + ", " + benefit2 + ", and " + benefit3 + ". Then finish with a strong call to action for " + product + " from " + brand + ". Make sure to use strong verbs and action words.";
+
   var temperature = 0.6;
   var maxTokens = 2096;
 
@@ -602,15 +601,14 @@ function generateAidaPrompt(role, product, language, type, tone, benefit1, benef
   var json = JSON.parse(responseText);
   var generatedText = json.choices[0].message.content;
 
-  // Write the generated prompt to the current Google Document
+  // Write the generated text to the current Google Document
   var document = DocumentApp.getActiveDocument();
   var body = document.getBody();
 
-   // Append the generated text as a new paragraph
-   body.appendParagraph(generatedText);
+  // Append the generated text as a new paragraph
+  body.appendParagraph(generatedText);
 }
 
-// END FUNCTION
   
 // FUNCTION FOR ACCA Awareness-Comprehension-Conviction-Action
 function showAccaSidebar() {
