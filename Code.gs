@@ -1,88 +1,15 @@
-var firebaseConfig = {
-  projectId: '117722112617',
-  client_secret: 'client_secret',
-  stripe_api_key: 'stripe_api_key',
-};
-
-var FirebaseConfig = (function () {
-  var initialized = false;
-
-  function isInitialized() {
-    return initialized;
-  }
-
-  function init() {
-    if (!isInitialized()) {
-      initialized = true;
-      fetchAndActivateRemoteConfig().catch(function (error) {
-        console.error('Error fetching remote config:', error);
-      });
-    }
-  }
-
-  function getRemoteConfig(key) {
-    if (isInitialized()) {
-      var value = firebaseConfig[key];
-      if (value) {
-        return value;
-      }
-    }
-    return null;
-  }
-
-  return {
-    init: init,
-    getRemoteConfig: getRemoteConfig,
-  };
-})();
+var scriptProperties = PropertiesService.getScriptProperties();
 
 function getSecret() {
-  var projectId = FirebaseConfig.getRemoteConfig('projectId');
-  var client_secret = FirebaseConfig.getRemoteConfig('client_secret');
-  var stripe_api_key = FirebaseConfig.getRemoteConfig('stripe_api_key');
+  var projectId = scriptProperties.getProperty('projectId');
+  var clientSecret = scriptProperties.getProperty('client_secret');
+  var stripeApiKey = scriptProperties.getProperty('stripe_api_key');
 
   return {
     projectId: projectId,
-    client_secret: client_secret,
-    stripe_api_key: stripe_api_key,
+    clientSecret: clientSecret,
+    stripeApiKey: stripeApiKey,
   };
-}
-
-function fetchAndActivateRemoteConfig() {
-  return new Promise(function (resolve, reject) {
-    var apiUrl =
-      'https://firebaseremoteconfig.googleapis.com/v1/projects/' +
-      firebaseConfig.projectId +
-      '/remoteConfig';
-
-    var options = {
-      method: 'GET',
-      headers: {
-        Authorization: 'Bearer ' + getAccessToken(),
-      },
-    };
-
-    var response = UrlFetchApp.fetch(apiUrl, options);
-    if (response.getResponseCode() === 200) {
-      var data = JSON.parse(response.getContentText());
-      var parameters = data.parameters || {};
-      firebaseConfig = {
-        projectId: data.projectId,
-        client_secret:
-          parameters.client_secret?.defaultValue?.value || '',
-        stripe_api_key:
-          parameters.stripe_api_key?.defaultValue?.value || '',
-      };
-      resolve();
-    } else {
-      reject(
-        new Error(
-          'Error fetching remote config: ' +
-          response.getResponseCode()
-        )
-      );
-    }
-  });
 }
 
 function getAccessToken() {
@@ -151,9 +78,8 @@ function logout() {
 }
 
 function getOAuth2Service() {
-  var scriptProperties = PropertiesService.getScriptProperties();
-  var clientSecret = getSecret().client_secret;
   var clientId = '117722112617-h7844dbt8e07p126ivcjf5p064cb1dj4.apps.googleusercontent.com'; // Replace with your OAuth 2 client ID
+  var clientSecret = getSecret().clientSecret;
 
   return OAuth2.createService('google')
     .setAuthorizationBaseUrl('https://accounts.google.com/o/oauth2/auth')
@@ -198,214 +124,7 @@ function authCallback(request) {
 
 function getStripeProductID(email) {
   var scriptProperties = PropertiesService.getScriptProperties();
-  var stripeApiKey = getSecret().stripe_api_key;
-
-  try {
-    var url = 'https://api.stripe.com/v1/customers?email=' + email;
-    var options = {
-      method: 'GET',
-      headers: {
-        Authorization: 'Bearer ' + stripeApiKey,
-      },
-    };
-    var response = UrlFetchApp.fetch(url, options);
-    var data = JSON.parse(response.getContentText());
-
-    if (data && data.data && data.data.length > 0) {
-      var customerId = data.data[0].id;
-      var subscriptionUrl =
-        'https://api.stripe.com/v1/subscriptions?customer=' + customerId;
-      var subscriptionResponse = UrlFetchApp.fetch(subscriptionUrl, options);
-      var subscriptionData = JSON.parse(subscriptionResponse.getContentText());
-
-      if (subscriptionData && subscriptionData.data && subscriptionData.data.length > 0) {
-        var productId = subscriptionData.data[0].plan.product;
-        var productUrl = 'https://api.stripe.com/v1/products/' + productId;
-        var productResponse = UrlFetchApp.fetch(productUrl, options);
-        var productData = JSON.parse(productResponse.getContentText());
-
-        if (productData && productData.id) {
-          return productData.id;
-        }
-      }
-    }
-    return 'free';
-  } catch (error) {
-    console.log('Error getting Stripe product ID: ' + error.message);
-    return 'free';
-  }
-}
-
-function storeProductID(productId) {
-  PropertiesService.getUserProperties().setProperty('productId', productId);
-}
-
-function getStoredProductID() {
-  return PropertiesService.getUserProperties().getProperty('productId');
-}
-
-function logProductID(productId) {
-  Logger.log('Product ID: ' + productId);
-}
-
-function createMenu(productId) {
-  var ui = DocumentApp.getUi();
-
-  // Determine the menu to display based on the product ID
-  var menuToShow;
-
-  if (productId === 'prod_OEnexj9dKiv2mT') {
-    menuToShow = createFreeMenu();
-  } else if (productId === 'prod_OEnfyQhPrL0SRW') {
-    menuToShow = createBasicMenu();
-  } else if (productId === 'prod_OEniGlGs94xzZF') {
-    menuToShow = createProMenu();
-  } else {
-    menuToShow = createFreeMenu();
-  }
-
-  // Display the menu
-  ui.createMenu('Authority Forge')
-    .addItem('Buy', 'showPayPrompt')
-    .addItem('Enter API Key', 'showApiKeyPrompt')
-    .addSubMenu(menuToShow)
-    .addSeparator()
-    .addItem('Logout', 'logout')
-    .addToUi();
-}
-
-function createFreeMenu() {
-  var ui = DocumentApp.getUi();
-
-  // Create the free tier menu
-  var freeTierMenu = ui
-    .createMenu('Free Tier')
-    .addItem('Generate AAE Prompt', 'showAaeSidebar')
-    .addItem('AIDA (Attention-Interest-Desire-Action)', 'showAidaSidebar')
-    .addItem('BAB (Before-After-Bridge)', 'showBabSidebar')
-    .addItem('VAE (Value, Authority, Emotion)', 'showVaeSidebar')
-    .addItem('E-Mail Marketing Product/Service Gen', 'showEmailmarketinggenSidebar');
-
-  return freeTierMenu;
-}
-
-function setActiveScript() {
-  var properties = PropertiesService.getUserProperties();
-  properties.setProperty('active_script', JSON.stringify(ScriptApp.getProjectTriggers()));
-}
-
-function onInstall(e) {
-  setActiveScript();
-  onOpen(e);
-}
-
-function onOpen() {
-  var oAuth2Service = getOAuth2Service();
-  if(!oAuth2Service.hasAccess()) {
-    showAuthorizationSidebar();
-  } else {
-    // Get the current user's email
-    var userEmail = Session.getActiveUser().getEmail();
-
-    // Get the product ID for the user
-    var productId = getStoredProductID();
-
-    // If product ID is not stored, fetch it from Stripe and save it
-    if (!productId) {
-      productId = getStripeProductID(userEmail);
-      storeProductID(productId);
-    }
-
-    // Log the product ID
-    logProductID(productId);
-
-    // Call the createMenu function with the product ID
-    createMenu(productId);
-  }
-}
-
-function showAuthorizationSidebar() {
-  var oAuth2Service = getOAuth2Service();
-  var authorizationUrl = oAuth2Service.getAuthorizationUrl();
-  var html = HtmlService.createHtmlOutput(
-    '<h2>Authorization Required</h2>' +
-    '<p>Please authorize the script by clicking the link below:</p>' +
-    '<a href="' + authorizationUrl + '" target="_blank">Authorize</a>'
-  );
-  DocumentApp.getUi().showSidebar(html);
-}
-
-
-function logout() {
-  var oAuth2Service = getOAuth2Service();
-  oAuth2Service.reset();
-  PropertiesService.getUserProperties().deleteProperty('userEmail');
-  PropertiesService.getUserProperties().deleteProperty('userId');
-  PropertiesService.getUserProperties().deleteProperty('productId');
-
-  // Get the authorization URL
-  var authorizationUrl = oAuth2Service.getAuthorizationUrl();
-
-  // Create the sidebar content with the authorization URL
-  var html = HtmlService.createHtmlOutput(
-    '<h2>Authorization Required</h2>' +
-    '<p>Please authorize the script by clicking the link below:</p>' +
-    '<a href="' + authorizationUrl + '" target="_blank">Authorize</a>'
-  );
-
-  // Show the sidebar with the authorization content
-  DocumentApp.getUi().showSidebar(html);
-}
-
-function getOAuth2Service() {
-  var scriptProperties = PropertiesService.getScriptProperties();
-  var clientSecret = getSecret().client_secret;
-  var clientId = '117722112617-h7844dbt8e07p126ivcjf5p064cb1dj4.apps.googleusercontent.com'; // Replace with your OAuth 2 client ID
-
-  return OAuth2.createService('google')
-    .setAuthorizationBaseUrl('https://accounts.google.com/o/oauth2/auth')
-    .setTokenUrl('https://accounts.google.com/o/oauth2/token')
-    .setClientId(clientId)
-    .setClientSecret(clientSecret)
-    .setCallbackFunction('authCallback')
-    .setPropertyStore(PropertiesService.getUserProperties())
-    .setScope('https://www.googleapis.com/auth/drive')
-    .setParam('login_hint', Session.getEffectiveUser().getEmail())
-    .setParam('access_type', 'offline')
-    .setParam('prompt', 'consent');
-}
-
-function authCallback(request) {
-  var oAuth2Service = getOAuth2Service();
-  var isAuthorized = oAuth2Service.handleCallback(request);
-  if (isAuthorized) {
-    // Save the user's email and ID here for later reference
-    var userEmail = Session.getActiveUser().getEmail();
-    var userId = Session.getActiveUser().getUserLoginId();
-
-    // Store the user's email and ID as user properties
-    PropertiesService.getUserProperties().setProperty('userEmail', userEmail);
-    PropertiesService.getUserProperties().setProperty('userId', userId);
-
-    // Get the product ID for the user
-    var productId = getStripeProductID(userEmail);
-
-    // Log the product ID
-    logProductID(productId);
-
-    // Call the createMenu function with the product ID
-    createMenu(productId);
-
-    // Close the OAuth window after successful authorization
-    return HtmlService.createHtmlOutput('<script>window.close();</script>');
-  } else {
-    DocumentApp.getUi().alert('Authorization denied');
-  }
-}
-
-function getStripeProductID(email) {
-  var scriptProperties = PropertiesService.getScriptProperties();
-  var stripeApiKey = getSecret().secret_key;
+  var stripeApiKey = getSecret().stripeApiKey;
 
   try {
     var url = 'https://api.stripe.com/v1/customers?email=' + email;
@@ -5100,26 +4819,3 @@ function generateCatchyblogtitlesPrompt(language, tone, number) {
   // Append the generated text as a new paragraph
   body.appendParagraph(generatedText);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-   function getSecret() {
-     FirebaseConfig.init();
-     return {
-       projectId: FirebaseConfig.getRemoteConfig('projectId'),
-       secretName: FirebaseConfig.getRemoteConfig('secretName'),
-       client_secret: FirebaseConfig.getRemoteConfig('client_secret'),
-       stripe_api_key: FirebaseConfig.getRemoteConfig('stripe_api_key'),
-     };
-   }
