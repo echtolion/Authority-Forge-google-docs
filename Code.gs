@@ -78,7 +78,8 @@ function logout() {
 }
 
 function getOAuth2Service() {
-  var clientId = '117722112617-h7844dbt8e07p126ivcjf5p064cb1dj4.apps.googleusercontent.com'; // Replace with your OAuth 2 client ID
+  var scriptProperties = PropertiesService.getScriptProperties();
+  var clientId = scriptProperties.getProperty('clientId');
   var clientSecret = getSecret().clientSecret;
 
   return OAuth2.createService('google')
