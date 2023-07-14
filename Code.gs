@@ -1,18 +1,123 @@
+function getSecret() {
+  var projectId = FirebaseConfig.getRemoteConfig('projectId');
+  var client_secret = FirebaseConfig.getRemoteConfig('client_secret');
+  var stripe_api_key = FirebaseConfig.getRemoteConfig('stripe_api_key');
+
+  return {
+    projectId: projectId,
+    client_secret: client_secret,
+    stripe_api_key: stripe_api_key,
+  };
+}
+
+// Import the necessary libraries
+var firebaseConfig = {
+  projectId: '117722112617',
+  client_secret: 'client_secret',
+  stripe_api_key: 'stripe_api_key',
+};
+
+var FirebaseConfig = (function() {
+  var initialized = false;
+  
+  function isInitialized() {
+    return initialized;
+  }
+
+  function init() {
+    if (!isInitialized()) {
+      initialized = true;
+      fetchAndActivateRemoteConfig().catch(function(error) {
+        console.error('Error fetching remote config:', error);
+      });
+    }
+  }
+
+  function getRemoteConfig(key) {
+    if (isInitialized()) {
+      var value = firebaseConfig[key];
+      if (value) {
+        return value;
+      }
+    }
+    return null;
+  }
+
+  return {
+    init: init,
+    getRemoteConfig: getRemoteConfig,
+  };
+})();
+
+function fetchAndActivateRemoteConfig() {
+  return new Promise(function(resolve, reject) {
+    var apiUrl = 'https://firebaseremoteconfig.googleapis.com/v1/projects/' + firebaseConfig.projectId + '/remoteConfig';
+
+    var options = {
+      method: 'GET',
+      headers: {
+        Authorization: 'Bearer ' + getAccessToken(),
+      },
+    };
+
+    UrlFetchApp.fetch(apiUrl, options)
+      .then(function(response) {
+        if (response.getResponseCode() === 200) {
+          var data = JSON.parse(response.getContentText());
+          var parameters = data.parameters || {};
+          firebaseConfig = {
+            projectId: data.projectId,
+            client_secret: parameters.client_secret?.defaultValue?.value || '',
+            stripe_api_key: parameters.stripe_api_key?.defaultValue?.value || '',
+          };
+          resolve();
+        } else {
+          reject(new Error('Error fetching remote config: ' + response.getResponseCode()));
+        }
+      })
+      .catch(function(error) {
+        reject(error);
+      });
+  });
+}
+
+
+
+function getAccessToken() {
+  var token = ScriptApp.getOAuthToken();
+  return token;
+}
+
+function getSecret() {
+  var projectId = FirebaseConfig.getRemoteConfig('projectId');
+  var client_secret = FirebaseConfig.getRemoteConfig('client_secret');
+  var stripe_api_key = FirebaseConfig.getRemoteConfig('stripe_api_key');
+
+  return {
+    projectId: projectId,
+    client_secret: client_secret,
+    stripe_api_key: stripe_api_key,
+  };
+}
+
+function getActiveScript() {
+  return JSON.parse(PropertiesService.getUserProperties().getProperty('active_script'));
+}
+
+function setActiveScript() {
+  var properties = PropertiesService.getUserProperties();
+  properties.setProperty('active_script', JSON.stringify(ScriptApp.getProjectTriggers()));
+}
+
 function onInstall(e) {
+  setActiveScript();
   onOpen(e);
 }
 
 function onOpen() {
   var oAuth2Service = getOAuth2Service();
   if (!oAuth2Service.hasAccess()) {
-    var authorizationUrl = oAuth2Service.getAuthorizationUrl();
-    var template = HtmlService.createTemplate(
-      '<a href="<?= authorizationUrl ?>" target="_blank">Authorize</a>. ' +
-        'Reopen the script when the authorization is complete.'
-    );
-    template.authorizationUrl = authorizationUrl;
-    var page = template.evaluate();
-    DocumentApp.getUi().showSidebar(page);
+    // ...
   } else {
     // Get the current user's email
     var userEmail = Session.getActiveUser().getEmail();
@@ -34,35 +139,37 @@ function onOpen() {
   }
 }
 
+
 function logout() {
   var oAuth2Service = getOAuth2Service();
   oAuth2Service.reset();
   PropertiesService.getUserProperties().deleteProperty('userEmail');
   PropertiesService.getUserProperties().deleteProperty('userId');
   PropertiesService.getUserProperties().deleteProperty('productId');
-  
+
   // Get the authorization URL
   var authorizationUrl = oAuth2Service.getAuthorizationUrl();
-  
+
   // Create the sidebar content with the authorization URL
   var html = HtmlService.createHtmlOutput(
     '<h2>Authorization Required</h2>' +
     '<p>Please authorize the script by clicking the link below:</p>' +
     '<a href="' + authorizationUrl + '" target="_blank">Authorize</a>'
   );
-  
+
   // Show the sidebar with the authorization content
   DocumentApp.getUi().showSidebar(html);
 }
 
 function getOAuth2Service() {
   var scriptProperties = PropertiesService.getScriptProperties();
-  var clientSecret = scriptProperties.getProperty('client_secret');
+  var clientSecret = getSecret().client_secret;
+  var clientId = '117722112617-h7844dbt8e07p126ivcjf5p064cb1dj4.apps.googleusercontent.com'; // Replace with your OAuth 2 client ID
 
   return OAuth2.createService('google')
     .setAuthorizationBaseUrl('https://accounts.google.com/o/oauth2/auth')
     .setTokenUrl('https://accounts.google.com/o/oauth2/token')
-    .setClientId('117722112617-h7844dbt8e07p126ivcjf5p064cb1dj4.apps.googleusercontent.com')
+    .setClientId(clientId)
     .setClientSecret(clientSecret)
     .setCallbackFunction('authCallback')
     .setPropertyStore(PropertiesService.getUserProperties())
@@ -90,16 +197,11 @@ function authCallback(request) {
     // Log the product ID
     logProductID(productId);
 
-    // Store the product ID in user properties
-    PropertiesService.getUserProperties().setProperty('productId', productId);
-
     // Call the createMenu function with the product ID
     createMenu(productId);
 
     // Close the OAuth window after successful authorization
-    google.script.host.close(); // Close the sidebar
-
-    return; // Exit the function
+    return HtmlService.createHtmlOutput('<script>window.close();</script>');
   } else {
     DocumentApp.getUi().alert('Authorization denied');
   }
@@ -107,7 +209,7 @@ function authCallback(request) {
 
 function getStripeProductID(email) {
   var scriptProperties = PropertiesService.getScriptProperties();
-  var stripeApiKey = scriptProperties.getProperty('stripe_api_key');
+  var stripeApiKey = getSecret().secret_key;
 
   try {
     var url = 'https://api.stripe.com/v1/customers?email=' + email;
@@ -4803,3 +4905,25 @@ function generateCatchyblogtitlesPrompt(language, tone, number) {
   body.appendParagraph(generatedText);
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+   function getSecret() {
+     FirebaseConfig.init();
+     return {
+       projectId: FirebaseConfig.getRemoteConfig('projectId'),
+       secretName: FirebaseConfig.getRemoteConfig('secretName'),
+       client_secret: FirebaseConfig.getRemoteConfig('client_secret'),
+       stripe_api_key: FirebaseConfig.getRemoteConfig('stripe_api_key'),
+     };
+   }
