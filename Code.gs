@@ -306,6 +306,7 @@ function createProMenu() {
         .addItem("In Bound lead for B2B", "showInboundleadSidebar")
         .addItem('E-Mail Marketing Product/Service Gen', 'ShowEmailmarketinggenSidebar')
         .addItem('E-Mail Promotional Marketing Blog Post Gen', 'showPromoemailmarketinggenSidebar')
+        .addItem('E-Mail Sales Marketing For Services', 'showSalesemailSidebar')
       )
     )
       .addSubMenu(ui.createMenu('Blogging')
@@ -392,7 +393,7 @@ function createProMenu() {
         .addItem("Fancy Titles", "showFancytitlesSidebar")
         .addItem("Find Questions By Keyword & Audience", "showFindquestionsSidebar")
         .addItem("Food Critic Resturant Reviewer", "showFoodcriticSidebar")
-        .addItem("Food Recipe", "showFoodrecipeSidebar")
+        .addItem("Food Recipe For Busy People", "showFoodrecipeSidebar")
         .addItem("F.A.Q on Subject/Item", "showFaqonitemSidebar")
         .addItem("Generate Product Description", "showProductdescriptionsSidebar")
         .addItem("Generate Titles", "showTitlegenforwrittenworkSidebar")
@@ -4345,18 +4346,22 @@ function generateInboundcallScript(
 }
 //END PROMPT//
 
-// GENERATE PROMPT FOR E-MAIL MARKETING PRODUCT OR SERVICE //
+
+// SHOW ACTIONABLE BLOG TITLES SIDEBAR //
 function showEmailmarketinggenSidebar() {
   var html = HtmlService.createHtmlOutputFromFile('emailmarketinggen_sidebar.html')
-    .setTitle('E-MAIL MARKETING PRODUCT OR SERVICE');
+    .setTitle('E-mail Marketing For Product');
   DocumentApp.getUi().showSidebar(html);
 }
 
+// GENERATE PROMPT FOR E-MAIL MARKETING PRODUCT OR SERVICE //
 function generateEmailmarketinggen(
   language,
   tone,
   product,
-  description
+  description,
+  features,
+  benefits
   ) {
   // Create a prompt
   var prompt = " Write in this language " +
@@ -4366,8 +4371,13 @@ function generateEmailmarketinggen(
   "Acting as a marketing professional, write an email that promotes this " +
    product +
   ", Description:" +
-   description;
+   description
+   "with these features and benefits " +
+   features +
+   " and " +
+   benefits;
    ;
+  // Logic for generating prompt through OpenAI API
   var temperature = 0.6;
   var maxTokens = 2096;
 
@@ -4403,72 +4413,8 @@ function generateEmailmarketinggen(
   var body = document.getBody();
   body.appendParagraph(generatedText);
 }
-//END PROMPT//
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// ****** END FUNCTION  ******
 
 
 
@@ -4480,9 +4426,10 @@ function showActionablelogtitlesSidebar() {
 }
 
 // GENERATE ACTIONABLE BLOG TITLES //
-function generateActionableBlogTitles(keywords, topic) {
-  var prompt = "Generate 3 actionable blog titles for the topic " + topic + " using the keywords: " + keywords;
+function generateActionableBlogTitles(numberoftitles, keywords, topic) {
+  var prompt = "Generate " + numberoftitles + " actionable blog titles for the topic " + topic + " using the keywords: " + keywords;
 
+  // Logic for generating prompt through OpenAI API
   var temperature = 0.6;
   var maxTokens = 2096;
 
@@ -4518,20 +4465,15 @@ function generateActionableBlogTitles(keywords, topic) {
   var body = document.getBody();
   body.appendParagraph(generatedText);
 }
-//END PROMPT//
 
-// SHOW BLOG IDEAS SIDEBAR //
-function showBlogideasSidebar() {
-  var html = HtmlService.createHtmlOutputFromFile('blogideas_sidebar.html')
-    .setTitle('BLOG IDEAS');
-  DocumentApp.getUi().showSidebar(html);
-}
+// ****** END FUNCTION  ******
 
 // GENERATE BLOG IDEAS //
 function generateBlogIdeas(topic, wordCount) {
   var prompt = "Generate " + wordCount + " blog ideas for the topic " + topic + ".";
 
-var temperature = 0.6;
+  // Logic for generating prompt through OpenAI API
+  var temperature = 0.6;
   var maxTokens = 2096;
 
   const requestBody = {
@@ -4566,7 +4508,8 @@ var temperature = 0.6;
   var body = document.getBody();
   body.appendParagraph(generatedText);
 }
-//END PROMPT//
+
+// ****** END FUNCTION  ******
 
 // FUNCTION FOR Call to Action Blog Titles
 function showCalltoactionblogtitlesSidebar() {
@@ -4610,13 +4553,13 @@ function generateCalltoactionblogtitlesPrompt(language, tone, number) {
   var json = JSON.parse(responseText);
   var generatedText = json.choices[0].message.content;
 
-  // Write the generated prompt to the current Google Document
+  // Append the generated prompt to the current Google Document
   var document = DocumentApp.getActiveDocument();
   var body = document.getBody();
-
-  // Append the generated text as a new paragraph
   body.appendParagraph(generatedText);
 }
+
+// ****** END FUNCTION  ******
 
 // FUNCTION FOR Catchy Blog Titles
 function showCatchyblogtitlesSidebar() {
@@ -4660,13 +4603,13 @@ function generateCatchyblogtitlesPrompt(language, tone, number) {
   var json = JSON.parse(responseText);
   var generatedText = json.choices[0].message.content;
 
-  // Write the generated prompt to the current Google Document
+  // Append the generated prompt to the current Google Document
   var document = DocumentApp.getActiveDocument();
   var body = document.getBody();
-
-  // Append the generated text as a new paragraph
   body.appendParagraph(generatedText);
 }
+
+// ****** END FUNCTION  ******
 
 
 // ****** FUNCTION TO SHOW TITLES SIDEBAR ******
@@ -4718,59 +4661,6 @@ function generateTitles(numberOfTitles, topic, language, tone, writingStyle, key
 
 // ****** END FUNCTION  ******
 
-// ****** FUNCTION TO SHOW TITLES SIDEBAR ******
-function showTitlesSidebar() {
-  var html = HtmlService.createHtmlOutputFromFile('titles_sidebar')
-    .setTitle('Titles');
-  DocumentApp.getUi().showSidebar(html);
-}
-
-// ****** FUNCTION TO GENERATE TITLES ******
-function generateTitles(numberOfTitles, topic, language, tone, writingStyle, keyword1, keyword2, keyword3) {
-  var prompt = "Generate " + numberOfTitles + " captivating blog titles for the topic " + topic + ". Write them in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style. Incorporate the keywords " + keyword1 + ", " + keyword2 + ", and " + keyword3 + " to optimize the titles for SEO.";
-
-  var temperature = 0.6;
-  var maxTokens = 2096;
-
-  const requestBody = {
-    model: model,
-    messages: [{ role: 'system', content: prompt }],
-    temperature: temperature,
-    max_tokens: maxTokens,
-  };
-
-  const requestOptions = {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: 'Bearer ' + apiKey,
-    },
-    payload: JSON.stringify(requestBody),
-  };
-
-  // Call the OpenAI API
-  const response = UrlFetchApp.fetch(
-    'https://api.openai.com/v1/chat/completions',
-    requestOptions
-  );
-
-  // Handle the response from the OpenAI API
-  const handleResponse = function(response) {
-    var responseText = response.getContentText();
-    var json = JSON.parse(responseText);
-    var generatedText = json.choices[0].message.content;
-
-    // Append the generated prompt to the current Google Document
-    var document = DocumentApp.getActiveDocument();
-    var body = document.getBody();
-    body.appendParagraph(generatedText);
-  };
-
-  // Pass the response to the handler
-  handleResponse(response);
-}
-
-
 
 
 // ****** FUNCTION TO SHOW ARTICLE WRITER SIDEBAR ******
@@ -4781,15 +4671,11 @@ function showArticlewritterSidebar() {
 }
 
 // ****** FUNCTION TO GENERATE ARTICLE ******
-function generateArticle(topic, language, tone, writingStyle) {
-  var prompt = "Write a detailed blog post on the topic " + topic + ". Use " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style. Include a descriptive introduction, H1 heading, H1 paragraph, H2 heading, H2 paragraph, H3 heading, H3 paragraph, and a conclusion.";
+function generateArticle(topic, language, tone, writingStyle, minwords, maxwords) {
+  var prompt = "Write a detailed blog post on the topic " + topic + ". Use " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style. Include a descriptive introduction, H1 heading, H1 paragraph, H2 heading, H2 paragraph, H3 heading, H3 paragraph, and a conclusion. Minium of " + minwords + " and a  max of " + maxwords + " words.";
   
-}
-
-// ****** FUNCTION TO APPEND GENERATED TEXT FOR ARTICLE GENERATION ******
-function appendGeneratedTextForArticle() {
   var temperature = 0.6;
-  var maxTokens = 2096;
+  var maxTokens = 8000;
 
   const requestBody = {
     model: model,
@@ -4826,6 +4712,8 @@ function appendGeneratedTextForArticle() {
   return generatedText;
 }
 
+// ****** END FUNCTION  ******
+
 // ****** FUNCTION TO SHOW KEYWORD LIST SIDEBAR ******
 function showKeywordlistSidebar() {
   var html = HtmlService.createHtmlOutputFromFile('keywordlist_sidebar')
@@ -4834,15 +4722,11 @@ function showKeywordlistSidebar() {
 }
 
 // ****** FUNCTION TO GENERATE KEYWORD LIST ******
-function generateKeywordlist(topic1, topic2, topic3, topic4, language, tone, writingStyle) {
-  var prompt = "Provide the top 10 keywords and 10 of their ingrams for the topic " + topic1 + ". Then, list the top 10 long-tail keywords and ingrams for the topic " + topic2 + ". Next, list the top 10 long-tail keywords and ingrams for the topic " + topic3 + ". Finally, list the top 10 long-tail keywords and ingrams for the topic " + topic4 + ". Write them in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.";
+function generateKeywordlist(numberofkeywords,numberofingrams, topic1, topic2, topic3, topic4, language, tone, writingStyle) {
+  var prompt = "Provide the top " + numberofkeywords +" keywords and "+ numberofingrams +" of their ingrams for the topic " + topic1 + ". Then, list the top 10 long-tail keywords and ingrams for the topic " + topic2 + ". Next, list the top 10 long-tail keywords and ingrams for the topic " + topic3 + ". Finally, list the top 10 long-tail keywords and ingrams for the topic " + topic4 + ". Write them in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.";
   
-}
-
-// ****** FUNCTION TO APPEND GENERATED TEXT FOR KEYWORD GENERATION ******
-function appendGeneratedTextForKeywords() {
   var temperature = 0.6;
-  var maxTokens = 2096;
+  var maxTokens = 8000;
 
   const requestBody = {
     model: model,
@@ -4890,15 +4774,11 @@ function showArticletableofcontentSidebar() {
 }
 
 // ****** FUNCTION TO GENERATE ARTICLE TABLE OF CONTENTS ******
-function generateArticletableofcontent(title, language, tone, writingStyle) {
-  var prompt = "From the title " + title + " written in " + language + " language with a " + tone + " tone and following a " + writingStyle + " writing style, write a table of contents for a 700-word post.";
+function generateArticletableofcontent(title, language, tone, writingStyle, numberofwordsinpost) {
+  var prompt = "From the title " + title + " written in " + language + " language with a " + tone + " tone and following a " + writingStyle + " writing style, write a table of contents for a " + numberofwordsinpost + " word post.";
   
-}
-
-// ****** FUNCTION TO APPEND GENERATED TEXT FOR ARTICLE TABLE OF CONTENTS ******
-function appendGeneratedTextForTableOfContents() {
   var temperature = 0.6;
-  var maxTokens = 2096;
+  var maxTokens = 8000;
 
   const requestBody = {
     model: model,
@@ -4935,6 +4815,8 @@ function appendGeneratedTextForTableOfContents() {
   return generatedText;
 }
 
+// ****** END FUNCTION  ******
+
 // ****** FUNCTION TO SHOW FOOD RECIPE SIDEBAR ******
 function showFoodrecipeSidebar() {
   var html = HtmlService.createHtmlOutputFromFile('foodrecipe_sidebar')
@@ -4946,12 +4828,8 @@ function showFoodrecipeSidebar() {
 function generateFoodrecipe(keyword1, language, tone, writingStyle) {
   var prompt = "I require someone who can suggest delicious recipes that include foods which are nutritionally beneficial but also easy and not time-consuming enough, therefore suitable for busy people like us among other factors such as cost-effectiveness, so the overall dish ends up being healthy yet economical at the same time! My first request is for a recipe including the keyword " + keyword1 + ". Write this recipe in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.";
   
-}
-
-// ****** FUNCTION TO APPEND GENERATED TEXT FOR FOOD RECIPE GENERATION ******
-function appendGeneratedTextForFoodRecipe() {
   var temperature = 0.6;
-  var maxTokens = 2096;
+  var maxTokens = 8000;
 
   const requestBody = {
     model: model,
@@ -4999,14 +4877,10 @@ function showReplytoemailSidebar() {
 
 // ****** FUNCTION TO GENERATE REPLY TO EMAIL ******
 function generateReplytoemail(role, topic, language, tone) {
-  var prompt = "Acting as a professional " + role + ", reply to this email in a professional and formal tone of voice regarding the topic of " + topic + ". Write the response using " + language + " language and maintain a " + tone + " tone.";
+  var prompt = "Acting as a professional " + role + ", reply to this email regarding the topic of " + topic + ". Write the response using " + language + " language and maintain a " + tone + " tone.";
   
-}
-
-// ****** FUNCTION TO APPEND GENERATED TEXT FOR REPLY TO EMAIL ******
-function appendGeneratedTextForReplyToEmail() {
   var temperature = 0.6;
-  var maxTokens = 2096;
+  var maxTokens = 8000;
 
   const requestBody = {
     model: model,
@@ -5051,14 +4925,11 @@ function showProductdescriptionsSidebar() {
   DocumentApp.getUi().showSidebar(html);
 }
 
-function generateProductdescriptions(productName, language, writingStyle) {
-  var prompt = "Acting as a professional salesperson, create a product description and sales copy for the product: " + productName + ". Write the description in " + language + " language, following a " + writingStyle + " writing style.";
+function generateProductdescriptions(productName, language, writingStyle, features) {
+  var prompt = "Acting as a professional salesperson, create a product description and sales copy for the product: " + productName + ". Write the description in " + language + " language, following a " + writingStyle + " writing style. The product has these features:" + features;
   
-}
-
-function appendGeneratedTextForProductDescriptions() {
   var temperature = 0.6;
-  var maxTokens = 2096;
+  var maxTokens = 8000;
 
   const requestBody = {
     model: model,
@@ -5076,15 +4947,18 @@ function appendGeneratedTextForProductDescriptions() {
     payload: JSON.stringify(requestBody),
   };
 
+  // Call the OpenAI API
   const response = UrlFetchApp.fetch(
     'https://api.openai.com/v1/chat/completions',
     requestOptions
   );
 
+  // Parse the response and get the generated text
   var responseText = response.getContentText();
   var json = JSON.parse(responseText);
   var generatedText = json.choices[0].message.content.trim();
 
+  // Write the generated prompt to the current Google Document
   var document = DocumentApp.getActiveDocument();
   var body = document.getBody();
   body.appendParagraph(generatedText);
@@ -5092,20 +4966,13 @@ function appendGeneratedTextForProductDescriptions() {
   return generatedText;
 }
 
-function showSalesemailSidebar() {
-  var html = HtmlService.createHtmlOutputFromFile('salesemail_sidebar')
-    .setTitle('Sales Email Generator');
-  DocumentApp.getUi().showSidebar(html);
-}
+// ****** END FUNCTION  ******
 
 function generateSalesemail(companyName, service, serviceList, language) {
-  var prompt = "Write a cold outbound email to a prospective customer from the company " + companyName + ". The service I am trying to sell is " + service + ". Here is a list of services we offer: " + serviceList + ". Write the email in " + language + " language.";
+  var prompt = "Write a cold outbound email to a prospective customer from the company " + companyName + ". The service I am trying to sell is " + service + ". Here is a list of services we offer: " + serviceList + ". Write the email in " + language + " language. Use more casual, conversational language instead of overly formal or technical phrasing. Sprinkle in some slang, contractions, and everyday words. Introduce some Add some human-like Hesitations or filler words like um, uh, you know, etc.";
   
-}
-
-function appendGeneratedTextForSalesEmail() {
   var temperature = 0.6;
-  var maxTokens = 2096;
+  var maxTokens = 8000;
 
   const requestBody = {
     model: model,
@@ -5123,21 +4990,26 @@ function appendGeneratedTextForSalesEmail() {
     payload: JSON.stringify(requestBody),
   };
 
+  // Call the OpenAI API
   const response = UrlFetchApp.fetch(
     'https://api.openai.com/v1/chat/completions',
     requestOptions
   );
 
+  // Parse the response and get the generated text
   var responseText = response.getContentText();
   var json = JSON.parse(responseText);
   var generatedText = json.choices[0].message.content.trim();
 
+  // Write the generated prompt to the current Google Document
   var document = DocumentApp.getActiveDocument();
   var body = document.getBody();
   body.appendParagraph(generatedText);
 
   return generatedText;
 }
+
+// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO SHOW PHONE SCRIPT SIDEBAR ******
 function showPhonescriptSidebar() {

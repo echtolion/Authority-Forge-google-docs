@@ -130,7 +130,7 @@
   </head>
 
   <body>
-    <h2>E-MAIL MARKETING PRODUCT OR SERVICE</h2>
+    <h2>E-mail Marketing For Product</h2>
 
     <div class="input-field">
       <label for="language">Language:</label>
@@ -148,12 +148,22 @@
     </div>
 
     <div class="input-field">
-      <label for="description">Description:</label>
-      <input type="text" id="description" name="description" placeholder="Enter the description here">
+      <label for="description">Product Description:</label>
+      <input type="text" id="description" name="description" placeholder="Enter the product description here">
+    </div>
+
+    <div class="input-field">
+      <label for="features">Features:</label>
+      <input type="text" id="features" name="features" placeholder="Enter the features here">
+    </div>
+
+    <div class="input-field">
+      <label for="benefits">Benefits:</label>
+      <input type="text" id="benefits" name="benefits" placeholder="Enter the benefits here">
     </div>
 
     <div class="center-button">
-      <button onclick="generateEmailmarketingPrompt()">Generate Prompt</button>
+      <button onclick="generateEmailMarketingGen()">Generate E-mail Marketing</button>
     </div>
 
     <div class="mode-buttons">
@@ -163,32 +173,37 @@
 
     <div class="created-by light-mode">
       Created by Shane Brunson |
-      <a href="https://www.authority-forge.com">Authority-forge.com</a>
-      <div>
+      <a href="https://www.authority-forge.com">Authority-Forge.com</a>
 
-        <div class="tips">
-          <ol style="padding-top: 1em; color: #ffb612;">
-            <li style="padding-bottom: 1em;"><b>Language:</b> Specifies the language supported by ChatGPT.</li>
-            <li style="padding-bottom: 1em;"><b>Tone of Voice:</b> Refers to the tone of voice to be used in the email.</li>
-            <li style="padding-bottom: 1em;"><b>Product:</b> Refers to the product or service being promoted in the email.</li>
-            <li style="padding-bottom: 1em;"><b>Description:</b> Provides a brief description of the product or service.</li>
-          </ol>
-        </div>
+      <div class="tips">
+        <ol style="padding-top: 1em;">
+          <li style="padding-bottom: 1em;"><b>Language:</b> Specifies the language for the e-mail marketing content.</li>
+          <li style="padding-bottom: 1em;"><b>Tone of Voice:</b> Describes the tone of voice to be used in the e-mail marketing content.</li>
+          <li style="padding-bottom: 1em;"><b>Product:</b> Refers to the product or service being promoted.</li>
+          <li style="padding-bottom: 1em;"><b>Product Description:</b> Provides a description of the product or service.</li>
+          <li style="padding-bottom: 1em;"><b>Features:</b> Specifies the features of the product or service.</li>
+          <li style="padding-bottom: 1em;"><b>Benefits:</b> Describes the benefits of the product or service.</li>
+        </ol>
+      </div>
+      <script>
+        function generateEmailMarketingGen() {
+          var language = document.getElementById("language").value;
+          var tone = document.getElementById("tone").value;
+          var product = document.getElementById("product").value;
+          var description = document.getElementById("description").value;
+          var features = document.getElementById("features").value;
+          var benefits = document.getElementById("benefits").value;
 
-    <script>
-      function generateEmailmarketingPrompt() {
-        var language = document.getElementById("language").value;
-        var tone = document.getElementById("tone").value;
-        var product = document.getElementById("product").value;
-        var description = document.getElementById("description").value;
-
-        google.script.run.generateEmailmarketinggen(
-          language,
-          tone,
-          product,
-          description
-        );
-      }
-    </script>
+          google.script.run.generateEmailmarketinggen(
+            language,
+            tone,
+            product,
+            description,
+            features,
+            benefits
+          );
+        }
+      </script>
+    </div>
   </body>
 </html>

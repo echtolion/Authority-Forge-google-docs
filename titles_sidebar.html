@@ -130,46 +130,46 @@
   </head>
 
   <body>
-    <h2>Generate Titles</h2>
+    <h2>Titles</h2>
 
     <div class="input-field">
-      <label for="number">Number of Titles:</label>
-      <input type="text" id="number" name="number" placeholder="Enter the number of titles here">
+      <label for="numberOfTitles">Number of Titles:</label>
+      <input type="text" id="numberOfTitles" name="numberOfTitles" placeholder="Enter the number of titles">
     </div>
 
     <div class="input-field">
       <label for="topic">Topic:</label>
-      <input type="text" id="topic" name="topic" placeholder="Enter the topic here">
+      <input type="text" id="topic" name="topic" placeholder="Enter the topic">
     </div>
 
     <div class="input-field">
       <label for="language">Language:</label>
-      <input type="text" id="language" name="language" placeholder="Enter the language here">
+      <input type="text" id="language" name="language" placeholder="Enter the language">
     </div>
 
     <div class="input-field">
       <label for="tone">Tone:</label>
-      <input type="text" id="tone" name="tone" placeholder="Enter the tone here">
+      <input type="text" id="tone" name="tone" placeholder="Enter the tone">
     </div>
 
     <div class="input-field">
       <label for="writingStyle">Writing Style:</label>
-      <input type="text" id="writingStyle" name="writingStyle" placeholder="Enter the writing style here">
+      <input type="text" id="writingStyle" name="writingStyle" placeholder="Enter the writing style">
     </div>
 
     <div class="input-field">
       <label for="keyword1">Keyword 1:</label>
-      <input type="text" id="keyword1" name="keyword1" placeholder="Enter keyword 1 here">
+      <input type="text" id="keyword1" name="keyword1" placeholder="Enter keyword 1">
     </div>
 
     <div class="input-field">
       <label for="keyword2">Keyword 2:</label>
-      <input type="text" id="keyword2" name="keyword2" placeholder="Enter keyword 2 here">
+      <input type="text" id="keyword2" name="keyword2" placeholder="Enter keyword 2">
     </div>
-    
+
     <div class="input-field">
       <label for="keyword3">Keyword 3:</label>
-      <input type="text" id="keyword3" name="keyword3" placeholder="Enter keyword 3 here">
+      <input type="text" id="keyword3" name="keyword3" placeholder="Enter keyword 3">
     </div>
 
     <div class="center-button">
@@ -183,44 +183,41 @@
 
     <div class="created-by light-mode">
       Created by Shane Brunson |
-      <a href="https://www.authority-forge.com">Authority-forge.com</a>
-    </div>
-    
-        <div class="tips">
-          <ol style="padding-top: 1em; color: #ffb612;">
-            <li style="padding-bottom: 1em;"><b>Number of Titles:</b> Specify the number of different video title ideas you want to generate.</li>
-            <li style="padding-bottom: 1em;"><b>Topic:</b> Choose a specific topic or theme for your video.</li>
-            <li style="padding-bottom: 1em;"><b>Language:</b> Specify the language to use in the video.</li>
-            <li style="padding-bottom: 1em;"><b>Tone:</b> Decide on the tone of voice or attitude to reflect in your video.</li>
-            <li style="padding-bottom: 1em;"><b>Writing Style:</b> Determine the style or approach you want to use in your video script or content.</li>
-            <li style="padding-bottom: 1em;"><b>Keyword 1:</b> Choose a primary keyword or main topic related to your video.</li>
-            <li style="padding-bottom: 1em;"><b>Keyword 2:</b> Choose a secondary keyword or subtopic related to your video.</li>
-            <li style="padding-bottom: 1em;"><b>Keyword 3:</b> Choose an additional keyword or related topic for your video.</li>
-          </ol>
-        </div>
+      <a href="https://www.authority-forge.com">Authority-Forge.com</a>
 
-    <script>
-      function generateTitles() {
-        var numberOfTitles = document.getElementById("number").value;
-        var topic = document.getElementById("topic").value;
-        var language = document.getElementById("language").value;
-        var tone = document.getElementById("tone").value;
-        var writingStyle = document.getElementById("writingStyle").value;
-        var keyword1 = document.getElementById("keyword1").value;
-        var keyword2 = document.getElementById("keyword2").value;
-        var keyword3 = document.getElementById("keyword3").value;
-      
-        google.script.run.generateTitles(
-          numberOfTitles,
-          topic,
-          language,
-          tone,
-          writingStyle,
-          keyword1,
-          keyword2,
-          keyword3
-        )
-      }
-    </script>
+      <div class="tips">
+        <ol style="padding-top: 1em;">
+          <li style="padding-bottom: 1em;"><b>Number of Titles:</b> Specifies the number of titles to generate for the given topic.</li>
+          <li style="padding-bottom: 1em;"><b>Topic:</b> Represents the subject or theme for the titles.</li>
+          <li style="padding-bottom: 1em;"><b>Language:</b> Specifies the language for the titles.</li>
+          <li style="padding-bottom: 1em;"><b>Tone:</b> Describes the tone or emotional quality that should be conveyed in the titles.</li>
+          <li style="padding-bottom: 1em;"><b>Writing Style:</b> Specifies the writing style or format for the titles.</li>
+          <li style="padding-bottom: 1em;"><b>Keyword 1, 2, 3:</b> Represents the keywords to incorporate in the titles for SEO optimization.</li>
+        </ol>
+      </div>
+      <script>
+        function generateTitles() {
+          var numberOfTitles = document.getElementById("numberOfTitles").value;
+          var topic = document.getElementById("topic").value;
+          var language = document.getElementById("language").value;
+          var tone = document.getElementById("tone").value;
+          var writingStyle = document.getElementById("writingStyle").value;
+          var keyword1 = document.getElementById("keyword1").value;
+          var keyword2 = document.getElementById("keyword2").value;
+          var keyword3 = document.getElementById("keyword3").value;
+
+          google.script.run.generateTitles(
+            numberOfTitles,
+            topic,
+            language,
+            tone,
+            writingStyle,
+            keyword1,
+            keyword2,
+            keyword3
+          );
+        }
+      </script>
+    </div>
   </body>
 </html>
