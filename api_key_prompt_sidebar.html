@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+  </head>
+  <body>
+    <h2>API Key Prompt</h2>
+    <p>Please enter your OpenAI API Key:</p>
+    <input type="text" id="apiKey">
+    <br>
+    <button onclick="setApiKey()">Save</button>
+
+    <script>
+      function setApiKey() {
+        var apiKey = document.getElementById("apiKey").value;
+        google.script.run.setApiKey(apiKey);
+        google.script.host.close();
+      }
+    </script>
+  </body>
+</html>

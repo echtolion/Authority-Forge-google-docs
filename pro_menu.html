@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style>
+      ul {
+        list-style-type: none;
+        padding: 0;
+      }
+      .menu-item {
+        margin-bottom: 5px;
+      }
+      .submenu {
+        margin-left: 15px;
+      }
+      .submenu a {
+        display: block;
+        margin-left: 15px;
+        color: #0000EE;
+      }
+    </style>
+  </head>
+  <body>
+    <ul>
+      <li class="menu-item">Pro Tier
+        <ul class="submenu">
+          <li class="menu-item">Copywriting Frameworks
+            <ul class="submenu">
+              <li class="menu-item"><a href="#" onclick="google.script.run.showAidaSidebar()">AIDA (Attention-Interest-Desire-Action)</a></li>
+              <li class="menu-item"><a href="#" onclick="google.script.run.showAccaSidebar()">ACCA (Attention-Comprehension-Conviction-Action)</a></li>
+              <!-- rest of framework menu items -->
+            </ul>
+          </li>
+          <li class="menu-item">Social Media
+            <ul class="submenu">
+              <li class="menu-item">Facebook
+                <ul class="submenu">
+                  <li class="menu-item"><a href="#" onclick="google.script.run.showFacebookadsSidebar()">Facebook Ad Titles and Copy</a></li>
+                  <li class="menu-item"><a href="#" onclick="google.script.run.showFacebookformatSidebar()">Facebook Carousel Prompt</a></li>
+                  <!-- other Facebook items -->
+                </ul>
+              </li>
+              <li class="menu-item">YouTube
+                <ul class="submenu">
+                  <li class="menu-item"><a href="#" onclick="google.script.run.showYoutubecalltoactionSidebar()">YouTube Video Idea Call To Action On Platform</a></li>
+                  <li class="menu-item"><a href="#" onclick="google.script.run.showYoutubetoblogSidebar()">YouTube To Blog Outline Generator</a></li>
+                  <!-- other YouTube items -->
+                </ul>
+              </li>
+              <li class="menu-item">Google
+                <ul class="submenu">
+                  <li class="menu-item"><a href="#" onclick="google.script.run.showGooglelocaladscopySidebar()">Google Local Ad Copy</a></li>
+                  <li class="menu-item"><a href="#" onclick="google.script.run.showGooglemybusinessreviewerSidebar()">Google My Business Review Replies</a></li>
+                  <!-- other Google items -->
+                </ul>
+              </li>
+              <li class="menu-item">LinkedIn
+                <ul class="submenu">
+                  <li class="menu-item"><a href="#" onclick="google.script.run.showLinkedinhooksSidebar()">LinkedIn Hooks</a></li>
+                  <li class="menu-item"><a href="#" onclick="google.script.run.showLinkedinbioSidebar()">LinkedIn Bio</a></li>
+                  <!-- other LinkedIn items -->
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </body>
+</html>

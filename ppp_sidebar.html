@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #333333;
+        color: #ffffff;
+        margin: 0;
+        padding: 20px;
+      }
+
+      h2 {
+        color: #ffb612;
+      }
+
+      .input-field {
+        margin-bottom: 10px;
+      }
+
+      label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 5px;
+      }
+
+      input[type="text"] {
+        width: 100%;
+        padding: 5px; 
+        border-radius: 3px; 
+        border: none; 
+        background-color: #555555; 
+        color: #ffffff;
+      }
+
+      .created-by a {
+        color: white;
+      }
+
+      .light-mode .created-by a {
+        color: black;
+      }
+
+      button {
+        background-color: #4CAF50; 
+        color: white; 
+        padding: 10px; 
+        border-radius: 3px; 
+        border: none; 
+        cursor: pointer;
+      }
+      
+      button:hover {
+        background-color: #45a049;  
+      }
+
+      .mode-buttons {
+        margin-top: 20px;  
+        display: flex;
+        justify-content: center;
+      }
+
+      .mode-buttons button:last-child {
+        margin-left: 20px;
+      }
+      
+      .center-button {
+        display: flex;
+        justify-content: center;
+      }
+
+      .created-by {
+        margin-top: 20px;
+        text-align: center;
+        color: #ffb612;
+      }
+
+      .created-by a {
+        color: white;
+      }
+
+      .light-mode .created-by a {
+        color: black;
+      }
+
+      .dark-mode .created-by {
+        color: #ffffff;
+      }
+    </style>
+    <script>
+      function toggleLightMode() {
+        document.body.classList.add("light-mode");
+        document.body.style.backgroundColor = "#f2f2f2";
+        document.body.style.color = "#000000";
+        var inputs = document.getElementsByTagName("input");
+        for (var i = 0; i < inputs.length; i++) {
+            inputs[i].style.backgroundColor = "#ffffff";
+            inputs[i].style.color = "#000000";
+        }
+        var buttons = document.getElementsByTagName("button");
+        for (var i = 0; i < buttons.length; i++) {
+            buttons[i].style.backgroundColor = "#4CAF50";
+            buttons[i].style.color = "white";
+        }
+        
+        var createdByTextElement = document.querySelector(".created-by");
+        createdByTextElement.classList.add("light-mode");
+      }
+
+      function toggleDarkMode() {
+        document.body.classList.remove("light-mode");
+        document.body.style.backgroundColor = "#333333";
+        document.body.style.color = "#ffffff";
+        var inputs = document.getElementsByTagName("input");
+        for (var i = 0; i < inputs.length; i++) {
+            inputs[i].style.backgroundColor = "#555555";
+            inputs[i].style.color = "#ffffff";
+        }
+        var buttons = document.getElementsByTagName("button");
+        for (var i = 0; i < buttons.length; i++) {
+            buttons[i].style.backgroundColor = "#4CAF50";
+            buttons[i].style.color = "white";
+        }
+        
+        var createdByTextElement = document.querySelector(".created-by");
+        createdByTextElement.classList.add("dark-mode");
+      }
+    </script>
+  </head>
+
+  <body>
+    <h2>PPP Sidebar Generator</h2>
+
+    <div class="input-field">
+      <label for="language">Language:</label>
+      <input type="text" id="language" name="language" placeholder="Enter the language here">
+    </div>
+
+    <div class="input-field">
+      <label for="tone">Tone:</label>
+      <input type="text" id="tone" name="tone" placeholder="Enter the tone here">
+    </div>
+
+    <div class="input-field">
+      <label for="passion">Passion:</label>
+      <input type="text" id="passion" name="passion" placeholder="Enter the passion here">
+    </div>
+
+    <div class="input-field">
+      <label for="promise">Promise:</label>
+      <input type="text" id="promise" name="promise" placeholder="Enter the promise here">
+    </div>
+
+    <div class="input-field">
+      <label for="result1">Result 1:</label>
+      <input type="text" id="result1" name="result1" placeholder="Enter the first result here">
+    </div>
+
+    <div class="input-field">
+      <label for="result2">Result 2:</label>
+      <input type="text" id="result2" name="result2" placeholder="Enter the second result here">
+    </div>
+    
+    <div class="input-field">
+      <label for="prove1">Prove 1:</label>
+      <input type="text" id="prove1" name="prove1" placeholder="Enter the first proof here">
+    </div>
+    
+    <div class="input-field">
+      <label for="prove2">Prove 2:</label>
+      <input type="text" id="prove2" name="prove2" placeholder="Enter the second proof here">
+    </div>
+    
+    <div class="input-field">
+      <label for="prove3">Prove 3:</label>
+      <input type="text" id="prove3" name="prove3" placeholder="Enter the third proof here">
+    </div>
+
+    <div class="center-button">
+      <button onclick="generatePppSidebar()">Generate Sidebar</button>
+    </div>
+
+    <div class="mode-buttons">
+      <button onclick="toggleLightMode()">Light Mode</button>
+      <button onclick="toggleDarkMode()">Dark Mode</button>
+    </div>
+
+    <div class="created-by light-mode">
+      Created by Shane Brunson |
+      <a href="https://authority-forge.com">Authority-forge.com</a>
+      <div>
+    
+        <div>
+          <ol style="padding-top: 1em; color: #ffb612;">
+            <li style="padding-bottom: 1em;"><b>Language:</b> Specifies the language supported by ChatGPT.</li>
+            <li style="padding-bottom: 1em;"><b>Tone:</b> Describes the tone or emotional quality that should be conveyed in the copy.</li>
+            <li style="padding-bottom: 1em;"><b>Passion:</b> Represents the passion or excitement about the product or service.</li>
+            <li style="padding-bottom: 1em;"><b>Promise:</b> Represents the promise or benefit that the product or service offers.</li>
+            <li style="padding-bottom: 1em;"><b>Result 1, 2:</b> Represents the specific results or outcomes that the product or service delivers.</li>
+            <li style="padding-bottom: 1em;"><b>Prove 1, 2, 3:</b> Represents the evidence or proof of the claims being made about the product or service.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function generatePppSidebar() {
+        var language = document.getElementById("language").value;
+        var tone = document.getElementById("tone").value;
+        var passion = document.getElementById("passion").value;
+        var promise = document.getElementById("promise").value;
+        var result1 = document.getElementById("result1").value;
+        var result2 = document.getElementById("result2").value;
+        var prove1 = document.getElementById("prove1").value;
+        var prove2 = document.getElementById("prove2").value;
+        var prove3 = document.getElementById("prove3").value;
+      
+        google.script.run.generatePpp(
+          language,
+          tone,
+          passion,
+          promise,
+          result1,
+          result2,
+          prove1,
+          prove2,
+          prove3
+        );
+      }
+    </script>
+  </body>
+</html>

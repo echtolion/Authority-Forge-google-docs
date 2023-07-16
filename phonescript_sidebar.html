@@ -1,0 +1,50 @@
+// ****** FUNCTION TO SHOW PHONE SCRIPT SIDEBAR ******
+function showPhonescriptSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('phonescript_sidebar')
+    .setTitle('Phone Sales Script Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE PHONE SCRIPT ******
+function generatePhonescript(service, businessType, businessname, employeename, language, tone, writingStyle) {
+  var prompt = "Acting as a professional salesperson, create a cold call phone script with yes and no questions around F.A.Q for the service " + service + ". You will be calling clients in the business of " + businessType + " here is the callers bussines name and employee making the calls, the business name is " + businessname + " and their employee name is " + employeename + ". Address the business types pain points based on the F.A.Q and provide tailored solutions. Write the script in " + language + " language, with a " + tone + " tone and following a " + writingStyle + " writing style. Write the script in a friendly and consultative tone. Do not use high pressure sales tactics. Include natural conversational flow with detailed explanations and relate benefits back to the prospect's needs. Write the script in bullet points and paragraphs. Format it for the caller to be able to loosly follow, Supply a few responses for each yes/no the prospect might give. Give a few Possible Responses for each section of the script and for each possible reply from the reciever, So if they say no, give an example to warm them back up, if they say yes give an example to talk about the service etc. remember this is a cold call script so we are calling the prospect.";
+  
+  var temperature = 0.6;
+  var maxTokens = 8000;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******

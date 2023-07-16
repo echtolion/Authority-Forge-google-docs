@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #333333;
+        color: #ffffff;
+        margin: 0;
+        padding: 20px;
+      }
+
+      h2 {
+        color: #ffb612;
+      }
+
+      .input-field {
+        margin-bottom: 10px;
+      }
+
+      label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 5px;
+      }
+
+      input[type="text"] {
+        width: 100%;
+        padding: 5px; 
+        border-radius: 3px; 
+        border: none; 
+        background-color: #555555; 
+        color: #ffffff;
+      }
+
+      .created-by a {
+        color: white;
+      }
+
+      .light-mode .created-by a {
+        color: black;
+      }
+
+      button {
+        background-color: #4CAF50; 
+        color: white; 
+        padding: 10px; 
+        border-radius: 3px; 
+        border: none; 
+        cursor: pointer;
+      }
+      
+      button:hover {
+        background-color: #45a049;  
+      }
+
+      .mode-buttons {
+        margin-top: 20px;  
+        display: flex;
+        justify-content: center;
+      }
+
+      .mode-buttons button:last-child {
+        margin-left: 20px;
+      }
+      
+      .center-button {
+        display: flex;
+        justify-content: center;
+      }
+
+      .created-by {
+        margin-top: 20px;
+        text-align: center;
+        color: #ffb612;
+      }
+
+      .created-by a {
+        color: white;
+      }
+
+      .light-mode .created-by a {
+        color: black;
+      }
+
+      .dark-mode .created-by {
+        color: #ffffff;
+      }
+    </style>
+    <script>
+      function toggleLightMode() {
+        document.body.classList.add("light-mode");
+        document.body.style.backgroundColor = "#f2f2f2";
+        document.body.style.color = "#000000";
+        var inputs = document.getElementsByTagName("input");
+        for (var i = 0; i < inputs.length; i++) {
+            inputs[i].style.backgroundColor = "#ffffff";
+            inputs[i].style.color = "#000000";
+        }
+        var buttons = document.getElementsByTagName("button");
+        for (var i = 0; i < buttons.length; i++) {
+            buttons[i].style.backgroundColor = "#4CAF50";
+            buttons[i].style.color = "white";
+        }
+        
+        var createdByTextElement = document.querySelector(".created-by");
+        createdByTextElement.classList.add("light-mode");
+      }
+
+      function toggleDarkMode() {
+        document.body.classList.remove("light-mode");
+        document.body.style.backgroundColor = "#333333";
+        document.body.style.color = "#ffffff";
+        var inputs = document.getElementsByTagName("input");
+        for (var i = 0; i < inputs.length; i++) {
+            inputs[i].style.backgroundColor = "#555555";
+            inputs[i].style.color = "#ffffff";
+        }
+        var buttons = document.getElementsByTagName("button");
+        for (var i = 0; i < buttons.length; i++) {
+            buttons[i].style.backgroundColor = "#4CAF50";
+            buttons[i].style.color = "white";
+        }
+        
+        var createdByTextElement = document.querySelector(".created-by");
+        createdByTextElement.classList.add("dark-mode");
+      }
+    </script>
+  </head>
+  <body>
+    <h2>FACEBOOK MANGE BUSY LIFE AD COPY</h2>
+
+    <div class="input-field">
+      <label for="language">Language:</label>
+      <input type="text" id="language" name="language" placeholder="Enter the language here">
+    </div>
+
+    <div class="input-field">
+      <label for="audience">Audience:</label>
+      <input type="text" id="audience" name="audience" placeholder="Enter the target audience here">
+    </div>
+
+    <div class="input-field">
+      <label for="tone">Tone of Voice:</label>
+      <input type="text" id="tone" name="tone" placeholder="Enter the tone of voice here">
+    </div>
+
+    <div class="input-field">
+      <label for="keyword">Keyword:</label>
+      <input type="text" id="keyword" name="keyword" placeholder="Enter the keyword here">
+    </div>
+
+    <div class="input-field">
+      <label for="product">Product:</label>
+      <input type="text" id="product" name="product" placeholder="Enter the product here">
+    </div>
+
+    <div class="input-field">
+      <label for="benefit1">Benefit 1:</label>
+      <input type="text" id="benefit1" name="benefit1" placeholder="Enter the first benefit here">
+    </div>
+
+    <div class="input-field">
+      <label for="benefit2">Benefit 2:</label>
+      <input type="text" id="benefit2" name="benefit2" placeholder="Enter the second benefit here">
+    </div>
+
+    <div class="input-field">
+      <label for="benefit3">Benefit 3:</label>
+      <input type="text" id="benefit3" name="benefit3" placeholder="Enter the third benefit here">
+    </div>
+
+    <div class="input-field">
+      <label for="cta">Call to Action:</label>
+      <input type="text" id="cta" name="cta" placeholder="Enter the call to action here">
+    </div>
+
+    <div class="center-button">
+      <button onclick="generateFacebookmangebusylifePrompt()">Generate Ad Prompt</button>
+    </div>
+
+    <div class="mode-buttons">
+      <button onclick="toggleLightMode()">Light Mode</button>
+      <button onclick="toggleDarkMode()">Dark Mode</button>
+    </div>
+
+    <div class="created-by light-mode">
+      Created by Shane Brunson |
+      <a href="https://authority-forge.com">Authority-forge.com</a>
+    </div>
+
+      <div>
+          <ol style="padding-top: 1em; color: #ffb612;">
+            <li style="padding-bottom: 1em;"><b>Language:</b> Specifies the language supported by ChatGPT.</li>
+            <li style="padding-bottom: 1em;"><b>Audience:</b> Specifies the target audience for the copy.</li>
+            <li style="padding-bottom: 1em;"><b>Tone of Voice:</b> Specifies the tone of voice for the copy.</li>
+            <li style="padding-bottom: 1em;"><b>Keyword:</b> Represents the main keyword for the copy.</li>
+            <li style="padding-bottom: 1em;"><b>Product:</b> Refers to the product or service being promoted.</li>
+            <li style="padding-bottom: 1em;"><b>Benefit 1:</b> Represents the first benefit for the product or service.</li>
+            <li style="padding-bottom: 1em;"><b>Benefit 2:</b> Represents the second benefit for the product or service.</li>
+            <li style="padding-bottom: 1em;"><b>Benefit 3:</b> Represents the third benefit for the product or service.</li>
+            <li style="padding-bottom: 1em;"><b>Call to Action (CTA):</b> Specifies the action the reader should take.</li>
+          </ol>
+        </div>
+
+    <script>
+      function generateFacebookmangebusylifePrompt() {
+        var language = document.getElementById("language").value;
+        var audience = document.getElementById("audience").value;
+        var tone = document.getElementById("tone").value;
+        var keyword = document.getElementById("keyword").value;
+        var product = document.getElementById("product").value;
+        var benefit1 = document.getElementById("benefit1").value;
+        var benefit2 = document.getElementById("benefit2").value;
+        var benefit3 = document.getElementById("benefit3").value;
+        var cta = document.getElementById("cta").value;
+
+        google.script.run.generateFacebookmangebusylifePrompt(
+          language,
+          audience,
+          tone,
+          keyword,
+          product,
+          benefit1,
+          benefit2,
+          benefit3,
+          cta
+        );
+      }
+    </script>
+  </body>
+</html>

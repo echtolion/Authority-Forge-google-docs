@@ -1,0 +1,151 @@
+<html>
+  <head>
+    <base target="_top">
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #333333;
+        color: #ffffff;
+        margin: 0;
+        padding: 20px;
+      }
+
+      h2 {
+        color: #ffb612;
+      }
+
+      .input-field {
+        margin-bottom: 10px;
+      }
+
+      label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 5px;
+      }
+
+      input[type="text"] {
+        width: 100%;
+        padding: 5px; 
+        border-radius: 3px; 
+        border: none; 
+        background-color: #555555; 
+        color: #ffffff;
+      }
+
+      button {
+        background-color: #4CAF50; 
+        color: white; 
+        padding: 10px; 
+        border-radius: 3px; 
+        border: none; 
+        cursor: pointer;
+      }
+      
+      button:hover {
+        background-color: #45a049;  
+      }
+
+      .center-button {
+        display: flex;
+        justify-content: center;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h2>SCORE (Simple, Concise, Outcome-driven, Relevant and Emotional)</h2>
+
+    <div class="input-field">
+      <label for="language">Language:</label>
+      <input type="text" id="language" name="language" placeholder="Enter the language here">
+    </div>
+
+    <div class="input-field">
+      <label for="tone">Tone:</label>
+      <input type="text" id="tone" name="tone" placeholder="Enter the tone here">
+    </div>
+
+    <div class="input-field">
+      <label for="audience">Audience:</label>
+      <input type="text" id="audience" name="audience" placeholder="Enter the target audience here">
+    </div>
+
+    <div class="input-field">
+      <label for="benefit1">Benefit 1:</label>
+      <input type="text" id="benefit1" name="benefit1" placeholder="Enter the first benefit here">
+    </div>
+
+    <div class="input-field">
+      <label for="benefit2">Benefit 2:</label>
+      <input type="text" id="benefit2" name="benefit2" placeholder="Enter the second benefit here">
+    </div>
+
+    <div class="input-field">
+      <label for="benefit3">Benefit 3:</label>
+      <input type="text" id="benefit3" name="benefit3" placeholder="Enter the third benefit here">
+    </div>
+
+    <div class="input-field">
+      <label for="painpoints1">Pain Point 1:</label>
+      <input type="text" id="painpoints1" name="painpoints1" placeholder="Enter the first pain point here">
+    </div>
+
+    <div class="input-field">
+      <label for="painpoints2">Pain Point 2:</label>
+      <input type="text" id="painpoints2" name="painpoints2" placeholder="Enter the second pain point here">
+    </div>
+
+    <div class="input-field">
+      <label for="cta">Call to Action (CTA):</label>
+      <input type="text" id="cta" name="cta" placeholder="Enter the call to action here">
+    </div>
+
+    <div class="input-field">
+      <label for="product">Product:</label>
+      <input type="text" id="product" name="product" placeholder="Enter the product name here">
+    </div>
+
+    <div class="center-button">
+      <button onclick="generateScorePrompt()">Generate Prompt</button>
+    </div>
+      <div>
+        <ol style="padding-top: 1em; color: #ffb612;">
+          <li style="padding-bottom: 1em;"><b>Language:</b> Specifies the language supported by ChatGPT.</li>
+          <li style="padding-bottom: 1em;"><b>Tone:</b> Describes the tone or emotional quality that should be conveyed in the copy.</li>
+          <li style="padding-bottom: 1em;"><b>Audience:</b> Represents the target audience for the sales copy.</li>
+          <li style="padding-bottom: 1em;"><b>Benefit 1, 2, 3:</b> Represents the benefits of the product or service.</li>
+          <li style="padding-bottom: 1em;"><b>Pain Point 1, 2:</b> Represents the pain points or challenges faced by the audience.</li>
+          <li style="padding-bottom: 1em;"><b>Call to Action (CTA):</b> Represents the desired action that the audience should take.</li>
+          <li style="padding-bottom: 1em;"><b>Product:</b> Refers to the product or service being promoted.</li>
+        </ol>
+      </div>
+    <script>
+      function generateScorePrompt() {
+        var language = document.getElementById("language").value;
+        var tone = document.getElementById("tone").value;
+        var audience = document.getElementById("audience").value;
+        var benefit1 = document.getElementById("benefit1").value;
+        var benefit2 = document.getElementById("benefit2").value;
+        var benefit3 = document.getElementById("benefit3").value;
+        var painpoints1 = document.getElementById("painpoints1").value;
+        var painpoints2 = document.getElementById("painpoints2").value;
+        var cta = document.getElementById("cta").value;
+        var product = document.getElementById("product").value;
+
+        google.script.run.generateScorePrompt(
+          language,
+          tone,
+          audience,
+          benefit1,
+          benefit2,
+          benefit3,
+          painpoints1,
+          painpoints2,
+          cta,
+          product
+        );
+      }
+    </script>
+  </body>
+</html>

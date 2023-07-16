@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #333333;
+        color: #ffffff;
+        margin: 0;
+        padding: 20px;
+      }
+
+      h2 {
+        color: #ffb612;
+      }
+
+      .input-field {
+        margin-bottom: 10px;
+      }
+
+      label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 5px;
+      }
+
+      input[type="text"] {
+        width: 100%;
+        padding: 5px; 
+        border-radius: 3px; 
+        border: none; 
+        background-color: #555555; 
+        color: #ffffff;
+      }
+
+      .created-by {
+        margin-top: 20px;
+        text-align: center;
+        color: #ffb612;
+      }
+
+      .created-by a {
+        color: white;
+      }
+
+      .light-mode .created-by a {
+        color: black;
+      }
+
+      .dark-mode .created-by {
+        color: #ffffff;
+      }
+
+      button {
+        background-color: #4CAF50; 
+        color: white; 
+        padding: 10px; 
+        border-radius: 3px; 
+        border: none; 
+        cursor: pointer;
+        margin-top: 1em;
+      }
+      
+      button:hover {
+        background-color: #45a049;  
+      }
+      
+      .center-button {
+        display: flex;
+        justify-content: center;
+      }
+
+      .mode-buttons {
+        margin-top: 1em;
+      }
+
+      .mode-buttons button {
+        margin-right: 1em;
+      }
+
+      .description {
+        color: #ffb612;
+      }
+    </style>
+    <script>
+      function toggleLightMode() {
+        document.body.classList.add("light-mode");
+        document.body.style.backgroundColor = "#f2f2f2";
+        document.body.style.color = "#000000";
+        var inputs = document.getElementsByTagName("input");
+        for (var i = 0; i < inputs.length; i++) {
+            inputs[i].style.backgroundColor = "#ffffff";
+            inputs[i].style.color = "#000000";
+        }
+        
+        var createdByTextElement = document.querySelector(".created-by");
+        createdByTextElement.classList.add("light-mode");
+      }
+
+      function toggleDarkMode() {
+        document.body.classList.remove("light-mode");
+        document.body.style.backgroundColor = "#333333";
+        document.body.style.color = "#ffffff";
+        var inputs = document.getElementsByTagName("input");
+        for (var i = 0; i < inputs.length; i++) {
+            inputs[i].style.backgroundColor = "#555555";
+            inputs[i].style.color = "#ffffff";
+        }
+       
+        var createdByTextElement = document.querySelector(".created-by");
+        createdByTextElement.classList.add("dark-mode");
+      }
+    </script>
+  </head>
+
+  <body>
+    <h2>HOOK (Hook, Offer, Offer, Kicker) Prompt Generator</h2>
+
+    <div class="input-field">
+      <label for="role">Role:</label>
+      <input type="text" id="role" name="role" placeholder="Enter the role here">
+      <div class="description"><b>Description:</b> Represents the role of the expert who is writing the sales copy.</div>
+    </div>
+
+    <div class="input-field">
+      <label for="language">Language:</label>
+      <input type="text" id="language" name="language" placeholder="Enter the language here">
+      <div class="description"><b>Description:</b> Specifies the language supported by ChatGPT.</div>
+    </div>
+
+    <div class="input-field">
+      <label for="tone">Tone:</label>
+      <input type="text" id="tone" name="tone" placeholder="Enter the tone here">
+      <div class="description"><b>Description:</b> Describes the tone or emotional quality that should be conveyed in the copy.</div>
+    </div>
+
+    <div class="input-field">
+      <label for="hook">Hook:</label>
+      <input type="text" id="hook" name="hook" placeholder="Enter the hook here">
+      <div class="description"><b>Description:</b> Represents the hook for the sales copy.</div>
+    </div>
+
+    <div class="input-field">
+      <label for="offer">Offer 1:</label>
+      <input type="text" id="offer" name="offer" placeholder="Enter the first offer here">
+      <div class="description"><b>Description:</b> Represents the first offer of the product or service.</div>
+    </div>
+
+    <div class="input-field">
+      <label for="offer2">Offer 2:</label>
+      <input type="text" id="offer2" name="offer2" placeholder="Enter the second offer here">
+      <div class="description"><b>Description:</b> Represents the second offer of the product or service.</div>
+    </div>
+
+    <div class="input-field">
+      <label for="kicker">Kicker:</label>
+      <input type="text" id="kicker" name="kicker" placeholder="Enter the kicker here">
+      <div class="description"><b>Description:</b> Represents the kicker of the sales copy.</div>
+    </div>
+
+    <div class="input-field">
+      <label for="writingstyle">Writing Style:</label>
+      <input type="text" id="writingstyle" name="writingstyle" placeholder="Enter the writing style here">
+      <div class="description"><b>Description:</b> Specifies the writing style or format for the sales copy.</div>
+    </div>
+
+    <div class="input-field">
+      <label for="product">Product:</label>
+      <input type="text" id="product" name="product" placeholder="Enter the product here">
+      <div class="description"><b>Description:</b> Refers to the product or service being promoted.</div>
+    </div>
+
+    <div class="input-field">
+      <label for="wordcountmin">Minimum Word Count:</label>
+      <input type="text" id="wordcountmin" name="wordcountmin" placeholder="Enter the minimum word count here">
+      <div class="description"><b>Description:</b> Specifies the minimum word count for the generated prompt.</div>
+    </div>
+
+    <div class="input-field">
+      <label for="wordcountmax">Maximum Word Count:</label>
+      <input type="text" id="wordcountmax" name="wordcountmax" placeholder="Enter the maximum word count here">
+      <div class="description"><b>Description:</b> Specifies the maximum word count for the generated prompt.</div>
+    </div>
+
+    <div class="center-button">
+      <button onclick="generateHookPrompt()">Generate Prompt</button>
+    </div>
+
+    <div class="center-button mode-buttons">
+      <button onclick="toggleLightMode()">Light Mode</button>
+      <button onclick="toggleDarkMode()">Dark Mode</button>
+    </div>
+
+    <div class="created-by light-mode">
+      Created by Shane Brunson |
+      <a href="https://authority-forge.com">Authority-forge.com</a>
+    </div>
+
+    <script>
+      function generateHookPrompt() {
+        var role = document.getElementById("role").value;
+        var language = document.getElementById("language").value;
+        var tone = document.getElementById("tone").value;
+        var hook = document.getElementById("hook").value;
+        var offer = document.getElementById("offer").value;
+        var offer2 = document.getElementById("offer2").value;
+        var kicker = document.getElementById("kicker").value;
+        var writingstyle = document.getElementById("writingstyle").value;
+        var product = document.getElementById("product").value;
+        var wordcountmin = document.getElementById("wordcountmin").value;
+        var wordcountmax = document.getElementById("wordcountmax").value;
+
+        google.script.run.generateHookPrompt(
+          role,
+          language,
+          tone,
+          hook,
+          offer,
+          offer2,
+          kicker,
+          writingstyle,
+          product,
+          wordcountmin,
+          wordcountmax
+        )
+      }
+    </script>
+  </body>
+</html>
