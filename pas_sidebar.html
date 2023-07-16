@@ -95,13 +95,13 @@
         document.body.style.color = "#000000";
         var inputs = document.getElementsByTagName("input");
         for (var i = 0; i < inputs.length; i++) {
-            inputs[i].style.backgroundColor = "#ffffff";
-            inputs[i].style.color = "#000000";
+          inputs[i].style.backgroundColor = "#ffffff";
+          inputs[i].style.color = "#000000";
         }
         var buttons = document.getElementsByTagName("button");
         for (var i = 0; i < buttons.length; i++) {
-            buttons[i].style.backgroundColor = "#4CAF50";
-            buttons[i].style.color = "white";
+          buttons[i].style.backgroundColor = "#4CAF50";
+          buttons[i].style.color = "white";
         }
         
         var createdByTextElement = document.querySelector(".created-by");
@@ -114,13 +114,13 @@
         document.body.style.color = "#ffffff";
         var inputs = document.getElementsByTagName("input");
         for (var i = 0; i < inputs.length; i++) {
-            inputs[i].style.backgroundColor = "#555555";
-            inputs[i].style.color = "#ffffff";
+          inputs[i].style.backgroundColor = "#555555";
+          inputs[i].style.color = "#ffffff";
         }
         var buttons = document.getElementsByTagName("button");
         for (var i = 0; i < buttons.length; i++) {
-            buttons[i].style.backgroundColor = "#4CAF50";
-            buttons[i].style.color = "white";
+          buttons[i].style.backgroundColor = "#4CAF50";
+          buttons[i].style.color = "white";
         }
         
         var createdByTextElement = document.querySelector(".created-by");
@@ -130,7 +130,12 @@
   </head>
 
   <body>
-    <h2>PAS (Problem, Agitate, Solution) Prompt Generator</h2>
+    <h2>PAS Outline Generator</h2>
+
+    <div class="input-field">
+      <label for="keyword1">Keyword:</label>
+      <input type="text" id="keyword1" name="keyword1" placeholder="Enter the keyword here">
+    </div>
 
     <div class="input-field">
       <label for="language">Language:</label>
@@ -143,17 +148,12 @@
     </div>
 
     <div class="input-field">
-      <label for="problem">Problem:</label>
-      <input type="text" id="problem" name="problem" placeholder="Enter the problem here">
-    </div>
-    
-    <div class="input-field">
-      <label for="solution">Solution:</label>
-      <input type="text" id="solution" name="solution" placeholder="Enter the solution here">
+      <label for="writingStyle">Writing Style:</label>
+      <input type="text" id="writingStyle" name="writingStyle" placeholder="Enter the writing style here">
     </div>
 
     <div class="center-button">
-      <button onclick="generatePas()">Generate Prompt</button>
+      <button onclick="generatePas()">Generate Outline</button>
     </div>
 
     <div class="mode-buttons">
@@ -163,32 +163,31 @@
 
     <div class="created-by light-mode">
       Created by Shane Brunson |
-      <a href="https://authority-forge.com">Authority-forge.com</a>
-      <div>
-    
-        <div>
-          <ol style="padding-top: 1em; color: #ffb612;">
-            <li style="padding-bottom: 1em;"><b>Language:</b> Specifies the language supported by ChatGPT.</li>
-            <li style="padding-bottom: 1em;"><b>Tone:</b> Describes the tone or emotional quality that should be conveyed in the copy.</li>
-            <li style="padding-bottom: 1em;"><b>Problem:</b> Represents the problem or pain point that the product or service solves.</li>
-            <li style="padding-bottom: 1em;"><b>Solution:</b> Represents the solution or benefit that the product or service offers.</li>
-          </ol>
-        </div>
+      <a href="https://www.authority-forge.com">Authority-forge.com</a>
 
-    <script>
-      function generatePas() {
+      <div class="tips">
+        <ol style="padding-top: 1em;">
+          <li style="padding-bottom: 1em;"><b>Keyword:</b> Specifies the keyword for the PAS outline.</li>
+          <li style="padding-bottom: 1em;"><b>Language:</b> Specifies the language for the PAS outline.</li>
+          <li style="padding-bottom: 1em;"><b>Tone:</b> Specifies the tone for the PAS outline.</li>
+          <li style="padding-bottom: 1em;"><b>Writing Style:</b> Specifies the writing style for the PAS outline.</li>
+        </ol>
+      </div>
+      <script>
+        function generatePas() {
+        var keyword1 = document.getElementById("keyword1").value;
         var language = document.getElementById("language").value;
         var tone = document.getElementById("tone").value;
-        var problem = document.getElementById("problem").value;
-        var solution = document.getElementById("solution").value;
-      
+        var writingStyle = document.getElementById("writingStyle").value;
+
         google.script.run.generatePas(
+          keyword1,
           language,
           tone,
-          problem,
-          solution
-        )
+          writingStyle
+        );
       }
-    </script>
+      </script>
+    </div>
   </body>
 </html>

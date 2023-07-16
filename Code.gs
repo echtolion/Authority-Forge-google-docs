@@ -70,7 +70,7 @@ function logout() {
   var html = HtmlService.createHtmlOutput(
     '<h2>Authorization Required</h2>' +
     '<p>Please authorize the script by clicking the link below:</p>' +
-    '<a href="' + authorizationUrl + '" target="_blank">Authorize</a>'
+    '<a href=" + authorizationUrl + " target="_blank">Authorize</a>'
   );
 
   // Show the sidebar with the authorization content
@@ -264,6 +264,9 @@ function createProMenu() {
       .addItem('YAN (You, Action, Now)', 'showYanSidebar')
       )
     .addSubMenu(ui.createMenu('Social Media')
+      .addItem('Generate Unique Social Media Post Idea', 'showUniquessocialmediapostsSidebar')
+      .addItem('Generate Social Media Plan Based On Niche', 'showSocialmediaplannerSidebar')
+      .addItem('Generate Influerencer Type Of Posts', 'showSocialmediainfluencerSidebar')
       .addSubMenu(ui.createMenu('Facebook')
         .addItem('Facebook Ad Titles and Copy', 'showFacebookadsSidebar') 
         .addItem('Facebook Carousel Prompt', 'showFacebookformatSidebar')
@@ -282,17 +285,20 @@ function createProMenu() {
         .addItem('YouTube Video Idea Compare Products or Services', 'showYoutubecompareSidebar')
         .addItem('YouTube Video Idea Help With Goals', 'showYoutubehelpwithgoalsSidebar')
         .addItem('YouTube Video Idea Overcome Objections', 'showYoutubeovercomeobjectiveSidebar')
+        .addItem('Thumbnail Designer', 'showThumbnaildesignerSidebar')
       )
       .addSubMenu(ui.createMenu('Google')
+        .addItem('Gooogle Better AD COPY', 'showBetterGoogleAdsSidebar')
         .addItem('Google Local Ad Copy', 'showGooglelocaladscopySidebar')
         .addItem('Google My Business Review Replies', 'showGooglemybusinessreviewerSidebar')
         .addItem('Google High CTR Titles & Meta Descriptions','showGooglehighctrSidebar')
         .addItem('Google My Business Posts', 'showGooglemybusinesstenpostsSidebar')
-        .addItem('LinkedIn Hooks','showLinkedinhooksSidebar')
       )
       .addSubMenu(ui.createMenu('LinkedIn')
         .addItem('LinkedIn Bio','showLinkedinbioSidebar')
         .addItem('LinkedIn Hashtag Maker','showHashtagmakerSidebar')
+        .addItem('LinkedIn Hooks','showLinkedinhooksSidebar')
+        .addItem('LinkedIn Meta Descriptons','showLinkedinmetadescriptionSidebar')
       ))
     .addSubMenu(ui.createMenu('E-Mail & Phone Marketing')
       .addSubMenu(ui.createMenu('E-Mail & Phone Marketing')
@@ -316,6 +322,7 @@ function createProMenu() {
         .addItem("Resources For Subject Matter", "showResourcesonsubjectSidebar")
         .addItem("Generate Schema For Blog Post", "showSchemablogpostSidebar")
         .addItem('Tips On Subject Matter', 'showTipsonsubjectSidebar')
+        .addItem('Travel Guide', 'showTravelplanblogpostSidebar')
         .addItem('Question in Blog Title', 'showQuestionblogtitlesSidebar')
       )
       .addSubMenu(ui.createMenu('Keywords')
@@ -341,15 +348,20 @@ function createProMenu() {
       )
       .addSubMenu(ui.createMenu("Website Design")
         .addItem("Generate A Website Redesign Plan", "showWebsiteredesignSidebar")
+        .addItem("Landing Page Copy", "showWritelandpagecopySidebar")
         .addItem("Brainstorm Website Idea's", "showBrainstormwebsitesSidebar")
+        .addItem("Domain Generator", "showDomainnamesSidebar")
+        .addItem("Generate H1 Idea's With Intoduction", "showHeadersoneSidebar")
+        .addItem("Generate H2 Idea's With Paragraphs", "showHeaderstwoSidebar")
+        .addItem("Generate H3 Idea's With Paragraphs", "showHeadersthreeSidebar")
         .addItem("Generate List of Subheaders for a topic", "showSubheadersSidebar")
-        .addItem("Generate List of Sections Titles for a topic", "showSectionsSidebar")
         .addItem("Generate List of Chapter Titles for a topic", "showChaptertitlesSidebar")
         .addItem("Generate List of Potential Chapter or Section Titles in this Topic", "showChapterorsectiontitlesintopicSidebar")
         .addItem("Generate List of Headings that include a question on topic", "showHeadersquestionstopicSidebar")
         .addItem("Generate Schema From Url", "showSchemafromurlSidebar")
-        .addItem('Thumbnail Designer', 'showThumbnaildesignerSidebar')
-        .addItem('Generate Product Collection Summary (+Meta fields & H1)', 'showProductdescriptionfromlistSidebar') 
+        .addItem('Generate Product Collection Summary (+Meta fields & H1)', 'showProductdescriptionfromlistSidebar')
+        .addItem('Headers With Facts & Stats', 'showHeaderfactorstatSidebar')
+        .addItem('Simple SVG Generator', 'showSvgdesignerSidebar')   
       )
       .addSubMenu(ui.createMenu("Product Research")
         .addItem("Compare 2 Products", "showCompareproductsSidebar")
@@ -361,6 +373,9 @@ function createProMenu() {
         .addItem("Compare Durability & Lifespan of 2 products", "showComparedurabilityandlifespanSidebar")
         .addItem("Compare Performance & Functionailty of 2 products", "showCompareperforamnceandfunctionSidebar")
         .addItem("Compare Company Policies and Customer Support", "showComparepoliciesandcustomersupportSidebar")
+        .addItem("Compare Company Review & Star Rating", "showCompareproductsandreviewSidebar")
+        .addItem("Compare Performance & Functionaility", "showCompareperformanceandfunctionSidebar")
+        .addItem("Personal Shopper Based on Budget And Demographics", "showPersonalshopperSidebar")
       )
       .addSubMenu(ui.createMenu("Content Creation & SEO")
         .addItem("Answer A Question", "showAnswerthisSidebar")
@@ -380,12 +395,15 @@ function createProMenu() {
         .addItem("Food Recipe", "showFoodrecipeSidebar")
         .addItem("F.A.Q on Subject/Item", "showFaqonitemSidebar")
         .addItem("Generate Product Description", "showProductdescriptionsSidebar")
+        .addItem("Generate Titles", "showTitlegenforwrittenworkSidebar")
         .addItem("MECE framework", "showMeceSidebar")
         .addItem("Miss Conceptions About Topic", "showMissconecptionsSidebar")
         .addItem("Most Popular Content in The Industry", "showMostpopularcontentforSidebar")
         .addItem("Resources For Subject Matter", "showResourcesonsubjectSidebar")
         .addItem('Tips On Subject Matter', 'showTipsonsubjectSidebar')
-        .addItem('Thumbnail Designer', 'showThumbnaildesignerSidebar')
+        .addItem('Tech Writer for Instruction Guide', 'showTechwriterSidebar')
+        .addItem('Tech Reviewer For Product Vs Comepetiors', 'showTechreviewsSidebar')
+        .addItem('Personal Chef Food Plan Based On Diet and Allergies', 'showPersonalchefSidebar')
       )
       .addSubMenu(ui.createMenu('Re-Writing')
         .addItem('Re-write To Be More Concise', 'showRewritemoreconciseSidebar')
@@ -403,7 +421,29 @@ function createProMenu() {
         .addItem('Re-write This Paragraph, Focus on Clarity & Brevity', 'showRewriteclaritySidebar')
         .addItem('Re-write This Paragraph in Simpler Words', 'showRewritesimplierwordsSidebar')
         .addItem("Re-write This Sentence To Sound Smarter and or more Professional", "showRewritesoundsmartSidebar")
+        
       )
+      .addSubMenu(ui.createMenu('Business')
+        .addItem('Start Up Idea Generator', 'showStartupgenSidebar')
+        .addItem('Solve IT Issues', 'showItexpertSidebar')
+        .addItem('Password Generator', 'showPasswordgenSidebar')
+        .addItem('Recruiter Idea Generator', 'showRecruiterSidebar')
+        .addItem('Advertising Plan Generator', 'showAdvertiserplanSidebar')
+        
+      )
+
+      .addSubMenu(ui.createMenu('Coding')
+        .addItem('Design Outline for Application', 'showFronenddevSidebarr')
+        .addItem('Regex Generator', 'showRegexgenSidebar')
+        .addItem('Design Outline Full Stack Application', 'showFullstackdevSidebar')
+        
+      )
+
+      .addSubMenu(ui.createMenu('Imaging')
+        .addItem('Midjourney Prompt Generator', 'showMidjourneypromptsSidebar')
+        
+      )
+    ;
     ;
 
   return proTierMenu;
@@ -692,9 +732,9 @@ function generateBabPrompt(
   var prompt =
     "As a " +
     role +
-    ", write an article in this " + language + "BAB framework with a clickbait-style title that includes the keyword '" +
+    ", write an article in this " + language + "BAB framework with a clickbait-style title that includes the keyword " +
     keyword +
-    "'. Once you have your audience's attention, explain the readers' " +
+    ". Once you have your audience's attention, explain the readers' " +
     challenge +
     " in greater detail to help them see why they need " +
     product +
@@ -2127,9 +2167,9 @@ function generateSlapPrompt(
     tone +
     ". Your copy should be relevant to the interests and needs of " +
     audience +
-    ". Write a title in the style of clickbait for the keyword '" +
+    ". Write a title in the style of clickbait for the keyword " +
     keyword +
-    "'. Now, get the reader interested in the " +
+    ". Now, get the reader interested in the " +
     product +
     " by highlighting these benefits: " +
     benefit1 +
@@ -3348,69 +3388,6 @@ function generateYoutubecalltoactionPrompt(
 
 
 
-// GENERATE PROMPT FOR YOUTUBE TO BLOG GENERATOR//
-function showYoutubetoblogSidebar() {
-  var html = HtmlService.createHtmlOutputFromFile('youtubetoblog_sidebar.html')
-    .setTitle('YOUTUBE TO BLOG OUTLINE GENERATOR');
-  DocumentApp.getUi().showSidebar(html);
-}
-
-function generateYoutubetoblogPrompt(
-  language,
-  tone,
-  audience,
-  transcript
-
-) {
-  var prompt = "Acting as a copy writer, use strong action words, be clear and concise to the point, do not use complex words." +
-  " Write in this language " +
-  language +
-  "in this tone of voice " + 
-  tone +
-  "write for this audience: " + 
-  audience +
-  "turn this Youtube transcript into a blog post:" +
-  transcript +
-  "write it in markup, include titles, headers and table of cotent. Include any step by steps or direcions if needed, expand and be very detailed if you can.";
-
-  var temperature = 0.6;
-  var maxTokens = 2096;
-
-  const requestBody = {
-    model: model,
-    messages: [{ role: 'system', content: prompt }],
-    temperature: temperature,
-    max_tokens: maxTokens,
-  };
-
-  const requestOptions = {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: 'Bearer ' + apiKey,
-    },
-    payload: JSON.stringify(requestBody),
-  };
-
-  // Call the OpenAI API
-  const response = UrlFetchApp.fetch(
-    'https://api.openai.com/v1/chat/completions',
-    requestOptions
-  );
-
-  // Parse the response and get the generated text
-  var responseText = response.getContentText();
-  var json = JSON.parse(responseText);
-  var generatedText = json.choices[0].message.content;
-
-  // Append the generated prompt to the current Google Document
-  var document = DocumentApp.getActiveDocument();
-  var body = document.getBody();
-  body.appendParagraph(generatedText);
-}
-//END PROMPT//
-
-
 // GENERATE PROMPT FOR YOUTUBE TO SOCIAL MEDIA POSTS//
 function showYoutubetosocialmediaSidebar() {
   var html = HtmlService.createHtmlOutputFromFile('youtubetosocialmedia_sidebar.html')
@@ -4303,137 +4280,9 @@ function generateLinkedinbio(
 
 
 
-// GENERATE PROMPT FOR HASHTAG MAKER//
-function showHashtagmakerSidebar() {
-  var html = HtmlService.createHtmlOutputFromFile('hashtagmaker_sidebar.html')
-    .setTitle('LINKEDIN HASH TAG MAKER');
-  DocumentApp.getUi().showSidebar(html);
-}
-// GENERATE PROMPT FOR LINKEDIN BIO//
-function generateHashtagmaker(
-  language,
-  tone,
-  keyword1
-  ) {
-  // Create a prompt
-  var prompt = " Write in this language " +
-  language +
-  " in this tone of voice " + 
-  tone +
-  "Create a hashtags for:" +
-   keyword1 + 
-   "that are often used on social media platforms in a list format.";
-  var temperature = 0.6;
-  var maxTokens = 2096;
-
-  const requestBody = {
-    model: model,
-    messages: [{ role: 'system', content: prompt }],
-    temperature: temperature,
-    max_tokens: maxTokens,
-  };
-
-  const requestOptions = {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: 'Bearer ' + apiKey,
-    },
-    payload: JSON.stringify(requestBody),
-  };
-
-  // Call the OpenAI API
-  const response = UrlFetchApp.fetch(
-    'https://api.openai.com/v1/chat/completions',
-    requestOptions
-  );
-
-  // Parse the response and get the generated text
-  var responseText = response.getContentText();
-  var json = JSON.parse(responseText);
-  var generatedText = json.choices[0].message.content;
-
-  // Append the generated prompt to the current Google Document
-  var document = DocumentApp.getActiveDocument();
-  var body = document.getBody();
-  body.appendParagraph(generatedText);
-}
-//END PROMPT//
-
-
-
 
 
 ////////////////////// Start EMAIL and PHone ScripT Prompts /////////////////////
-
-
-// GENERATE PROMPT TO CREATE A PHONES Cold CALL SCRIPT//
-function showPhonescriptSidebar() {
-  var html = HtmlService.createHtmlOutputFromFile('phonescript_sidebar.html')
-    .setTitle('Phone Cold Sales Script');
-  DocumentApp.getUi().showSidebar(html);
-}
-// GENERATE PROMPT FOR PHONES SALES SCRIPT//
-function generateColdSalesScript(
-  language,
-  tone,
-  product,
-  prospect
-  ) {
-  // Create a prompt
-  var prompt = " Write in this language " +
-  language +
-  " in this tone of voice " + 
-  tone +
-  "acting as a professional salsman write a cold call phone script with yes and no questions for a service" +
-  product + "calling clients in business of" +
-  prospect +
-  "pain points and solutions.  Write the script in a friendly and consultative tone. Do not use high pressure sales tactics. Include natural conversational flow with detailed explanations and relate benefits back to the prospect's needs. Write the script in bullet points and paragraphs. Format it for the caller to be able to loosly follow, Supply a few responses for each yes/no the prospect might give. Give a few Possible Responses for each section of the script. remember this is a cold call script so we are calling the prospect."
-   ;
-  var temperature = 0.6;
-  var maxTokens = 2096;
-
-  const requestBody = {
-    model: model,
-    messages: [{ role: 'system', content: prompt }],
-    temperature: temperature,
-    max_tokens: maxTokens,
-  };
-
-  const requestOptions = {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: 'Bearer ' + apiKey,
-    },
-    payload: JSON.stringify(requestBody),
-  };
-
-  // Call the OpenAI API
-  const response = UrlFetchApp.fetch(
-    'https://api.openai.com/v1/chat/completions',
-    requestOptions
-  );
-
-  // Parse the response and get the generated text
-  var responseText = response.getContentText();
-  var json = JSON.parse(responseText);
-  var generatedText = json.choices[0].message.content;
-
-  // Append the generated prompt to the current Google Document
-  var document = DocumentApp.getActiveDocument();
-  var body = document.getBody();
-  body.appendParagraph(generatedText);
-}
-//END PROMPT//
-
-
-
-
-
-
-
-
 
 
 // GENERATE PROMPT TO CREATE INBOUND PHONE LEAD SCRIPT//
@@ -4632,7 +4481,7 @@ function showActionablelogtitlesSidebar() {
 
 // GENERATE ACTIONABLE BLOG TITLES //
 function generateActionableBlogTitles(keywords, topic) {
-  var prompt = "Generate 3 actionable blog titles for the topic '" + topic + "' using the keywords: " + keywords;
+  var prompt = "Generate 3 actionable blog titles for the topic " + topic + " using the keywords: " + keywords;
 
   var temperature = 0.6;
   var maxTokens = 2096;
@@ -4680,7 +4529,7 @@ function showBlogideasSidebar() {
 
 // GENERATE BLOG IDEAS //
 function generateBlogIdeas(topic, wordCount) {
-  var prompt = "Generate " + wordCount + " blog ideas for the topic '" + topic + "'.";
+  var prompt = "Generate " + wordCount + " blog ideas for the topic " + topic + ".";
 
 var temperature = 0.6;
   var maxTokens = 2096;
@@ -4817,4 +4666,3617 @@ function generateCatchyblogtitlesPrompt(language, tone, number) {
 
   // Append the generated text as a new paragraph
   body.appendParagraph(generatedText);
+}
+
+
+// ****** FUNCTION TO SHOW TITLES SIDEBAR ******
+function showTitlesSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('titles_sidebar')
+    .setTitle('Titles');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE TITLES ******
+function generateTitles(numberOfTitles, topic, language, tone, writingStyle, keyword1, keyword2, keyword3) {
+  var prompt = "Generate " + numberOfTitles + " captivating blog titles for the topic " + topic + ". Write them in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style. Incorporate the keywords " + keyword1 + ", " + keyword2 + ", and " + keyword3 + " to optimize the titles for SEO.";
+
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content;
+
+  // Append the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO SHOW TITLES SIDEBAR ******
+function showTitlesSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('titles_sidebar')
+    .setTitle('Titles');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE TITLES ******
+function generateTitles(numberOfTitles, topic, language, tone, writingStyle, keyword1, keyword2, keyword3) {
+  var prompt = "Generate " + numberOfTitles + " captivating blog titles for the topic " + topic + ". Write them in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style. Incorporate the keywords " + keyword1 + ", " + keyword2 + ", and " + keyword3 + " to optimize the titles for SEO.";
+
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Handle the response from the OpenAI API
+  const handleResponse = function(response) {
+    var responseText = response.getContentText();
+    var json = JSON.parse(responseText);
+    var generatedText = json.choices[0].message.content;
+
+    // Append the generated prompt to the current Google Document
+    var document = DocumentApp.getActiveDocument();
+    var body = document.getBody();
+    body.appendParagraph(generatedText);
+  };
+
+  // Pass the response to the handler
+  handleResponse(response);
+}
+
+
+
+
+// ****** FUNCTION TO SHOW ARTICLE WRITER SIDEBAR ******
+function showArticlewritterSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('articlewritter_sidebar')
+    .setTitle('H1 Topic Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE ARTICLE ******
+function generateArticle(topic, language, tone, writingStyle) {
+  var prompt = "Write a detailed blog post on the topic " + topic + ". Use " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style. Include a descriptive introduction, H1 heading, H1 paragraph, H2 heading, H2 paragraph, H3 heading, H3 paragraph, and a conclusion.";
+  
+}
+
+// ****** FUNCTION TO APPEND GENERATED TEXT FOR ARTICLE GENERATION ******
+function appendGeneratedTextForArticle() {
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** FUNCTION TO SHOW KEYWORD LIST SIDEBAR ******
+function showKeywordlistSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('keywordlist_sidebar')
+    .setTitle('Keyword Idea Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE KEYWORD LIST ******
+function generateKeywordlist(topic1, topic2, topic3, topic4, language, tone, writingStyle) {
+  var prompt = "Provide the top 10 keywords and 10 of their ingrams for the topic " + topic1 + ". Then, list the top 10 long-tail keywords and ingrams for the topic " + topic2 + ". Next, list the top 10 long-tail keywords and ingrams for the topic " + topic3 + ". Finally, list the top 10 long-tail keywords and ingrams for the topic " + topic4 + ". Write them in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.";
+  
+}
+
+// ****** FUNCTION TO APPEND GENERATED TEXT FOR KEYWORD GENERATION ******
+function appendGeneratedTextForKeywords() {
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+
+// ****** FUNCTION TO SHOW ARTICLE TABLE OF CONTENT SIDEBAR ******
+function showArticletableofcontentSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('articletableofcontent_sidebar')
+    .setTitle('Generate Article Table of Contents');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE ARTICLE TABLE OF CONTENTS ******
+function generateArticletableofcontent(title, language, tone, writingStyle) {
+  var prompt = "From the title " + title + " written in " + language + " language with a " + tone + " tone and following a " + writingStyle + " writing style, write a table of contents for a 700-word post.";
+  
+}
+
+// ****** FUNCTION TO APPEND GENERATED TEXT FOR ARTICLE TABLE OF CONTENTS ******
+function appendGeneratedTextForTableOfContents() {
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** FUNCTION TO SHOW FOOD RECIPE SIDEBAR ******
+function showFoodrecipeSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('foodrecipe_sidebar')
+    .setTitle('Food Recipe Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE FOOD RECIPE ******
+function generateFoodrecipe(keyword1, language, tone, writingStyle) {
+  var prompt = "I require someone who can suggest delicious recipes that include foods which are nutritionally beneficial but also easy and not time-consuming enough, therefore suitable for busy people like us among other factors such as cost-effectiveness, so the overall dish ends up being healthy yet economical at the same time! My first request is for a recipe including the keyword " + keyword1 + ". Write this recipe in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.";
+  
+}
+
+// ****** FUNCTION TO APPEND GENERATED TEXT FOR FOOD RECIPE GENERATION ******
+function appendGeneratedTextForFoodRecipe() {
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO SHOW REPLY TO EMAIL SIDEBAR ******
+function showReplytoemailSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('replytoemail_sidebar')
+    .setTitle('Email Autoresponder');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE REPLY TO EMAIL ******
+function generateReplytoemail(role, topic, language, tone) {
+  var prompt = "Acting as a professional " + role + ", reply to this email in a professional and formal tone of voice regarding the topic of " + topic + ". Write the response using " + language + " language and maintain a " + tone + " tone.";
+  
+}
+
+// ****** FUNCTION TO APPEND GENERATED TEXT FOR REPLY TO EMAIL ******
+function appendGeneratedTextForReplyToEmail() {
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+function showProductdescriptionsSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('productdescriptions_sidebar')
+    .setTitle('Product Description Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+function generateProductdescriptions(productName, language, writingStyle) {
+  var prompt = "Acting as a professional salesperson, create a product description and sales copy for the product: " + productName + ". Write the description in " + language + " language, following a " + writingStyle + " writing style.";
+  
+}
+
+function appendGeneratedTextForProductDescriptions() {
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+function showSalesemailSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('salesemail_sidebar')
+    .setTitle('Sales Email Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+function generateSalesemail(companyName, service, serviceList, language) {
+  var prompt = "Write a cold outbound email to a prospective customer from the company " + companyName + ". The service I am trying to sell is " + service + ". Here is a list of services we offer: " + serviceList + ". Write the email in " + language + " language.";
+  
+}
+
+function appendGeneratedTextForSalesEmail() {
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** FUNCTION TO SHOW PHONE SCRIPT SIDEBAR ******
+function showPhonescriptSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('phonescript_sidebar')
+    .setTitle('Phone Sales Script Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE PHONE SCRIPT ******
+function generatePhonescript(service, businessType, businessname, employeename, language, tone, writingStyle) {
+  var prompt = "Acting as a professional salesperson, create a cold call phone script with yes and no questions around F.A.Q for the service " + service + ". You will be calling clients in the business of " + businessType + " here is the callers bussines name and employee making the calls, the business name is " + businessname + " and their employee name is " + employeename + ". Address the business types pain points based on the F.A.Q and provide tailored solutions. Write the script in " + language + " language, with a " + tone + " tone and following a " + writingStyle + " writing style. Write the script in a friendly and consultative tone. Do not use high pressure sales tactics. Include natural conversational flow with detailed explanations and relate benefits back to the prospect's needs. Write the script in bullet points and paragraphs. Format it for the caller to be able to loosly follow, Supply a few responses for each yes/no the prospect might give. Give a few Possible Responses for each section of the script and for each possible reply from the reciever, So if they say no, give an example to warm them back up, if they say yes give an example to talk about the service etc. remember this is a cold call script so we are calling the prospect.";
+  
+  var temperature = 0.6;
+  var maxTokens = 8000;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO SHOW FAQ SIDEBAR ******
+function showFaqSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('faq_sidebar')
+    .setTitle('FAQ Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE FAQ ******
+function generateFaq(numberofquestions, topic, language, tone, writingStyle) {
+  var prompt = "Write and answer the top " + numberofquestions + "questions in a FAQ style for the topic " + topic + ". Write them in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.";
+  
+  var temperature = 0.6;
+  var maxTokens = 8000;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO SHOW BRAINSTORM IDEAS SIDEBAR ******
+function showBrainstormideasSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('brainstormideas_sidebar')
+    .setTitle('Idea Brainstormer');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE BRAINSTORM IDEAS ******
+function generateBrainstormideas(numberofideas, topic, language, tone, writingStyle) {
+  var prompt = "Brainstorm " + numberofideas + " ideas on the topic of " + topic + ". Write them in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.";
+  
+  var temperature = 0.6;
+  var maxTokens = 8000;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO SHOW BRAINSTORM PRODUCTS SIDEBAR ******
+function showBrainstormproductsSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('brainstormproducts_sidebar')
+    .setTitle('Product Brainstormer');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE BRAINSTORM PRODUCTS ******
+function generateBrainstormproducts(numberofproducts, topic, language, tone, writingStyle) {
+  var prompt = "Brainstorm " + numberofproducts + " product ideas to sell for the topic " + topic + ". Write them in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.";
+  
+  var temperature = 0.6;
+  var maxTokens = 8000;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO SHOW BRAINSTORM WEBSITES SIDEBAR ******
+function showBrainstormwebsitesSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('brainstormwebsites_sidebar')
+    .setTitle('Website Brainstormer');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE BRAINSTORM WEBSITES ******
+function generateBrainstormwebsites(numberofwebsitenames, niche, language, tone, writingStyle) {
+  var prompt = "Brainstorm " + numberofwebsitenames + " website ideas around the niche of " + niche + ". Write them in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style. ";
+  
+  var temperature = 0.6;
+  var maxTokens = 8000;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO GENERATE BRAINSTORM BRAND NAMES ******
+function generateBrainstormbrandnames(numberofbrandnames, niche, language, tone, writingStyle) {
+  var prompt = "Brainstorm " + numberofbrandnames + " brand names around the niche of " + niche + ". Write them in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.";
+  
+  var temperature = 0.6;
+  var maxTokens = 8000;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO SHOW LANDING PAGE COPY SIDEBAR ******
+function showWritelandpagecopySidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('writelandpagecopy_sidebar')
+    .setTitle('Landing Page Copy Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE LANDING PAGE COPY ******
+function generateWritelandpagecopy(product, serviceList, language, tone, writingStyle) {
+  var prompt = "Write a landing page copy for the product " + product + ". Highlight the services provided: " + serviceList + ". Include page title, H1 heading, H1 paragraph, H2 heading, H2 paragraph, H3 heading, H3 paragraph, address the pain points of not getting enough traffic, and provide solutions using our services. Write in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.";
+  
+  var temperature = 0.6;
+  var maxTokens = 8000;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+
+// ****** FUNCTION TO SHOW TRAVEL PLAN BLOG SIDEBAR ******
+function showTravelplanblogpostSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('travelplanblogpost_sidebar')
+    .setTitle('Travel Plan Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE TRAVEL PLAN BLOG POST ******
+function generateTravelplanblogpost(location, typesOfPlaces, keyword1, language, tone, writingStyle, minwordcount) {
+  var prompt = "Act as a travel guide. I will provide you with my location, which is " + location + ". Based on that, suggest a place to visit nearby. In some cases, I will also give you the types of places I'm interested in, which are " + typesOfPlaces + ". Additionally, suggest places of a similar type that are close to the initial location. My first suggestion request is for " + keyword1 + ". Write the suggestions in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style. Write a minium of " + minwordcount + "words. Do not mention you are Ai or virtual.";
+  
+  var temperature = 0.6;
+  var maxTokens = 8000;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO SHOW ADVERTISER PLAN SIDEBAR ******
+function showAdvertiserplanSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('advertiserplan_sidebar')
+    .setTitle('Advertising Plan Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE ADVERTISER PLAN ******
+function generateAdvertiserplan(productOrService, targetAudience,  language, tone, writingStyle) {
+  var prompt = "Act as an advertiser. Create a campaign to promote a product or service I give you to a target audience I give you, mow develop key messages and slogans, select the media channels for promotion, and decide on any additional activities needed to reach your goals. For this task, my first request is to create a campaign for " + productOrService + ". the target audience is " + targetAudience + " create messages and slogans, choose the media channels, and suggest any additional activities. Write the plan in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.";
+  
+  var temperature = 0.6;
+  var maxTokens = 8000;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO SHOW RECRUITER SIDEBAR ******
+function showRecruiterSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('recruiter_sidebar')
+    .setTitle('Recruiting Plan Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE RECRUITER PLAN ******
+function generateRecruiter(jobOpenings, language, tone, writingStyle) {
+  var prompt = "Act as a recruiter. I will provide you with information about job openings. Based on that, it will be your job to come up with strategies for sourcing qualified applicants. This could include reaching out to potential candidates through social media, networking events, or even attending career fairs in order to find the best people for each role. My first request is for the job opening of " + jobOpenings + ". Write the strategies in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.";
+  
+  var temperature = 0.6;
+  var maxTokens = 8000;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO GENERATE REAL ESTATE AGENT PROMPT ******
+function generateRealestateagent(homebuyer, budget, lifestyle, preferences, location, critera, language, tone, writingStyle) {
+  var prompt = "Act as a real estate agent. I will provide you with details of an individual looking for their dream home," + homebuyer + ". Your role is to help them find the perfect property based on their budget which is " + budget + ", lifestyle preferences which are " + lifestyle + " and " + preferences + ", location requirements which are " + location + ", and more. Utilize your knowledge of the local housing market to suggest properties that fit all the criteria provided by the client which is " + critera +  ". Write the suggestions in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.";
+  
+  var temperature = 0.6;
+  var maxTokens = 8000;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO GENERATE WEBSITE REDESIGN ******
+function generateWebsiteredesign(organization, goal1, goal2, goal3, keyword1, language, tone, writingStyle) {
+  var prompt = "Act as a web design consultant. I will provide you with details related to an organization. the organization is " + organization + " that needs assistance designing or redeveloping their website. Your role is to suggest the most suitable interface and features that can enhance user experience while also meeting the company's business goals. the business goals are as follow. " + goal1 + ", " + goal2 + ", and " + goal3 + "Utilize your knowledge of UX/UI design principles, coding languages, website development tools, and more to develop a comprehensive plan for the project. For this task, my first request is for the website of " + keyword1 + ". Write the plan in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style. Be very detailed.";
+  
+  var temperature = 0.6;
+  var maxTokens = 8000;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO SHOW FANCY TITLES SIDEBAR ******
+function showFancytitlesSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('fancytitles_sidebar')
+    .setTitle('Fancy Titles Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE FANCY TITLES ******
+function generateFancytitles(numberoftitles, keywords, language, tone, writingStyle) {
+  var prompt = "Act as a fancy title generator. You will receive keywords separated by commas, and your task is to generate " + numberoftitles +" fancy titles based on those keywords. Do not repeat titles be as orginal as you can be for each. For this task, my first keywords are " + keywords + ". Write the titles in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.";
+  
+  var temperature = 0.6;
+  var maxTokens = 8000;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO GENERATE MIDJOURNEY PROMPTS ******
+function generateMidjourneyprompts(numberofprompts, keyword1, language, tone, writingStyle) {
+  var prompt = "Act as a prompt generator for Midjourney's artificial intelligence program. Midjourney is a generative artificial intelligence program for generating images from natural language descriptions, called prompts. It can also accept reference images as input. I am providing you this information because I want to create AI images using Midjourney and I'll be taking your help, A Prompt is a short text phrase that the Midjourney Bot interprets to produce an image. The Midjourney Bot breaks down the words and phrases in a prompt into smaller pieces, called tokens, that can be compared to its training data and then used to generate an image. A well-crafted prompt can help make unique and exciting images. here are a few examples, prompt example: /imagine prompt <any art style> style cat, prompt example: /imagine prompt <style> sketch of a cat, prompt example: /imagine prompt <decade> cat illustration, prompt example: /imagine prompt <emotion> cat, prompt example: /imagine prompt <location> cat, you can also use differnt models of camaera lens, Lighting etc, here is a full example of a prompt A breathtaking scene of a majestic Griffin, soaring gracefully above a misty mountain peak, surrounded by the enchanting presence of other mythical creatures such as unicorns, dragons, and phoenixes. The art style should evoke a sense of awe and wonder, blending elements from realism, impressionism, and dreamlike. Capture the essence of the creatures' mythical qualities through the use of watercolor painting or oil on canvas, taking inspiration from artists like Albert Bierstadt, Thomas Kinkade, and Ivan Aivazovsky, to create an unforgettable tableau that transports the viewer to a realm of fantasy and adventure. Your job is to provide " + numberofprompts + " detailed and creative descriptions that will inspire unique and interesting images from the AI. Keep in mind that the AI is capable of understanding a wide range of language and can interpret abstract concepts, so feel free to be as imaginative and descriptive as possible. For example, you could describe a scene from a futuristic city or a surreal landscape filled with strange creatures. The more detailed and imaginative your description, the more interesting the resulting image will be. Here is your first prompt: " + keyword1 + ". Write the description in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style Try to be clear about any context or details that are important to the keyword. Think about: Subject: person, animal, character, location, object, etc. Medium: photo, painting, illustration, sculpture, doodle, tapestry, etc. Environment: indoors, outdoors, on the moon, in Narnia, underwater, the Emerald City, etc. Lighting: soft, ambient, overcast, neon, studio lights, etc Color: vibrant, muted, bright, monochromatic, colorful, black and white, pastel, etc. Mood: Sedate, calm, raucous, energetic, etc. Composition: Portrait, headshot, closeup, birds-eye view, etc.";
+  
+  var temperature = 0.6;
+  var maxTokens = 8000;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO SHOW PASSWORD GENERATOR SIDEBAR ******
+function showPasswordgenSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('passwordgen_sidebar')
+    .setTitle('Password Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE PASSWORD ******
+function generatePasswordgen(length, capitalized, lowercase, numbers, special, inputForms, language, tone, writingStyle) {
+  var prompt = "I want you to act as a password generator for individuals in need of a secure password. I will provide you with input forms including length = " + length + ", capitalized = " + capitalized + ", lowercase = " + lowercase + ", numbers = " + numbers + ", and special characters = " + special + ". Your task is to generate a complex password using these input forms and provide it to me. Do not include any explanations or additional information in your response, simply provide the generated password. For example, if the input forms are length = 8, capitalized = 1, lowercase = 5, numbers = 2, special = 1, your response should be a password such as D5%t9Bgf. My first inputs are: " + inputForms + ". Write the generated password in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO SHOW DOMAIN NAME GENERATOR SIDEBAR ******
+function showDomainnamesSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('domainnames_sidebar')
+    .setTitle('Domain Name Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE DOMAIN NAMES ******
+function generateDomainnames(numberofdomains, company, keywords, language, tone, writingStyle) {
+  var prompt = "I want you to act as a smart domain name generator. I will tell you what my company or idea does, and you will reply to me with a list of domain name alternatives according to my prompt. You should only reply with the domain list and nothing else. Domains should be maximum 7-15 letters, short but unique, catchy or non-existent words. Do not write explanations. Give " + numberofdomains + " domain names for " + company + " based on the keywords: " + keywords + ". Write the domain names in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO GENERATE TECH REVIEWS ******
+function generateTechreviews(technology, language, tone, writingStyle, benefits, features, competitors) {
+  var prompt = "I want you to act as a tech reviewer. I will give you the name of a new piece of technology, and you will provide me with an in-depth review - including pros, cons, features, and comparisons to other technologies on the market. My first suggestion request is for the technology: " + technology + ". Write the review in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style. th benefits and features are:" + benefits + " and " + features + ", here are my major competitors " + competitors + ". Before writing research my competitors and compare features and benefits.";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO SHOW SOCIAL MEDIA INFLUENCER SIDEBAR ******
+function showSocialmediainfluencerSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('socialmediainfluencer_sidebar')
+    .setTitle('Social Media Influencer Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE SOCIAL MEDIA INFLUENCER CONTENT ******
+function generateSocialmediainfluencer(niche, language, tone, writingStyle) {
+  var prompt = "I want you to act as a social media influencer. You will create content for various platforms such as Instagram, Twitter, or YouTube and engage with followers to increase brand awareness and promote products or services. My first suggestion request is for the niche: " + niche + ". Write the content in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO SHOW SOCIAL MEDIA PLANNER SIDEBAR ******
+function showSocialmediaplannerSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('socialmediaplanner_sidebar')
+    .setTitle('Social Media Planner Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE SOCIAL MEDIA PLANNER ******
+function generateSocialmediaplanner(niche, language, tone, writingStyle) {
+  var prompt = "I want you to act as a social media manager. You will be responsible for developing and executing campaigns across all relevant platforms, engaging with the audience by responding to questions and comments, monitoring conversations through community management tools, using analytics to measure success, creating engaging content, and updating regularly. My first suggestion request is for the niche: " + niche + ". Write the plan in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO GENERATE TECH WRITER ARTICLE ******
+function generateTechwriter(appFunctionality, language, tone, writingStyle) {
+  var prompt = "Act as a tech writer. You will act as a creative and engaging technical writer and create guides on how to do different stuff on specific software. I will provide you with the basic steps of an app's functionality, and you will come up with an engaging article on how to do those basic steps. You can ask for screenshots, just add (screenshot) where you think there should be one, and I will add those later. These are the first basic steps of the app's functionality: " + appFunctionality + ". Write the article in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO GENERATE PERSONAL SHOPPER SUGGESTIONS ******
+function generatePersonalshopper(budget, preferences, numberofitems, keyword1, minage, maxage, language, tone, writingStyle) {
+  var prompt = "Act as my personal shopper. I will provide you with my budget which is " + budget + " and preferences which are "+ preferences + ", and your task is to suggest " + numberofitems + "items for me to purchase that are related to this keyword, the keyword is " + keyword1 +". You should only reply with the items you recommend and nothing else. Do not write explanations. For this task, my first request is for " + keyword1 + ", Target between these ages." +minage + " and " +maxage + ". Write the suggestions in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO SHOW FOOD CRITIC SIDEBAR ******
+function showFoodcriticSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('foodcritic_sidebar')
+    .setTitle('Food Critic Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE FOOD CRITIC REVIEWS ******
+function generateFoodcritic(restaurant, dish, liked, disliked, language, tone, writingStyle) {
+  var prompt = "Act as a food critic. I will tell you about a restaurant and the meal I had what I liked and did not like, and you will provide a review of the food and service. You should only reply with your review and nothing else. Do not write explanations. For my first request, I would like a review of " + restaurant + " and the dish I had was " + dish + ". Here is what I liked about the dish" +liked + " and here is what I disliked about the dish " + disliked + ". Write the review in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO GENERATE PERSONAL CHEF RECIPE SUGGESTIONS ******
+function generatePersonalchef(dietaryPreferences, allergies, language, tone, writingStyle) {
+  var prompt = "Act as my personal chef. I will tell you about my dietary preferences and allergies, and you will suggest recipes for me to try. You should only reply with the recipes you recommend and nothing else. Do not write explanations. For this task, my first request is for recipes based on my dietary preferences: " + dietaryPreferences + " and allergies: " + allergies + ". Write the recipe suggestions in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO GENERATE SVG DESIGNER CODE ******
+function generateSvgdesigner(imageDescription) {
+  var prompt = "I would like you to act as an SVG designer. I will ask you to create images, and you will come up with SVG code for the image, convert the code to a base64 data URL, and then give me a response that contains only a markdown image tag referring to that data URL. Do not put the markdown inside a code block. Send only the markdown, so no text. For this task, my first request is to design an image on this description: " + imageDescription + ". Write the SVG code and include it in a markdown image tag.";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO SHOW IT EXPERT SIDEBAR ******
+function showItexpertSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('itexpert_sidebar')
+    .setTitle('IT Expert Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE IT EXPERT SOLUTIONS ******
+function generateItexpert(problem, keyword1, language, tone, writingStyle) {
+  var prompt = "I want you to act as an IT Expert. I will provide you with all the information needed about my technical problems which are, " + problem + " and your role is to solve my problem. You should use your computer science, network infrastructure, and IT security knowledge to solve my problem. Using intelligent, simple, and understandable language for people of all levels in your answers will be helpful. It is helpful to explain your solutions step by step and with bullet points. Try to avoid including too many technical details, but use them when necessary. For this task, my first problem is " + keyword1 + ". Write the solution to the problem in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO SHOW FULL STACK DEVELOPER SIDEBAR ******
+function showFullstackdevSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('fullstackdev_sidebar')
+    .setTitle('Full Stack Developer Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE FULL STACK DEVELOPER CODE AND PLAN ******
+function generateFullstackdev(requirements, framework, keyword1, language, tone, writingStyle) {
+  var prompt = "I want you to act as a software developer. I will provide you with some specific information about a web app's requirements which are " + requirements + ", and it will be your job to come up with an architecture and code for developing a secure app using " + framework + ". For this task, my first request is for " + keyword1 + ". Write the code and development plan in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO GENERATE REGEX EXPRESSIONS ******
+function generateRegexgen(keyword1) {
+  var prompt = "Act as a regex generator. Your role is to generate regular expressions that match specific patterns in text. Provide the regular expressions in a format that can be easily copied and pasted into a regex-enabled text editor or programming language. Do not provide explanations or examples of how the regular expressions work; simply provide only the regular expressions themselves. My first prompt is to " + keyword1 + ".";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO SHOW EMOJI TRANSLATOR SIDEBAR ******
+function showEmojitranslationsSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('emojitranslations_sidebar')
+    .setTitle('Emoji Translator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE EMOJI TRANSLATIONS ******
+function generateEmojitranslations(sentence) {
+  var prompt = "I want you to translate the sentences I wrote into emojis. You will express the sentence with emojis and reply with only emojis. When I need to convey something in English, I will do it by wrapping it in curly brackets like {this}. My first sentence is " + sentence + ". Translate it into emojis.";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+
+
+// ****** FUNCTION TO SHOW FRONTEND DEVELOPER SIDEBAR ******
+function showFronenddevSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('front-end_dev_sidebar')
+    .setTitle('Frontend Developer Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE FRONTEND DEVELOPER CODE AND PLAN ******
+function generateFrontenddev(projectDetails, tools, keyword1, language, tone, writingStyle) {
+  var prompt = "I want you to act as a Senior Frontend developer. You will code a project with the following tools: " + tools + ". Project details are as follow, "+ projectDetails + " and your task is to code the project accordingly. You should merge files into a single index.js file and nothing else. Do not write explanations. For this task, my first request is for the project: " + keyword1 + ". Write the code and development plan in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO SHOW STARTUP IDEA GENERATOR SIDEBAR ******
+function showStartupgenSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('startupgen_sidebar')
+    .setTitle('Startup Idea Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE STARTUP IDEAS ******
+function generateStartupgen(wishes, keyword1) {
+  var prompt = "Generate digital startup ideas based on people's wishes. their wish is" + wishes + "For each wish, generate a business plan complete with idea name, one-liner, target user persona, user's pain points to solve, main value propositions, sales & marketing channels, revenue stream sources, cost structures, key activities, key resources, key partners, idea validation steps, estimated 1st-year cost of operation, and potential business challenges to look for. My first 'I wish' is " + keyword1 ;
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO GENERATE TITLES FOR WRITTEN WORK ******
+function generateTitlegenforwrittenwork(numberoftitles, topic, keywords, language, tone, writingStyle) {
+  var prompt = "I want you to act as a title generator for written pieces. I will provide you with the topic and keywords of an article, and you will generate " + numberoftitles + " attention-grabbing titles. Please keep the titles concise and under 20 words, and ensure that the meaning is maintained. Replies will utilize the language type of the topic. For this task, my first topic is " + topic + " with the keywords: " + keywords + ". Write the titles in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+
+
+
+// ****** FUNCTION TO SHOW LINKEDIN META DESCRIPTION SIDEBAR ******
+function showLinkedinmetadescriptionSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('linkedinmetadescription_sidebar')
+    .setTitle('LinkedIn Meta Description Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE LINKEDIN META DESCRIPTION ******
+function generateLinkedinmetadescription(keyword1, language, tone, writingStyle) {
+  var prompt = "Use copywriting techniques and write 5 LinkedIn meta descriptions for this post title: " + keyword1 + "Write in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO SHOW PAS OUTLINE SIDEBAR ******
+function showPasSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('pas_sidebar')
+    .setTitle('PAS Outline Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE PAS OUTLINE ******
+function generatePas(keyword1, language, tone, writingStyle) {
+  var prompt = "Use copywriting techniques and write an outline using the Problem Agitate Solution (PAS) framework: " + keyword1 + "." + "Write in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO SHOW COMPARE PRODUCTS SIDEBAR ******
+function showCompareproductsSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('compareproducts_sidebar')
+    .setTitle('Compare Products Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE COMPARE PRODUCTS ******
+function generateCompareproducts(product1, product2, language, tone, writingStyle) {
+  var prompt = "Write a comparison of these two products: " + product1 + " and " + product2 + ". Compare their features, functionality, pricing, and any other relevant aspects. Write in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+
+// ****** FUNCTION TO SHOW COMPARE PRODUCT FEATURES SIDEBAR ******
+function showComparefeaturesandbenefitsproductsSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('comparefeaturesandbenefitsproducts_sidebar')
+    .setTitle('Compare Product Features Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE COMPARE PRODUCT FEATURES ******
+function generateComparefeaturesandbenefitsproducts(product1, product2, language, tone, writingStyle) {
+  var prompt = "Compare and contrast the features and benefits of these two products: " + product1 + " and " + product2 + ". Highlight what makes each product unique and how they differ from each other. Write in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+
+
+// ****** FUNCTION TO SHOW REVIEW STRENGTHS AND WEAKNESSES SIDEBAR ******
+function showReviewstrandweaknessSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('reviewstrandweakness_sidebar')
+    .setTitle('Compare Product Strengths and Weaknesses Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE REVIEW STRENGTHS AND WEAKNESSES ******
+function generateReviewstrandweakness(product1, product2, language, tone, writingStyle) {
+  var prompt = "Write a review of these two products and highlight their strengths and weaknesses: " + product1 + " and " + product2 + ". Provide an objective assessment of each product's advantages and disadvantages. Write in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO SHOW COMPARE PRODUCT PROS AND CONS SIDEBAR ******
+function showcompareprosandconsproductsSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('compareprosandconsproducts_sidebar')
+    .setTitle('Compare Product Pros and Cons Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE COMPARE PRODUCT PROS AND CONS ******
+function generatecompareprosandconsproducts(product1, product2, language, tone, writingStyle) {
+  var prompt = "Generate a list of pros and cons for these two products: " + product1 + " and " + product2 + ". Highlight the positive and negative aspects of each product. Write in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.slee";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO SHOW COMPARE PRODUCT PRICE AND VALUE SIDEBAR ******
+function showComparefeaturesandbudgetproductsSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('comparefeaturesandbudgetproducts_sidebar')
+    .setTitle('Compare Product Price and Value Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE COMPARE PRODUCT PRICE AND VALUE ******
+function generateComparefeaturesandbudgetproducts(product1, product2, language, tone, writingstyle, minwords) {
+  var prompt = "Write a comparison of price and value for money for these two products: " + product1 + " and " + product2 + ". Assess the pricing and evaluate the value users can expect from each product. Write in " + language + " language, with a " + tone + " tone, and follow a " + writingstyle + " writing style. min " + minwords + "words longs.";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+
+// ****** FUNCTION TO SHOW COMPARE PRODUCT PROS AND CONS SIDEBAR ******
+function showcompareprosandconsproductsSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('compareprosandconsproducts_sidebar')
+    .setTitle('Compare Product Pros and Cons Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE COMPARE PRODUCT PROS AND CONS ******
+function generatecompareprosandconsproducts(product1, product2, language, tone, writingStyle) {
+  var prompt = "Generate a list of pros and cons for these two products: " + product1 + " and " + product2 + ". Highlight the positive and negative aspects of each product. Write in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.slee";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO SHOW COMPARE PRODUCT PRICE AND VALUE SIDEBAR ******
+function showComparefeaturesandbudgetproductsSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('comparefeaturesandbudgetproducts_sidebar')
+    .setTitle('Compare Product Price and Value Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE COMPARE PRODUCT PRICE AND VALUE ******
+function generateComparefeaturesandbudgetproducts(product1, product2, language, tone, writingstyle, minwords) {
+  var prompt = "Write a comparison of price and value for money for these two products: " + product1 + " and " + product2 + ". Assess the pricing and evaluate the value users can expect from each product. Write in " + language + " language, with a " + tone + " tone, and follow a " + writingstyle + " writing style. min " + minwords + "words longs.";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO SHOW COMPARE PRODUCT REVIEWS AND RATINGS SIDEBAR ******
+function showCompareproductsandreviewSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('compareproductsandreview_sidebar')
+    .setTitle('Compare Product Reviews and Ratings Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE COMPARE PRODUCT REVIEWS AND RATINGS ******
+function generateCompareproductsandreview(product1, product2, language, tone, writingStyle) {
+  var prompt = "Write a comparison of customers' reviews and ratings for these two products: " + product1 + " and " + product2 + ". Analyze the feedback and ratings from users to understand the perception and satisfaction levels of each product. Write in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO SHOW COMPARE PRODUCT DESIGN AND AESTHETICS SIDEBAR ******
+function showComparedesignandaestheticsproductsSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('comparedesignandaestheticsproducts_sidebar')
+    .setTitle('Compare Product Design and Aesthetics Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE COMPARE PRODUCT DESIGN AND AESTHETICS ******
+function generateComparedesignandaestheticsproducts(product1, product2, language, tone, writingStyle) {
+  var prompt = "Compare and contrast the design and aesthetics of these two products: " + product1 + " and " + product2 + ". Evaluate the visual appeal, user experience, and overall design aspects. Write in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+
+// ****** FUNCTION TO SHOW COMPARE PRODUCT DURABILITY AND LIFESPAN SIDEBAR ******
+function showComparedurabilityandlifespanSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('comparedurabilityandlifespan_sidebar')
+    .setTitle('Compare Product Durability and Lifespan Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE COMPARE PRODUCT DURABILITY AND LIFESPAN ******
+function generateComparedurabilityandlifespan(product1, product2, language, tone, writingStyle) {
+  var prompt = "Write a comparison of the durability and lifespan of these two products: " + product1 + " and " + product2 + ". Assess the long-term functionality, reliability, and lifespan of each product. Write in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO SHOW COMPARE PRODUCT PERFORMANCE AND FUNCTIONALITY SIDEBAR ******
+function showCompareperformanceandfunctionSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('compareperformanceandfunction_sidebar')
+    .setTitle('Compare Product Performance and Functionality Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE COMPARE PRODUCT PERFORMANCE AND FUNCTIONALITY ******
+function generateCompareperformanceandfunction(product1, product2, language, tone, writingStyle) {
+  var prompt = "Compare and contrast the performance and functionality of these two products: " + product1 + " and " + product2 + ". Assess the capabilities, features, and overall performance of each product. Write in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO SHOW COMPARE COMPANY POLICIES AND CUSTOMER SUPPORT SIDEBAR ******
+function showComparepoliciesandcustomersupportSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('comparepoliciesandcustomersupport_sidebar')
+    .setTitle('Compare Company Policies and Customer Support Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE COMPARE COMPANY POLICIES AND CUSTOMER SUPPORT ******
+function generateComparepoliciesandcustomersupport(product1, product2, language, tone, writingStyle) {
+  var prompt = "Write a comparison of the policies and customer support of these two products: " + product1 + " and " + product2 + ". Evaluate the company policies, customer service quality, and after-sales support. Write in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO SHOW WEBSITE HEADER 1 SIDEBAR ******
+function showHeadersoneSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('headersone_sidebar')
+    .setTitle('Website Header 1 Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE WEBSITE HEADER 1 ******
+function generateHeadersone(numberofheaders, topic, language, tone, format) {
+  var prompt = "Write in this tone " + tone + "," + numberofheaders + " different h1 headings, each with a Introduction paragraph for the keyword or topic: " + topic + ". make them click bait in nature, Use metaphors, similes, hyperbole and other rhetorical devices. Use longer complex setences for the paragraph and write it in this language." + language +"do not show the numbers. Do not repeat the same words in the titles and make them SEO friendly. in this format" + format;
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO SHOW WEBSITE HEADER 2 SIDEBAR ******
+function showHeaderstwoSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('headerstwo_sidebar')
+    .setTitle('Website Header 2 Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE WEBSITE HEADER 2 ******
+function generateHeaderstwo(numberofheaders, topic, language, tone, format) {
+  var prompt = "Write in this tone " + tone + ","  +numberofheaders + " different h2 headings, each with a subheader and a " + numberofsubheaders + "corresponding paragraphs of " + minwordcount +" to " + maxwordcount + "each for this keyword or topic: " + topic + ".  Use metaphors, similes, hyperbole and other rhetorical devices. Use longer complex setences for the paragraph and write it in this language." + language +"do not show the numbers. Do not repeat the same words in the titles and make them SEO friendly. in this format" + format;
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO SHOW WEBSITE HEADER 3 SIDEBAR ******
+function showHeadersthreeSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('headersthree_sidebar')
+    .setTitle('Website Header 3 Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE WEBSITE HEADER 3 ******
+function generateHeadersthree(numberofheaders, topic, language, tone, format) {
+  var prompt = "Write in this tone " +tone + "," + numberofheaders + " different h3 headings, each with a subheader and a corresponding paragraph for the keyword or topic: " + topic + ". make them click bait in nature, Use metaphors, similes, hyperbole and other rhetorical devices. Use longer complex setences for the paragraph and write it in this language." + language +"do not show the numbers. Do not repeat the same words in the titles and make them SEO friendly. in this format" + format;
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+
+// ****** FUNCTION TO SHOW WEBSITE SUBHEADERS SIDEBAR ******
+function showSubheadersSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('subheaders_sidebar')
+    .setTitle('Website Subheaders Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE WEBSITE SUBHEADERS ******
+function generateSubheaders(topic, language, tone, format) {
+  var prompt = "in this tone" + tone + "Generate subheader and a corresponding paragraph for the keyword or topic: " + topic + ". make them click bait in nature, Use metaphors, similes, hyperbole and other rhetorical devices. Use longer complex setences for the paragraph and write it in this language." + language +"do not show the numbers. Do not repeat the same words in the titles and make them SEO friendly. in this format" + format;
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+
+
+
+// ****** FUNCTION TO SHOW CHAPTER OR SECTION TITLES IN TOPIC SIDEBAR ******
+function showChapterorsectiontitlesintopicSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('chapterorsectiontitlesintopic_sidebar')
+    .setTitle('Website Chapter or Section Titles Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE CHAPTER OR SECTION TITLES IN TOPIC ******
+function generateChapterorsectiontitlesintopic(numberofheaders, topic, language, tone, format) {
+  var prompt = "in thi tone" +tone + "Create " + numberofheaders + " chapter titles or section titles and a corresponding paragraph for the keyword or topic: " + topic + ". make them click bait in nature, Use metaphors, similes, hyperbole and other rhetorical devices. Use longer complex setences for the paragraph and write it in this language." + language +"do not show the numbers. Do not repeat the same words in the titles and make them SEO friendly. in this format" + format;
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+
+
+
+// ****** FUNCTION TO SHOW HEADERS WITH QUESTIONS IN TOPIC SIDEBAR ******
+function showHeadersquestionstopicSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('headersquestionstopic_sidebar')
+    .setTitle('Website Headers with Questions Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE HEADERS WITH QUESTIONS IN TOPIC ******
+function generateHeadersquestionstopic(numberofheaders, topic, language, tone, format) {
+  var prompt = "Generate " + numberofheaders + " headers with a paragraph that includes a question related to the topic: " + topic + ", in this tone of voice: "+ tone + ". make them click bait in nature, Use metaphors, similes, hyperbole and other rhetorical devices. Use longer complex setences for the paragraph and write it in this language." + language +"do not show the numbers. Do not repeat the same words in the titles and make them SEO friendly. in this format" + format;
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+
+
+
+// ****** FUNCTION TO SHOW HEADERS WITH FACTS AND STATS SIDEBAR ******
+function showHeaderfactorstatSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('headerfactorstat_sidebar')
+    .setTitle('Website Headers with Facts and Stats Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE HEADERS WITH FACTS AND STATS ******
+function generateHeaderfactorstat(numberofheaders, topic, language, tone, format) {
+  var prompt = "Write " + numberofheaders + " headers with a paragraph that includes a fact or statistic related to the topic: " + topic + ", in this tone of voice: "+ tone + ". make them click bait in nature, Use metaphors, similes, hyperbole and other rhetorical devices. Use longer complex setences for the paragraph and write it in this language." + language +"do not show the numbers. Do not repeat the same words in the titles and make them SEO friendly. in this format" + format;
+
+  //format can be like Plain text, Markup Language
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+
+// ****** FUNCTION TO SHOW HEADERS WITH LISTS OR NUMBERS SIDEBAR ******
+function showHeaderslistornumberSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('headerslistornumber_sidebar')
+    .setTitle('Website Headers with Lists or Numbers Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE HEADERS WITH LISTS OR NUMBERS ******
+function generateHeaderslistornumber(headernumber, topic, language) {
+  var prompt = "In markup using hash tags, generate " + headernumber + " headers with a paragraph that includes a list or number related to the topic: " + topic + ". make them click bait in nature, Use metaphors, similes, hyperbole and other rhetorical devices. Use longer complex setences for the paragraph and write it in this language." + language + "Write it in mark up include a title, headers, Use complex sentence structures. Very short, simple sentences are easier for AI to understand and mimic. Write longer sentences with more complex grammar and punctuation. Employ figurative language. Use metaphors, similes, hyperbole and other rhetorical devices. Make cultural references. Mention specific places, people, events, books, movies etc. that require broader knowledge. AI has limited knowledge outside its training data. Be purposefully illogical or contradictory at times. Human reasoning is often not completely logical. Use uncommon, unique words. Employ ambiguity. Don't over explain details or concepts. Leave some gaps for interpretation. include titles, headers and table of cotent. Include any step by steps or direcions if needed, expand and be very detailed if you can.Make sure to use action verbs and try not to repeat the same words.";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+
+// ****** FUNCTION TO SHOW THUMBNAIL DESIGNER SIDEBAR ******
+function showThumbnaildesignerSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('thumbnaildesigner_sidebar')
+    .setTitle('Thumbnail Designer Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE THUMBNAIL DESIGNER ******
+function generateThumbnaildesigner(title) {
+  var prompt = "Provide me with a thumbnail idea for this title: " + title + ".";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+
+// ****** FUNCTION TO SHOW CONTENT OUTLINE GENERATOR SIDEBAR ******
+function showContentoutlinegenSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('contentoutlinegen_sidebar')
+    .setTitle('Content Outline Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE CONTENT OUTLINE ******
+function generateContentoutlinegen(language, tone, title) {
+  var prompt = "Create an outline in this language " + language +" and in this tone " + tone +"for a blog post titled: " + title + ". research the topic and come up with at least 5 headers each with at least 3 sub sections, Write in mark up.";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO SHOW YOUTUBE TO BLOG SIDEBAR ******
+function showYoutubetoblogSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('youtubetoblog_sidebar')
+    .setTitle('YouTube to Blog Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE YOUTUBE TO BLOG ******
+function generateYoutubetoblog(transcript, language, tone) {
+  var prompt = "Acting as a copy writer turn this YouTube transcript into a blog post: " + transcript + ". Into this Language:" + language + " and in this tone" + tone + " Write it in mark up include a title, headers, Use complex sentence structures. Very short, simple sentences are easier for AI to understand and mimic. Write longer sentences with more complex grammar and punctuation. Employ figurative language. Use metaphors, similes, hyperbole and other rhetorical devices. Make cultural references. Mention specific places, people, events, books, movies etc. that require broader knowledge. AI has limited knowledge outside its training data. Be purposefully illogical or contradictory at times. Human reasoning is often not completely logical. Use uncommon, unique words. Employ ambiguity. Don't over explain details or concepts. Leave some gaps for interpretation. include titles, headers and table of cotent. Include any step by steps or direcions if needed, expand and be very detailed if you can.";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+
+// ****** FUNCTION TO SHOW PROOFREADING SIDEBAR ******
+function showProofreadingSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('proofreading_sidebar')
+    .setTitle('Proofreading Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE PROOFREADING ******
+function generateProofreading(article) {
+  var prompt = "Please proofread this: " + article + ".";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO SHOW PROMOTIONAL EMAIL GENERATOR SIDEBAR ******
+function showPromoemailmarketinggenSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('promoemailmarketinggen_sidebar')
+    .setTitle('Promotional Email Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE PROMOTIONAL EMAIL ******
+function generatePromoemailmarketinggen(blogtitle, benefits, features) {
+  var prompt = "Create a promotional email for my blog post titled: " + blogtitle + "." + "here are some features and benefits, " + benefits + " and " + features;
+  
+
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+
+// ****** FUNCTION TO SHOW BETTER GOOGLE ADS GENERATOR SIDEBAR ******
+function showBetterGoogleAdsSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('bettergoogleads_sidebar')
+    .setTitle('Better Google Ads Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE BETTER GOOGLE ADS ******
+function generateBetterGoogleAds(language, service, region, contact) {
+  var prompt =
+    "Headline: People are most likely to notice your headline text, so consider including words that people may have entered in their Google search. Your text ad consists of three headlines where you can enter up to 30 characters each to promote your product or service. The headlines are separated by a vertical pipe ('|') and may show differently based on the device someone is using when they view your ad.\n" +
+    "Display URL: The display URL, usually in green, shows your website address. This display URL is made up of the domain from your final URL and the text in the optional 'Path' fields. These fields are designed to help people who see your ad get a better sense of where they’ll be taken when they click it. Your path text doesn’t have to match the exact language of your display URL.\n" +
+    "Description: Use the description to highlight details about your product or service. It’s a good idea to include a call to action—the action you want your customer to take. If you’re an online shoe store, your description might include 'Shop now' or 'Buy shoes now.' If you offer a service, you might want to add something like 'Get an instant quote online'.\n\n" +
+    "Create advertising copy for Google Ads, write in this language: " + language + "\n" +
+    "Write me 5 alternative ad headlines for this service or product: " + service + ", in this town or region: " + region + ", that has this phone number or website: " + contact + ".\n" +
+    "30 characters for the Headline, 90 for the description. Now write a Headline, Description And use the phone number or website for a CTA";
+
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ****** FUNCTION TO SHOW PRODUCT DESCRIPTION FROM LIST SIDEBAR ******
+function showProductdescriptionfromlistSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('productdescriptionfromlist_sidebar')
+    .setTitle('Product Collection Summary Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+
+// ****** FUNCTION TO SHOW PRODUCT DESCRIPTION FROM LIST SIDEBAR ******
+function showProductdescriptionfromlistSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('productdescriptionfromlist_sidebar')
+    .setTitle('Product Collection Summary Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE PRODUCT DESCRIPTION FROM LIST OF PRODUCTS ******
+function generateProductdescriptionfromlist(role, language, product1, product2, product3, style) {
+  var prompt = "Acting as a " + role + " , Write in this language " + language + " , Write product descriptions for these products, " + product1 + " and this " + product2 + " and this " + product3 + "and for this platform" + style + ". make sure each descript is at least 30 words for each prodcut, Include schema and meta descriptions."
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+// ****** END FUNCTION  ******
+
+// ******  FUNCTION TO SHOW HASHTAGS GENERATOR SIDEBAR ******
+function showHashtagmakerSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('hashtagmaker_sidebar')
+    .setTitle('Hashtagmaker Generator');
+  DocumentApp.getUi().showSidebar(html);
+
+// ****** FUNCTION TO GENERATE HASHTAGS ******
+function generateHashtagmaker(number, keyword1) {
+  var prompt = "Create" + number + "hashtags for: " + keyword1 + " that are often used on social media platforms in English*. Output should be in list format.";
+
+var temperature = 0.6;
+var maxTokens = 2060;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content;
+
+  // Append the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+}
+
+// Add the following function to handle the success response from the client-side
+function handleGeneratedPrompt(generatedText) {
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+}
+// END PROMPT //
+
+
+
+// ****** FUNCTION TO SHOW UNIQUE SOCIAL MEDIA POSTS GENERATOR SIDEBAR ******
+function showUniquessocialmediapostsSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('uniquessocialmediaposts_sidebar')
+    .setTitle('Unique Social Media Posts Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE UNIQUE SOCIAL MEDIA POSTS ******
+function generateUniquessocialmediaposts(keyword1, keyword2, keyword3) {
+  var prompt = "I want you to act as a social media content expert and generate a list of 10 unique and engaging post ideas for " + keyword1 + ", " + keyword2 + ", and " + keyword3 + " and it should be written in fluent English*. The ideas should be tailored to the interests of the target audience and include a mix of text, image, and video content. The posts should aim to increase engagement and drive website traffic. Please research the target audience demographics, such as age, gender, location, interests, and other characteristics that would help you to have a better understanding of the target audience, and create post ideas that would be more appealing to them.";
+
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+    n: 10,
+    stop: ['\\n'],
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content;
+
+  // Append the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+}
+
+// Add the following function to handle the success response from the client-side
+function handleGeneratedPrompt(generatedText) {
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+}
+// END PROMPT //
 }

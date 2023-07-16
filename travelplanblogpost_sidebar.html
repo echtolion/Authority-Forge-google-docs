@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #333333;
+        color: #ffffff;
+        margin: 0;
+        padding: 20px;
+      }
+
+      h2 {
+        color: #ffb612;
+      }
+
+      .input-field {
+        margin-bottom: 10px;
+      }
+
+      label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 5px;
+      }
+
+      input[type="text"] {
+        width: 100%;
+        padding: 5px; 
+        border-radius: 3px; 
+        border: none; 
+        background-color: #555555; 
+        color: #ffffff;
+      }
+
+      .created-by a {
+        color: white;
+      }
+
+      .light-mode .created-by a {
+        color: black;
+      }
+
+      button {
+        background-color: #4CAF50; 
+        color: white; 
+        padding: 10px; 
+        border-radius: 3px; 
+        border: none; 
+        cursor: pointer;
+      }
+      
+      button:hover {
+        background-color: #45a049;  
+      }
+
+      .mode-buttons {
+        margin-top: 20px;  
+        display: flex;
+        justify-content: center;
+      }
+
+      .mode-buttons button:last-child {
+        margin-left: 20px;
+      }
+      
+      .center-button {
+        display: flex;
+        justify-content: center;
+      }
+
+      .created-by {
+        margin-top: 20px;
+        text-align: center;
+        color: #ffb612;
+      }
+
+      .created-by a {
+        color: white;
+      }
+
+      .light-mode .created-by a {
+        color: black;
+      }
+
+      .dark-mode .created-by {
+        color: #ffffff;
+      }
+    </style>
+    <script>
+      function toggleLightMode() {
+        document.body.classList.add("light-mode");
+        document.body.style.backgroundColor = "#f2f2f2";
+        document.body.style.color = "#000000";
+        var inputs = document.getElementsByTagName("input");
+        for (var i = 0; i < inputs.length; i++) {
+            inputs[i].style.backgroundColor = "#ffffff";
+            inputs[i].style.color = "#000000";
+        }
+        var buttons = document.getElementsByTagName("button");
+        for (var i = 0; i < buttons.length; i++) {
+            buttons[i].style.backgroundColor = "#4CAF50";
+            buttons[i].style.color = "white";
+        }
+        
+        var createdByTextElement = document.querySelector(".created-by");
+        createdByTextElement.classList.add("light-mode");
+      }
+
+      function toggleDarkMode() {
+        document.body.classList.remove("light-mode");
+        document.body.style.backgroundColor = "#333333";
+        document.body.style.color = "#ffffff";
+        var inputs = document.getElementsByTagName("input");
+        for (var i = 0; i < inputs.length; i++) {
+            inputs[i].style.backgroundColor = "#555555";
+            inputs[i].style.color = "#ffffff";
+        }
+        var buttons = document.getElementsByTagName("button");
+        for (var i = 0; i < buttons.length; i++) {
+            buttons[i].style.backgroundColor = "#4CAF50";
+            buttons[i].style.color = "white";
+        }
+        
+        var createdByTextElement = document.querySelector(".created-by");
+        createdByTextElement.classList.add("dark-mode");
+      }
+    </script>
+  </head>
+
+  <body>
+    <h2>Travel Plan Generator</h2>
+
+    <div class="input-field">
+      <label for="location">Location:</label>
+      <input type="text" id="location" name="location" placeholder="Enter the location here">
+    </div>
+
+    <div class="input-field">
+      <label for="typesOfPlaces">Types of Places:</label>
+      <input type="text" id="typesOfPlaces" name="typesOfPlaces" placeholder="Enter the types of places here">
+    </div>
+
+    <div class="input-field">
+      <label for="keyword1">Keyword 1:</label>
+      <input type="text" id="keyword1" name="keyword1" placeholder="Enter the first keyword here">
+    </div>
+
+    <div class="input-field">
+      <label for="language">Language:</label>
+      <input type="text" id="language" name="language" placeholder="Enter the language here">
+    </div>
+
+    <div class="input-field">
+      <label for="tone">Tone:</label>
+      <input type="text" id="tone" name="tone" placeholder="Enter the tone here">
+    </div>
+
+    <div class="input-field">
+      <label for="writingStyle">Writing Style:</label>
+      <input type="text" id="writingStyle" name="writingStyle" placeholder="Enter the writing style here">
+    </div>
+
+    <div class="input-field">
+      <label for="minwordcount">Minimum Word Count:</label>
+      <input type="text" id="minwordcount" name="minwordcount" placeholder="Enter the minimum word count here">
+    </div>
+
+    <div class="center-button">
+      <button onclick="generateTravelPlanBlogPost()">Generate Blog Post</button>
+    </div>
+
+    <div class="mode-buttons">
+      <button onclick="toggleLightMode()">Light Mode</button>
+      <button onclick="toggleDarkMode()">Dark Mode</button>
+    </div>
+
+    <div class="created-by light-mode">
+      Created by Shane Brunson |
+      <a href="https://www.authority-forge.com">Authority-Forge.com</a>
+
+      <div class="tips">
+        <ol style="padding-top: 1em;">
+          <li style="padding-bottom: 1em;"><b>Location:</b> Specifies the location for which the travel plan is generated.</li>
+          <li style="padding-bottom: 1em;"><b>Types of Places:</b> Specifies the types of places the traveler is interested in.</li>
+          <li style="padding-bottom: 1em;"><b>Keyword 1:</b> Represents the first keyword for the travel plan.</li>
+          <li style="padding-bottom: 1em;"><b>Language:</b> Specifies the language for the travel plan blog post.</li>
+          <li style="padding-bottom: 1em;"><b>Tone:</b> Describes the tone or emotional quality that should be conveyed in the blog post.</li>
+          <li style="padding-bottom: 1em;"><b>Writing Style:</b> Specifies the writing style or format for the blog post.</li>
+          <li style="padding-bottom: 1em;"><b>Minimum Word Count:</b> Specifies the minimum word count for the generated blog post.</li>
+        </ol>
+      </div>
+      <script>
+        function generateTravelPlanBlogPost() {
+        var location = document.getElementById("location").value;
+        var typesOfPlaces = document.getElementById("typesOfPlaces").value;
+        var keyword1 = document.getElementById("keyword1").value;
+        var language = document.getElementById("language").value;
+        var tone = document.getElementById("tone").value;
+        var writingStyle = document.getElementById("writingStyle").value;
+        var minwordcount = document.getElementById("minwordcount").value;
+
+        google.script.run.generateTravelplanblogpost(
+          location,
+          typesOfPlaces,
+          keyword1,
+          language,
+          tone,
+          writingStyle,
+          minwordcount
+        );
+      }
+      </script>
+    </div>
+  </body>
+</html>

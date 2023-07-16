@@ -1,193 +1,50 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <base target="_top">
-    <style>
-      body {
-        font-family: Arial, sans-serif;
-        background-color: #333333;
-        color: #ffffff;
-        margin: 0;
-        padding: 20px;
-      }
+// ****** FUNCTION TO SHOW PHONE SCRIPT SIDEBAR ******
+function showPhonescriptSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('phonescript_sidebar')
+    .setTitle('Phone Sales Script Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
 
-      h2 {
-        color: #ffb612;
-      }
+// ****** FUNCTION TO GENERATE PHONE SCRIPT ******
+function generatePhonescript(service, businessType, businessname, employeename, language, tone, writingStyle) {
+  var prompt = "Acting as a professional salesperson, create a cold call phone script with yes and no questions around F.A.Q for the service " + service + ". You will be calling clients in the business of " + businessType + " here is the callers bussines name and employee making the calls, the business name is " + businessname + " and their employee name is " + employeename + ". Address the business types pain points based on the F.A.Q and provide tailored solutions. Write the script in " + language + " language, with a " + tone + " tone and following a " + writingStyle + " writing style. Write the script in a friendly and consultative tone. Do not use high pressure sales tactics. Include natural conversational flow with detailed explanations and relate benefits back to the prospect's needs. Write the script in bullet points and paragraphs. Format it for the caller to be able to loosly follow, Supply a few responses for each yes/no the prospect might give. Give a few Possible Responses for each section of the script and for each possible reply from the reciever, So if they say no, give an example to warm them back up, if they say yes give an example to talk about the service etc. remember this is a cold call script so we are calling the prospect.";
+  
+  var temperature = 0.6;
+  var maxTokens = 8000;
 
-      .input-field {
-        margin-bottom: 10px;
-      }
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
 
-      label {
-        display: block;
-        font-weight: bold;
-        margin-bottom: 5px;
-      }
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
 
-      input[type="text"] {
-        width: 100%;
-        padding: 5px; 
-        border-radius: 3px; 
-        border: none; 
-        background-color: #555555; 
-        color: #ffffff;
-      }
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
 
-      .created-by a {
-        color: white;
-      }
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
 
-      .light-mode .created-by a {
-        color: black;
-      }
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
 
-      button {
-        background-color: #4CAF50; 
-        color: white; 
-        padding: 10px; 
-        border-radius: 3px; 
-        border: none; 
-        cursor: pointer;
-      }
-      
-      button:hover {
-        background-color: #45a049;  
-      }
+  return generatedText;
+}
 
-      .mode-buttons {
-        margin-top: 20px;  
-        display: flex;
-        justify-content: center;
-      }
-
-      .mode-buttons button:last-child {
-        margin-left: 20px;
-      }
-      
-      .center-button {
-        display: flex;
-        justify-content: center;
-      }
-
-      .created-by {
-        margin-top: 20px;
-        text-align: center;
-        color: #ffb612;
-      }
-
-      .created-by a {
-        color: white;
-      }
-
-      .light-mode .created-by a {
-        color: black;
-      }
-
-      .dark-mode .created-by {
-        color: #ffffff;
-      }
-    </style>
-    <script>
-      function toggleLightMode() {
-        document.body.classList.add("light-mode");
-        document.body.style.backgroundColor = "#f2f2f2";
-        document.body.style.color = "#000000";
-        var inputs = document.getElementsByTagName("input");
-        for (var i = 0; i < inputs.length; i++) {
-            inputs[i].style.backgroundColor = "#ffffff";
-            inputs[i].style.color = "#000000";
-        }
-        var buttons = document.getElementsByTagName("button");
-        for (var i = 0; i < buttons.length; i++) {
-            buttons[i].style.backgroundColor = "#4CAF50";
-            buttons[i].style.color = "white";
-        }
-        
-        var createdByTextElement = document.querySelector(".created-by");
-        createdByTextElement.classList.add("light-mode");
-      }
-
-      function toggleDarkMode() {
-        document.body.classList.remove("light-mode");
-        document.body.style.backgroundColor = "#333333";
-        document.body.style.color = "#ffffff";
-        var inputs = document.getElementsByTagName("input");
-        for (var i = 0; i < inputs.length; i++) {
-            inputs[i].style.backgroundColor = "#555555";
-            inputs[i].style.color = "#ffffff";
-        }
-        var buttons = document.getElementsByTagName("button");
-        for (var i = 0; i < buttons.length; i++) {
-            buttons[i].style.backgroundColor = "#4CAF50";
-            buttons[i].style.color = "white";
-        }
-        
-        var createdByTextElement = document.querySelector(".created-by");
-        createdByTextElement.classList.add("dark-mode");
-      }
-    </script>
-  </head>
-  <body>
-    <h2>Phone Cold Sales Script</h2>
-
-    <div class="input-field">
-      <label for="language">Language:</label>
-      <input type="text" id="language" name="language" placeholder="Enter the language here">
-    </div>
-
-    <div class="input-field">
-      <label for="tone">Tone of Voice:</label>
-      <input type="text" id="tone" name="tone" placeholder="Enter the tone of voice here">
-    </div>
-
-    <div class="input-field">
-      <label for="product">Product:</label>
-      <input type="text" id="product" name="product" placeholder="Enter the product here">
-    </div>
-
-    <div class="input-field">
-      <label for="prospect">Prospect:</label>
-      <input type="text" id="prospect" name="prospect" placeholder="Enter the target prospect here">
-    </div>
-
-    <div class="center-button">
-      <button onclick="generateColdSalesScript()">Generate Cold Sales Script</button>
-    </div>
-
-    <div class="mode-buttons">
-      <button onclick="toggleLightMode()">Light Mode</button>
-      <button onclick="toggleDarkMode()">Dark Mode</button>
-    </div>
-
-    <div class="created-by light-mode">
-      Created by Shane Brunson |
-      <a href="https://authority-forge.com">Authority-forge.com</a>
-    </div>
-
-    <div class="tips">
-      <ol style="padding-top: 1em; color: #ffb612;">
-        <li style="padding-bottom: 1em;"><b>Language:</b> Specifies the language to write the script in.</li>
-        <li style="padding-bottom: 1em;"><b>Tone of Voice:</b> Specifies the desired tone of voice for the script.</li>
-        <li style="padding-bottom: 1em;"><b>Product:</b> Refers to the product being sold.</li>
-        <li style="padding-bottom: 1em;"><b>Prospect:</b> Specifies the target prospect for the cold call.</li>
-      </ol>
-    </div>
-
-    <script>
-      function generateColdSalesScript() {
-        var language = document.getElementById("language").value;
-        var tone = document.getElementById("tone").value;
-        var product = document.getElementById("product").value;
-        var prospect = document.getElementById("prospect").value;
-
-        google.script.run.generateColdSalesScript(
-          language,
-          tone,
-          product,
-          prospect
-        )
-      }
-    </script>
-  </body>
-</html>
+// ****** END FUNCTION  ******

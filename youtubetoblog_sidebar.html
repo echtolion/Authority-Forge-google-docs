@@ -64,7 +64,7 @@
       .mode-buttons button:last-child {
         margin-left: 20px;
       }
-      
+
       .center-button {
         display: flex;
         justify-content: center;
@@ -95,15 +95,15 @@
         document.body.style.color = "#000000";
         var inputs = document.getElementsByTagName("input");
         for (var i = 0; i < inputs.length; i++) {
-            inputs[i].style.backgroundColor = "#ffffff";
-            inputs[i].style.color = "#000000";
+          inputs[i].style.backgroundColor = "#ffffff";
+          inputs[i].style.color = "#000000";
         }
         var buttons = document.getElementsByTagName("button");
         for (var i = 0; i < buttons.length; i++) {
-            buttons[i].style.backgroundColor = "#4CAF50";
-            buttons[i].style.color = "white";
+          buttons[i].style.backgroundColor = "#4CAF50";
+          buttons[i].style.color = "white";
         }
-        
+
         var createdByTextElement = document.querySelector(".created-by");
         createdByTextElement.classList.add("light-mode");
       }
@@ -114,22 +114,28 @@
         document.body.style.color = "#ffffff";
         var inputs = document.getElementsByTagName("input");
         for (var i = 0; i < inputs.length; i++) {
-            inputs[i].style.backgroundColor = "#555555";
-            inputs[i].style.color = "#ffffff";
+          inputs[i].style.backgroundColor = "#555555";
+          inputs[i].style.color = "#ffffff";
         }
         var buttons = document.getElementsByTagName("button");
         for (var i = 0; i < buttons.length; i++) {
-            buttons[i].style.backgroundColor = "#4CAF50";
-            buttons[i].style.color = "white";
+          buttons[i].style.backgroundColor = "#4CAF50";
+          buttons[i].style.color = "white";
         }
-        
+
         var createdByTextElement = document.querySelector(".created-by");
         createdByTextElement.classList.add("dark-mode");
       }
     </script>
   </head>
+
   <body>
-    <h2>YouTube to Blog Outline Generator</h2>
+    <h2>YouTube to Blog Generator</h2>
+
+    <div class="input-field">
+      <label for="transcript">YouTube Transcript:</label>
+      <input type="text" id="transcript" name="transcript" placeholder="Enter the YouTube transcript here">
+    </div>
 
     <div class="input-field">
       <label for="language">Language:</label>
@@ -138,21 +144,11 @@
 
     <div class="input-field">
       <label for="tone">Tone:</label>
-      <input type="text" id="tone" name="tone" placeholder="Enter the tone of voice here">
-    </div>
-
-    <div class="input-field">
-      <label for="audience">Audience:</label>
-      <input type="text" id="audience" name="audience" placeholder="Enter the target audience here">
-    </div>
-
-    <div class="input-field">
-      <label for="transcript">Transcript:</label>
-      <input type="textarea" id="transcript" name="transcript" placeholder="Enter the YouTube transcript here">
+      <input type="text" id="tone" name="tone" placeholder="Enter the desired tone here">
     </div>
 
     <div class="center-button">
-      <button onclick="generateYoutubetoblogPrompt()">Generate Blog Post</button>
+      <button onclick="generateYoutubeToBlog()">Generate Blog</button>
     </div>
 
     <div class="mode-buttons">
@@ -162,34 +158,28 @@
 
     <div class="created-by light-mode">
       Created by Shane Brunson |
-      <a href="https://authority-forge.com">Authority-forge.com</a>
+      <a href="https://www.authority-forge.com">Authority-Forge.com</a>
+
+      <div class="tips">
+        <ol style="padding-top: 1em;">
+          <li style="padding-bottom: 1em;"><b>YouTube Transcript:</b> Enter the YouTube transcript you want to turn into a blog post.</li>
+          <li style="padding-bottom: 1em;"><b>Language:</b> Specify the language for the blog post.</li>
+          <li style="padding-bottom: 1em;"><b>Tone:</b> Specify the desired tone for the blog post.</li>
+        </ol>
+      </div>
+      <script>
+        function generateYoutubeToBlog() {
+          var transcript = document.getElementById("transcript").value;
+          var language = document.getElementById("language").value;
+          var tone = document.getElementById("tone").value;
+
+          google.script.run.generateYoutubetoblog(
+            transcript,
+            language,
+            tone
+          );
+        }
+      </script>
     </div>
-
-    <div>
-      <ol style="padding-top: 1em; color: #ffb612;">
-        <li style="padding-bottom: 1em;"><b>Language:</b> Specifies the language to be used in the blog post.</li>
-        <li style="padding-bottom: 1em;"><b>Tone:</b> Specifies the tone of voice to be used in the blog post.</li>
-        <li style="padding-bottom: 1em;"><b>Audience:</b> Specifies the target audience for the blog post.</li>
-        <li style="padding-bottom: 1em;">
-          <b>Transcript:</b> Specifies the YouTube video transcript that will be turned into a blog post.
-        </li>
-      </ol>
-    </div>
-
-    <script>
-      function generateYoutubetoblogPrompt() {
-        var language = document.getElementById("language").value;
-        var tone = document.getElementById("tone").value;
-        var audience = document.getElementById("audience").value;
-        var transcript = document.getElementById("transcript").value;
-
-        google.script.run.generateYoutubetoblogPrompt(
-          language,
-          tone,
-          audience,
-          transcript
-        );
-      }
-    </script>
   </body>
 </html>
