@@ -205,13 +205,38 @@ function createFreeMenu() {
   var ui = DocumentApp.getUi();
 
   // Create the free tier menu
-  var freeTierMenu = ui
-    .createMenu('Free Tier')
-    .addItem('Generate AAE Prompt', 'showAaeSidebar')
-    .addItem('AIDA (Attention-Interest-Desire-Action)', 'showAidaSidebar')
-    .addItem('BAB (Before-After-Bridge)', 'showBabSidebar')
-    .addItem('VAE (Value, Authority, Emotion)', 'showVaeSidebar')
-    .addItem('E-Mail Marketing Product/Service Gen', 'showEmailmarketinggenSidebar');
+  var freeTierMenu = ui.createMenu('Free Tier')
+    .addSubMenu(ui.createMenu('Copy Writing')
+      .addItem('ACCA (Attention-Comprehension-Conviction-Action)', 'showAccaSidebar')
+      .addItem('BAB (Before-After-Bridge)', 'showBabSidebar')
+      .addItem('CAB (Clarity, Arousal, Benefits)', 'showCabSidebar')
+      .addItem('C&A (Complication and Answer)', 'showCandaSidebar')
+      .addItem('CTA (Call to Action)', 'showCtaSidebar')
+    )
+    .addSubMenu(ui.createMenu('Social Media')
+      .addItem('Generate Unique Social Media Post Idea', 'showUniquessocialmediapostsSidebar')
+      .addSubMenu(ui.createMenu('Facebook')
+        .addItem('Facebook Ad Titles and Copy', 'showFacebookadsSidebar')
+      )
+      .addSubMenu(ui.createMenu('YouTube')
+        .addItem('YouTube Video Idea Call To Action On Platform', 'showYoutubecalltoactionSidebar')
+      )
+    )
+    .addSubMenu(ui.createMenu('Blogging')
+      .addItem('Actionable Blog Titles', 'showActionablelogtitlesSidebar')
+      .addItem('Blog Titles', 'showTitlesSidebar')
+      .addItem('Call to Action Blog Titles', 'showCalltoactionblogtitlesSidebar')
+    )
+    .addSubMenu(ui.createMenu('Keywords')
+      .addItem('List of Keywords by Demographic for Keywords', 'showDemokeywordsSidebar')
+      .addItem('List of Keywords by Industry or Profession', 'showIndustryorprofesionkeywordsSidebar')
+      .addItem('List of Keywords by Keyword', 'showKeywordlistSidebar')
+    )
+    .addSubMenu(ui.createMenu("Website Design")
+      .addItem("Generate H1 Idea's With Intoduction", "showHeadersoneSidebar")
+      .addItem("Generate H2 Idea's With Paragraphs", "showHeaderstwoSidebar")
+    )
+  ;
 
   return freeTierMenu;
 }
@@ -220,13 +245,70 @@ function createBasicMenu() {
   var ui = DocumentApp.getUi();
 
   // Create the basic tier menu
-  var basicTierMenu = ui
-    .createMenu('Basic Tier')
-    .addItem('Generate Content For Persona', 'showContentPersonaSidebar')
-    .addItem('Hook (Hook, Offer, Offer, Kicker)', 'showHookSidebar');
+  var basicTierMenu = ui.createMenu('Basic Tier')
+    .addSubMenu(ui.createMenu('Copy Writing')
+      .addItem('ACCA (Attention-Comprehension-Conviction-Action)', 'showAccaSidebar')
+      .addItem('BAB (Before-After-Bridge)', 'showBabSidebar')
+      .addItem('CAB (Clarity, Arousal, Benefits)', 'showCabSidebar')
+      .addItem('FPP (Features, Pictures, Price)', 'showFppSidebar')
+      .addItem('KISS (Keep It Simple, Stupid)', 'showKissSidebar')
+      .addItem('PAPA (Promise, Agitate, Prove, Ask)', 'showPapaSidebar')
+      .addItem('SCORE (Simple, Concise, Outcome-driven, Relevant and Emotional)', 'showScoreSidebar')
+      .addItem('SW (So What?)', 'showSowhatSidebar')
+      .addItem('VAE (Value, Authority, Emotion)', 'showVaeSidebar')
+      .addItem('WIIFM (What’s In It For Me)', 'showWiifmSidebar')
+      )
+    .addSubMenu(ui.createMenu('Social Media')
+      .addItem('Generate Unique Social Media Post Idea', 'showUniquessocialmediapostsSidebar')
+      .addItem('Generate Social Media Plan Based On Niche', 'showSocialmediaplannerSidebar')
+      .addSubMenu(ui.createMenu('Facebook')
+        .addItem('Facebook Ad Titles and Copy', 'showFacebookadsSidebar')
+      )
+      .addSubMenu(ui.createMenu('YouTube')
+        .addItem('YouTube Video Idea Call To Action On Platform', 'showYoutubecalltoactionSidebar')
+        .addItem('YouTube To Blog Outline Generator', 'showYoutubetoblogSidebar')
+      )
+    )
+    .addSubMenu(ui.createMenu('Blogging')
+      .addItem('Actionable Blog Titles', 'showActionablelogtitlesSidebar')
+      .addItem('Blog Titles', 'showTitlesSidebar')
+      .addItem('Proof Reading', 'showProofreadingSidebar')
+      .addItem('Question in Blog Title', 'showQuestionblogtitlesSidebar')
+    )
+    .addSubMenu(ui.createMenu('Keywords')
+      .addItem('List of Keywords by Demographic for Keywords', 'showDemokeywordsSidebar')
+      .addItem('List of Keywords by Event or Conference', 'showEventorconferenceSidebar')
+      .addItem('List of Keywords by Marketing Channel or Platform', 'showMarketingchannelorplatformkeywordsSidebar')
+      .addItem('List of Keywords by Price or Budget', 'showPriceorbudgetkeywordsSidebar')
+    )
+    .addSubMenu(ui.createMenu("Website Design")
+      .addItem("Generate A Website Redesign Plan", "showWebsiteredesignSidebar")
+      .addItem("Generate H1 Idea's With Intoduction", "showHeadersoneSidebar")
+      .addItem("Generate H3 Idea's With Paragraphs", "showHeadersthreeSidebar")
+    )
+    .addSubMenu(ui.createMenu("Product Research")
+      .addItem("Compare 2 Products", "showCompareproductsSidebar")
+      .addItem("List of Pro's & Con's of 2 Products", "showcompareprosandconsproductsSidebar")
+      .addItem("Compare Company Policies and Customer Support", "showComparepoliciesandcustomersupportSidebar")
+    )
+    .addSubMenu(ui.createMenu("Content Creation & SEO")
+      .addItem("Answer A Question", "showAnswerthisSidebar")
+      .addItem('Content Outline Generator', 'showContentoutlinegenSidebar')
+      .addItem("Fancy Titles", "showFancytitlesSidebar")
+      .addItem('Tips On Subject Matter', 'showTipsonsubjectSidebar')
+    )
+    .addSubMenu(ui.createMenu('Re-Writing')
+      .addItem('Re-write To Be More Concise', 'showRewritemoreconciseSidebar')
+      .addItem('Re-write To Be More Engaging', 'showRewriteengagingSidebar')
+      .addItem("Re-write To Change the Tone", "showRewritechangetoneSidebar")
+    )
+    .addSubMenu(ui.createMenu('Coding')
+      .addItem('Design Outline for Application', 'showFronenddevSidebarr')
+    );
 
   return basicTierMenu;
 }
+
 
 function createProMenu() {
   var ui = DocumentApp.getUi();
@@ -234,7 +316,6 @@ function createProMenu() {
   // Create the pro tier menu
   var proTierMenu = ui.createMenu('Pro Tier')
     .addSubMenu(ui.createMenu('Copy Writing')
-      //.addItem('AIDA (AIDA Attention-Interest-Desire-Action)', 'showAidaSidebar')
       .addItem('ACCA (Attention-Comprehension-Conviction-Action)', 'showAccaSidebar')
       .addItem('BAB (Before-After-Bridge)', 'showBabSidebar')
       .addItem('CAB (Clarity, Arousal, Benefits)', 'showCabSidebar')
