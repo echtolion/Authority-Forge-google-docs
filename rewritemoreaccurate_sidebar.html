@@ -133,8 +133,13 @@
     <h2>Re-write To Be More Grammar Accurate Generator</h2>
 
     <div class="input-field">
+      <label for="text">Text:</label>
+      <input type="text" id="text" name="text" placeholder="Enter the text to be rewritten">
+    </div>
+
+    <div class="input-field">
       <label for="language">Language:</label>
-      <input type="text" id="language" name="language" placeholder="Enter the language here">
+      <input type="text" id="language" name="language" placeholder="Enter the language for the rewrite">
     </div>
 
     <div class="center-button">
@@ -146,20 +151,23 @@
       <button onclick="toggleDarkMode()">Dark Mode</button>
     </div>
 
-    <div class="created-by">
+    <div class="created-by light-mode">
       Created by Shane Brunson |
       <a href="https://www.authority-forge.com">Authority-Forge.com</a>
 
       <div class="tips">
         <ol style="padding-top: 1em;">
-          <li style="padding-bottom: 1em;"><b>Language:</b> Specifies the language for the rewrite.</li>
+          <li style="padding-bottom: 1em;"><b>Text:</b> Enter the text that needs to be rewritten for grammar accuracy.</li>
+          <li style="padding-bottom: 1em;"><b>Language:</b> Specify the language in which the text should be rewritten.</li>
         </ol>
       </div>
       <script>
         function generateRewrite() {
+        var text = document.getElementById("text").value;
         var language = document.getElementById("language").value;
 
         google.script.run.generateRewritemoreaccurate(
+          text,
           language
         );
       }

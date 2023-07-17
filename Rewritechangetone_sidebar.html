@@ -133,17 +133,22 @@
     <h2>Re-write To Change the Tone Generator</h2>
 
     <div class="input-field">
+      <label for="text">Text:</label>
+      <input type="text" id="text" name="text" placeholder="Enter the original text here">
+    </div>
+
+    <div class="input-field">
       <label for="tone">Tone:</label>
       <input type="text" id="tone" name="tone" placeholder="Enter the desired tone here">
     </div>
 
     <div class="input-field">
       <label for="language">Language:</label>
-      <input type="text" id="language" name="language" placeholder="Enter the desired language here">
+      <input type="text" id="language" name="language" placeholder="Enter the language here">
     </div>
 
     <div class="center-button">
-      <button onclick="generateRewriteChangetone()">Generate Rewritten Text</button>
+      <button onclick="generateRewriteChangetone()">Generate Re-written Text</button>
     </div>
 
     <div class="mode-buttons">
@@ -157,16 +162,19 @@
 
       <div class="tips">
         <ol style="padding-top: 1em;">
-          <li style="padding-bottom: 1em;"><b>Tone:</b> Specifies the desired tone for the rewritten text.</li>
-          <li style="padding-bottom: 1em;"><b>Language:</b> Specifies the desired language for the rewritten text.</li>
+          <li style="padding-bottom: 1em;"><b>Text:</b> Enter the original text that you want to rewrite.</li>
+          <li style="padding-bottom: 1em;"><b>Tone:</b> Specify the desired tone for the rewritten text.</li>
+          <li style="padding-bottom: 1em;"><b>Language:</b> Specify the language for the rewritten text.</li>
         </ol>
       </div>
       <script>
         function generateRewriteChangetone() {
+        var text = document.getElementById("text").value;
         var tone = document.getElementById("tone").value;
         var language = document.getElementById("language").value;
 
         google.script.run.generateRewritechangetone(
+          text,
           tone,
           language
         );

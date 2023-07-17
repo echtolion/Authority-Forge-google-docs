@@ -130,7 +130,12 @@
   </head>
 
   <body>
-    <h2>Re-write To use more synonyms Generator</h2>
+    <h2>Synonym-Based Text Rewrite Generator</h2>
+
+    <div class="input-field">
+      <label for="text">Text:</label>
+      <input type="text" id="text" name="text" placeholder="Enter the text here">
+    </div>
 
     <div class="input-field">
       <label for="language">Language:</label>
@@ -138,7 +143,7 @@
     </div>
 
     <div class="center-button">
-      <button onclick="generateRewriteUsingSynonyms()">Generate Rewrite</button>
+      <button onclick="generateTextRewrite()">Generate Rewrite</button>
     </div>
 
     <div class="mode-buttons">
@@ -152,14 +157,17 @@
 
       <div class="tips">
         <ol style="padding-top: 1em;">
+          <li style="padding-bottom: 1em;"><b>Text:</b> The original text to be rewritten using synonyms and rhetorical devices.</li>
           <li style="padding-bottom: 1em;"><b>Language:</b> Specifies the language for the rewritten text.</li>
         </ol>
       </div>
       <script>
-        function generateRewriteUsingSynonyms() {
+        function generateTextRewrite() {
+        var text = document.getElementById("text").value;
         var language = document.getElementById("language").value;
 
         google.script.run.generateRewriteusingsyns(
+          text,
           language
         );
       }

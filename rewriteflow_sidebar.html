@@ -34,6 +34,16 @@
         color: #ffffff;
       }
 
+      textarea {
+        width: 100%;
+        height: 100px;
+        padding: 5px; 
+        border-radius: 3px; 
+        border: none; 
+        background-color: #555555; 
+        color: #ffffff;
+      }
+
       .created-by a {
         color: white;
       }
@@ -98,6 +108,11 @@
             inputs[i].style.backgroundColor = "#ffffff";
             inputs[i].style.color = "#000000";
         }
+        var textareas = document.getElementsByTagName("textarea");
+        for (var i = 0; i < textareas.length; i++) {
+            textareas[i].style.backgroundColor = "#ffffff";
+            textareas[i].style.color = "#000000";
+        }
         var buttons = document.getElementsByTagName("button");
         for (var i = 0; i < buttons.length; i++) {
             buttons[i].style.backgroundColor = "#4CAF50";
@@ -117,6 +132,11 @@
             inputs[i].style.backgroundColor = "#555555";
             inputs[i].style.color = "#ffffff";
         }
+        var textareas = document.getElementsByTagName("textarea");
+        for (var i = 0; i < textareas.length; i++) {
+            textareas[i].style.backgroundColor = "#555555";
+            textareas[i].style.color = "#ffffff";
+        }
         var buttons = document.getElementsByTagName("button");
         for (var i = 0; i < buttons.length; i++) {
             buttons[i].style.backgroundColor = "#4CAF50";
@@ -133,17 +153,22 @@
     <h2>Re-write To Improve Flow and Coherence Generator</h2>
 
     <div class="input-field">
+      <label for="text">Text:</label>
+      <textarea id="text" name="text" placeholder="Enter the text to rewrite here"></textarea>
+    </div>
+
+    <div class="input-field">
       <label for="tone">Tone:</label>
-      <input type="text" id="tone" name="tone" placeholder="Enter the tone here">
+      <input type="text" id="tone" name="tone" placeholder="Enter the desired tone here">
     </div>
 
     <div class="input-field">
       <label for="language">Language:</label>
-      <input type="text" id="language" name="language" placeholder="Enter the language here">
+      <input type="text" id="language" name="language" placeholder="Enter the desired language here">
     </div>
 
     <div class="center-button">
-      <button onclick="generateRewriteFlow()">Generate Rewrite</button>
+      <button onclick="generateRewriteflow()">Generate Rewrite</button>
     </div>
 
     <div class="mode-buttons">
@@ -157,16 +182,19 @@
 
       <div class="tips">
         <ol style="padding-top: 1em;">
-          <li style="padding-bottom: 1em;"><b>Tone:</b> Describes the tone or style to be used in the re-written text.</li>
-          <li style="padding-bottom: 1em;"><b>Language:</b> Specifies the language of the original text and the re-written text.</li>
+          <li style="padding-bottom: 1em;"><b>Text:</b> Enter the text that you want to rewrite and improve the flow and logical coherence.</li>
+          <li style="padding-bottom: 1em;"><b>Tone:</b> Specify the desired tone for the rewritten text.</li>
+          <li style="padding-bottom: 1em;"><b>Language:</b> Specify the desired language for the rewritten text.</li>
         </ol>
       </div>
       <script>
-        function generateRewriteFlow() {
+        function generateRewriteflow() {
+        var text = document.getElementById("text").value;
         var tone = document.getElementById("tone").value;
         var language = document.getElementById("language").value;
 
         google.script.run.generateRewriteflow(
+          text,
           tone,
           language
         );

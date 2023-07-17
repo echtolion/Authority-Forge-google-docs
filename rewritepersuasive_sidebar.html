@@ -133,18 +133,23 @@
     <h2>Re-write To Be More Persuasive Generator</h2>
 
     <div class="input-field">
+      <label for="text">Text:</label>
+      <textarea id="text" name="text" placeholder="Enter the text here"></textarea>
+    </div>
+
+    <div class="input-field">
       <label for="audience">Audience:</label>
-      <input type="text" id="audience" name="audience" placeholder="Enter the target audience here">
+      <input type="text" id="audience" name="audience" placeholder="Enter the target audience">
     </div>
 
     <div class="input-field">
       <label for="style">Writing Style:</label>
-      <input type="text" id="style" name="style" placeholder="Enter the writing style here">
+      <input type="text" id="style" name="style" placeholder="Enter the writing style">
     </div>
 
     <div class="input-field">
       <label for="language">Language:</label>
-      <input type="text" id="language" name="language" placeholder="Enter the language here">
+      <input type="text" id="language" name="language" placeholder="Enter the language">
     </div>
 
     <div class="center-button">
@@ -160,13 +165,23 @@
       Created by Shane Brunson |
       <a href="https://www.authority-forge.com">Authority-Forge.com</a>
 
+      <div class="tips">
+        <ol style="padding-top: 1em;">
+          <li style="padding-bottom: 1em;"><b>Text:</b> The original text that you want to rewrite.</li>
+          <li style="padding-bottom: 1em;"><b>Audience:</b> The target audience for the persuasive rewrite.</li>
+          <li style="padding-bottom: 1em;"><b>Writing Style:</b> The desired writing style for the persuasive rewrite.</li>
+          <li style="padding-bottom: 1em;"><b>Language:</b> The language in which the persuasive rewrite should be written.</li>
+        </ol>
+      </div>
       <script>
         function generateRewritePersuasive() {
+        var text = document.getElementById("text").value;
         var audience = document.getElementById("audience").value;
         var style = document.getElementById("style").value;
         var language = document.getElementById("language").value;
 
         google.script.run.generateRewritepersuasive(
+          text,
           audience,
           style,
           language

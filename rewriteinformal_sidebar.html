@@ -133,22 +133,27 @@
     <h2>Re-write To Be More Informal Generator</h2>
 
     <div class="input-field">
-      <label for="style">Style:</label>
-      <input type="text" id="style" name="style" placeholder="Enter the desired style here">
+      <label for="text">Text:</label>
+      <input type="text" id="text" name="text" placeholder="Enter the text to be rewritten">
+    </div>
+
+    <div class="input-field">
+      <label for="style">Writing Style:</label>
+      <input type="text" id="style" name="style" placeholder="Enter the writing style here">
     </div>
 
     <div class="input-field">
       <label for="tone">Tone:</label>
-      <input type="text" id="tone" name="tone" placeholder="Enter the desired tone here">
+      <input type="text" id="tone" name="tone" placeholder="Enter the tone here">
     </div>
 
     <div class="input-field">
       <label for="language">Language:</label>
-      <input type="text" id="language" name="language" placeholder="Enter the desired language here">
+      <input type="text" id="language" name="language" placeholder="Enter the language here">
     </div>
 
     <div class="center-button">
-      <button onclick="generateRewriteinformal()">Generate Rewrite</button>
+      <button onclick="generateRewriteInformal()">Generate Rewrite</button>
     </div>
 
     <div class="mode-buttons">
@@ -162,18 +167,21 @@
 
       <div class="tips">
         <ol style="padding-top: 1em;">
-          <li style="padding-bottom: 1em;"><b>Style:</b> Specifies the desired style for the re-written text.</li>
-          <li style="padding-bottom: 1em;"><b>Tone:</b> Specifies the desired tone for the re-written text.</li>
-          <li style="padding-bottom: 1em;"><b>Language:</b> Specifies the desired language for the re-written text.</li>
+          <li style="padding-bottom: 1em;"><b>Text:</b> The text to be rewritten in a more informal tone.</li>
+          <li style="padding-bottom: 1em;"><b>Writing Style:</b> Specifies the desired writing style for the informal rewrite.</li>
+          <li style="padding-bottom: 1em;"><b>Tone:</b> Describes the tone or emotional quality to convey in the informal rewrite.</li>
+          <li style="padding-bottom: 1em;"><b>Language:</b> Specifies the language for the informal rewrite.</li>
         </ol>
       </div>
       <script>
-        function generateRewriteinformal() {
+        function generateRewriteInformal() {
+        var text = document.getElementById("text").value;
         var style = document.getElementById("style").value;
         var tone = document.getElementById("tone").value;
         var language = document.getElementById("language").value;
 
         google.script.run.generateRewriteinformal(
+          text,
           style,
           tone,
           language

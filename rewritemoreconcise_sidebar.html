@@ -133,8 +133,13 @@
     <h2>Re-Write More Concise Generator</h2>
 
     <div class="input-field">
-      <label for="wordcount">Word Count:</label>
-      <input type="text" id="wordcount" name="wordcount" placeholder="Enter the maximum word count here">
+      <label for="text">Text:</label>
+      <input type="text" id="text" name="text" placeholder="Enter the text here">
+    </div>
+
+    <div class="input-field">
+      <label for="wordCount">Word Count:</label>
+      <input type="text" id="wordCount" name="wordCount" placeholder="Enter the maximum word count here">
     </div>
 
     <div class="input-field">
@@ -153,7 +158,7 @@
     </div>
 
     <div class="center-button">
-      <button onclick="generateRewrite()">Re-Write More Concise</button>
+      <button onclick="generateRewriteMoreConcise()">Re-Write More Concise</button>
     </div>
 
     <div class="mode-buttons">
@@ -167,26 +172,29 @@
 
       <div class="tips">
         <ol style="padding-top: 1em;">
-          <li style="padding-bottom: 1em;"><b>Word Count:</b> Specifies the maximum word count for the re-written text.</li>
-          <li style="padding-bottom: 1em;"><b>Tone:</b> Describes the desired tone or emotional quality for the re-written text.</li>
-          <li style="padding-bottom: 1em;"><b>Writing Style:</b> Specifies the writing style or format for the re-written text.</li>
-          <li style="padding-bottom: 1em;"><b>Language:</b> Specifies the language for the re-written text.</li>
+          <li style="padding-bottom: 1em;"><b>Text:</b> Represents the text to be rewritten.</li>
+          <li style="padding-bottom: 1em;"><b>Word Count:</b> Specifies the maximum word count for the rewritten text.</li>
+          <li style="padding-bottom: 1em;"><b>Tone:</b> Describes the tone or emotional quality that should be conveyed in the rewritten text.</li>
+          <li style="padding-bottom: 1em;"><b>Writing Style:</b> Specifies the writing style or format for the rewritten text.</li>
+          <li style="padding-bottom: 1em;"><b>Language:</b> Specifies the language for the rewritten text.</li>
         </ol>
       </div>
       <script>
-        function generateRewrite() {
-          var wordcount = document.getElementById("wordcount").value;
-          var tone = document.getElementById("tone").value;
-          var style = document.getElementById("style").value;
-          var language = document.getElementById("language").value;
+        function generateRewriteMoreConcise() {
+        var text = document.getElementById("text").value;
+        var wordCount = document.getElementById("wordCount").value;
+        var tone = document.getElementById("tone").value;
+        var style = document.getElementById("style").value;
+        var language = document.getElementById("language").value;
 
-          google.script.run.generateRewritemoreconcise(
-            wordcount,
-            tone,
-            style,
-            language
-          );
-        }
+        google.script.run.generateRewritemoreconcise(
+          text,
+          wordCount,
+          tone,
+          style,
+          language
+        );
+      }
       </script>
     </div>
   </body>

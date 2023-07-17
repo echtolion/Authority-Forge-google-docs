@@ -133,13 +133,18 @@
     <h2>Re-write To Be More Detailed Generator</h2>
 
     <div class="input-field">
+      <label for="text">Text:</label>
+      <input type="text" id="text" name="text" placeholder="Enter the text to rewrite here">
+    </div>
+
+    <div class="input-field">
       <label for="detailType">Detail Type:</label>
-      <input type="text" id="detailType" name="detailType" placeholder="Enter the detail type here">
+      <input type="text" id="detailType" name="detailType" placeholder="Enter the type of detail to include here">
     </div>
 
     <div class="input-field">
       <label for="tone">Tone:</label>
-      <input type="text" id="tone" name="tone" placeholder="Enter the tone here">
+      <input type="text" id="tone" name="tone" placeholder="Enter the tone of writing here">
     </div>
 
     <div class="input-field">
@@ -162,18 +167,21 @@
 
       <div class="tips">
         <ol style="padding-top: 1em;">
+          <li style="padding-bottom: 1em;"><b>Text:</b> Specifies the text to be rewritten with more detail.</li>
           <li style="padding-bottom: 1em;"><b>Detail Type:</b> Specifies the type of detail to include in the rewritten text.</li>
-          <li style="padding-bottom: 1em;"><b>Tone:</b> Describes the tone or emotional quality to convey in the rewritten text.</li>
+          <li style="padding-bottom: 1em;"><b>Tone:</b> Describes the tone or writing style for the rewritten text.</li>
           <li style="padding-bottom: 1em;"><b>Language:</b> Specifies the language for the rewritten text.</li>
         </ol>
       </div>
       <script>
         function generateRewriteMoreDetailed() {
+        var text = document.getElementById("text").value;
         var detailType = document.getElementById("detailType").value;
         var tone = document.getElementById("tone").value;
         var language = document.getElementById("language").value;
 
         google.script.run.generateRewritemoredetailed(
+          text,
           detailType,
           tone,
           language

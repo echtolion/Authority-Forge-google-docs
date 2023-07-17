@@ -8350,8 +8350,8 @@ function showRewritemoreconciseSidebar() {
 }
 
 // ****** FUNCTION TO REWRITE MORE CONCISE ******
-function generateRewritemoreconcise(wordCount, tone, style, language) {
-  var prompt = "Rewrite this text to be more concise using no more than " + wordCount + " words. Use a " + tone + " tone and " + style + " writing style, and in this language" + language + ".";
+function generateRewritemoreconcise(text, wordCount, tone, style, language) {
+  var prompt = "Rewrite this text: " + text + " to be more concise using no more than " + wordCount + " words. Use a " + tone + " tone and " + style + " writing style, and in this language" + language + ".";
   
   var temperature = 0.6;
   var maxTokens = 8000;
@@ -8401,8 +8401,8 @@ function showRewriteflowSidebar() {
 }
 
 // ****** FUNCTION TO Re-write To Improve Flow and Coherence ******
-function generateRewriteflow(tone, language) {
-  var prompt = "Rewrite this text to improve the flow and logical coherence, while keeping the original meaning intact. Use " + language + " and a " + tone + " tone.";
+function generateRewriteflow(text, tone, language) {
+  var prompt = "Rewrite this text: " + text + " to improve the flow and logical coherence, while keeping the original meaning intact. Use " + language + " and a " + tone + " tone.";
   
   var temperature = 0.6;
   var maxTokens = 8000;
@@ -8452,8 +8452,8 @@ function showRewriteengagingSidebar() {
 }
 
 // ****** FUNCTION TO Re-write To Be More Engaging ******
-function generateRewriteengaging(tone, language) {
-  var prompt = "Rewrite this text in a more engaging, captivating style while preserving the core ideas. Use vivid language and a " + tone + " tone. write in " + language + " language.";
+function generateRewriteengaging(text, tone, language) {
+  var prompt = "Rewrite this text: " + text + " in a more engaging, captivating style while preserving the core ideas. Use vivid language and a " + tone + " tone. write in " + language + " language.";
   
   var temperature = 0.6;
   var maxTokens = 8000;
@@ -8504,8 +8504,8 @@ function showRewritepersuasiveSidebar() {
 }
 
 // ****** FUNCTION TO Re-write To Be More Persuasive ******
-function generateRewritepersuasive(audience, style, language) {
-  var prompt = "Rewrite this text to be more persuasive to the " + audience + " audience. Use strong rhetoric and " + style + " language. writing in this " + language + " language.";
+function generateRewritepersuasive(text, audience, style, language) {
+  var prompt = "Rewrite this text: " + text + " to be more persuasive to the " + audience + " audience. Use strong rhetoric and " + style + " language. writing in this " + language + " language.";
   
   var temperature = 0.6;
   var maxTokens = 8000;
@@ -8555,8 +8555,8 @@ function showRewriteformalSidebar() {
 }
 
 // ****** FUNCTION TO Re-write To Be More Formal ******
-function generateRewriteformal(context, tone, language) {
-  var prompt = "Rewrite this text in a more formal, polished style appropriate for " + context + ". Use sophisticated vocabulary and proper grammar. Write it in the tone of " + tone +" and in this " + language + " language.";
+function generateRewriteformal(text,context, tone, language) {
+  var prompt = "Rewrite this text: " + text + " in a more formal, polished style appropriate for " + context + ". Use sophisticated vocabulary and proper grammar. Write it in the tone of " + tone +" and in this " + language + " language.";
   
   var temperature = 0.6;
   var maxTokens = 8000;
@@ -8606,8 +8606,8 @@ function showRewriteinformalSidebar() {
 }
 
 // ****** FUNCTION TO Re-write To Be More Informal ******
-function generateRewriteinformal(style, tone, language) {
-  var prompt = "Rewrite this text in a more informal, conversational tone. Use casual language and a " + style + "style. Write it in the tone of " + tone +" and in this " + language + " language.";
+function generateRewriteinformal(text, style, tone, language) {
+  var prompt = "Rewrite this text: " + text + " in a more informal, conversational tone. Use casual language and a " + style + "style. Write it in the tone of " + tone +" and in this " + language + " language.";
   
   var temperature = 0.6;
   var maxTokens = 8000;
@@ -8657,8 +8657,8 @@ function showRewritemoredetailedSidebar() {
 }
 
 // ****** FUNCTION TO Re-write To Be More Detailed ******
-function generateRewritemoredetailed(detailType, tone, language) {
-  var prompt = "Rewrite this text to provide more detail and elaborate on the main ideas. Include more " + detailType + " details and examples. Write it in the tone of " + tone +" and in this " + language + " language.";
+function generateRewritemoredetailed(text, detailType, tone, language) {
+  var prompt = "Rewrite this text: " + text + " to provide more detail and elaborate on the main ideas. Include more " + detailType + " details and examples. Write it in the tone of " + tone +" and in this " + language + " language.";
   
   var temperature = 0.6;
   var maxTokens = 8000;
@@ -8708,8 +8708,8 @@ function showRewriteremovewordsSidebar() {
 }
 
 // ****** FUNCTION Re-write To Remove Unnecessary Words ******
-function generateRewriteremovewords(tone, language) {
-  var prompt = "Rewrite this text to be more concise by removing any unnecessary words or redundant phrases. Write it in the tone of " + tone +" and write in this " + language + " language.";
+function generateRewriteremovewords(text, tone, language) {
+  var prompt = "Rewrite this text: " + text + " to be more concise by removing any unnecessary words or redundant phrases. Write it in the tone of " + tone +" and write in this " + language + " language.";
   
   var temperature = 0.6;
   var maxTokens = 8000;
@@ -8760,8 +8760,8 @@ function showRewritechangetoneSidebar() {
 }
 
 // ****** FUNCTION Re-write To Change the Tone ******
-function generateRewritechangetone(tone, language) {
-  var prompt = "Rewrite this text to have a more " + tone + " tone while keeping the core ideas intact, and  write in this " + language + " language.";
+function generateRewritechangetone(text,tone, language) {
+  var prompt = "Rewrite this text: " + text + " to have a more " + tone + " tone while keeping the core ideas intact, and  write in this " + language + " language.";
   
   var temperature = 0.6;
   var maxTokens = 8000;
@@ -8811,8 +8811,8 @@ function showRewritemoreaccurateSidebar() {
 }
 
 // ****** FUNCTION Re-write To Be More Accurate ******
-function generateRewritemoreaccurate(language) {
-  var prompt = "Rewrite this text to correct any factual errors and inaccuracies. Focus on precision and accuracy, and write in this " + language + " language.";
+function generateRewritemoreaccurate(text,language) {
+  var prompt = "Rewrite this text:" +text + " To correct any factual errors and inaccuracies. Focus on precision and accuracy, and write in this " + language + " language.";
   
   var temperature = 0.6;
   var maxTokens = 8000;
@@ -8862,8 +8862,8 @@ function showRewriteusingsynsSidebar() {
 }
 
 // ****** FUNCTION Re-write To use more synonyms ******
-function generateRewriteusingsyns(language) {
-  var prompt = "Rewrite this text using synonyms to avoid repetition. Vary the vocabulary while keeping the meaning consistent and Use complex sentence structures along with Employ figurative language. Use metaphors, similes, hyperbole and other rhetorical devices.., and write in this " + language + " language.";
+function generateRewriteusingsyns(text, language) {
+  var prompt = "Rewrite this text: " + text + " Using synonyms to avoid repetition. Vary the vocabulary while keeping the meaning consistent and Use complex sentence structures along with Employ figurative language. Use metaphors, similes, hyperbole and other rhetorical devices.., and write in this " + language + " language.";
   
   var temperature = 0.6;
   var maxTokens = 8000;
