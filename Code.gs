@@ -70,7 +70,7 @@ function logout() {
   var html = HtmlService.createHtmlOutput(
     '<h2>Authorization Required</h2>' +
     '<p>Please authorize the script by clicking the link below:</p>' +
-    '<a href=" + authorizationUrl + " target="_blank">Authorize</a>'
+    '<a href="' + authorizationUrl + '" target="_blank">Authorize</a>'
   );
 
   // Show the sidebar with the authorization content
@@ -264,9 +264,6 @@ function createProMenu() {
       .addItem('YAN (You, Action, Now)', 'showYanSidebar')
       )
     .addSubMenu(ui.createMenu('Social Media')
-      .addItem('Generate Unique Social Media Post Idea', 'showUniquessocialmediapostsSidebar')
-      .addItem('Generate Social Media Plan Based On Niche', 'showSocialmediaplannerSidebar')
-      .addItem('Generate Influerencer Type Of Posts', 'showSocialmediainfluencerSidebar')
       .addSubMenu(ui.createMenu('Facebook')
         .addItem('Facebook Ad Titles and Copy', 'showFacebookadsSidebar') 
         .addItem('Facebook Carousel Prompt', 'showFacebookformatSidebar')
@@ -285,20 +282,17 @@ function createProMenu() {
         .addItem('YouTube Video Idea Compare Products or Services', 'showYoutubecompareSidebar')
         .addItem('YouTube Video Idea Help With Goals', 'showYoutubehelpwithgoalsSidebar')
         .addItem('YouTube Video Idea Overcome Objections', 'showYoutubeovercomeobjectiveSidebar')
-        .addItem('Thumbnail Designer', 'showThumbnaildesignerSidebar')
       )
       .addSubMenu(ui.createMenu('Google')
-        .addItem('Gooogle Better AD COPY', 'showBetterGoogleAdsSidebar')
         .addItem('Google Local Ad Copy', 'showGooglelocaladscopySidebar')
         .addItem('Google My Business Review Replies', 'showGooglemybusinessreviewerSidebar')
         .addItem('Google High CTR Titles & Meta Descriptions','showGooglehighctrSidebar')
         .addItem('Google My Business Posts', 'showGooglemybusinesstenpostsSidebar')
+        .addItem('LinkedIn Hooks','showLinkedinhooksSidebar')
       )
       .addSubMenu(ui.createMenu('LinkedIn')
         .addItem('LinkedIn Bio','showLinkedinbioSidebar')
         .addItem('LinkedIn Hashtag Maker','showHashtagmakerSidebar')
-        .addItem('LinkedIn Hooks','showLinkedinhooksSidebar')
-        .addItem('LinkedIn Meta Descriptons','showLinkedinmetadescriptionSidebar')
       ))
     .addSubMenu(ui.createMenu('E-Mail & Phone Marketing')
       .addSubMenu(ui.createMenu('E-Mail & Phone Marketing')
@@ -306,12 +300,11 @@ function createProMenu() {
         .addItem("In Bound lead for B2B", "showInboundleadSidebar")
         .addItem('E-Mail Marketing Product/Service Gen', 'ShowEmailmarketinggenSidebar')
         .addItem('E-Mail Promotional Marketing Blog Post Gen', 'showPromoemailmarketinggenSidebar')
-        .addItem('E-Mail Sales Marketing For Services', 'showSalesemailSidebar')
       )
     )
       .addSubMenu(ui.createMenu('Blogging')
         .addItem('Actionable Blog Titles', 'showActionablelogtitlesSidebar')
-        //.addItem('Blog Ideas', 'showBlogideasSidebar')
+        .addItem('Blog Ideas', 'showBlogideasSidebar')
         .addItem('Blog Titles', 'showTitlesSidebar')
         .addItem('Call to Action Blog Titles', 'showCalltoactionblogtitlesSidebar')
         .addItem('Catchy Blog Titles', 'showCatchyblogtitlesSidebar')
@@ -323,7 +316,6 @@ function createProMenu() {
         .addItem("Resources For Subject Matter", "showResourcesonsubjectSidebar")
         .addItem("Generate Schema For Blog Post", "showSchemablogpostSidebar")
         .addItem('Tips On Subject Matter', 'showTipsonsubjectSidebar')
-        .addItem('Travel Guide', 'showTravelplanblogpostSidebar')
         .addItem('Question in Blog Title', 'showQuestionblogtitlesSidebar')
       )
       .addSubMenu(ui.createMenu('Keywords')
@@ -349,20 +341,15 @@ function createProMenu() {
       )
       .addSubMenu(ui.createMenu("Website Design")
         .addItem("Generate A Website Redesign Plan", "showWebsiteredesignSidebar")
-        .addItem("Landing Page Copy", "showWritelandpagecopySidebar")
         .addItem("Brainstorm Website Idea's", "showBrainstormwebsitesSidebar")
-        .addItem("Domain Generator", "showDomainnamesSidebar")
-        .addItem("Generate H1 Idea's With Intoduction", "showHeadersoneSidebar")
-        .addItem("Generate H2 Idea's With Paragraphs", "showHeaderstwoSidebar")
-        .addItem("Generate H3 Idea's With Paragraphs", "showHeadersthreeSidebar")
         .addItem("Generate List of Subheaders for a topic", "showSubheadersSidebar")
+        .addItem("Generate List of Sections Titles for a topic", "showSectionsSidebar")
         .addItem("Generate List of Chapter Titles for a topic", "showChaptertitlesSidebar")
         .addItem("Generate List of Potential Chapter or Section Titles in this Topic", "showChapterorsectiontitlesintopicSidebar")
         .addItem("Generate List of Headings that include a question on topic", "showHeadersquestionstopicSidebar")
         .addItem("Generate Schema From Url", "showSchemafromurlSidebar")
-        .addItem('Generate Product Collection Summary (+Meta fields & H1)', 'showProductdescriptionfromlistSidebar')
-        .addItem('Headers With Facts & Stats', 'showHeaderfactorstatSidebar')
-        .addItem('Simple SVG Generator', 'showSvgdesignerSidebar')   
+        .addItem('Thumbnail Designer', 'showThumbnaildesignerSidebar')
+        .addItem('Generate Product Collection Summary (+Meta fields & H1)', 'showProductdescriptionfromlistSidebar') 
       )
       .addSubMenu(ui.createMenu("Product Research")
         .addItem("Compare 2 Products", "showCompareproductsSidebar")
@@ -374,9 +361,6 @@ function createProMenu() {
         .addItem("Compare Durability & Lifespan of 2 products", "showComparedurabilityandlifespanSidebar")
         .addItem("Compare Performance & Functionailty of 2 products", "showCompareperforamnceandfunctionSidebar")
         .addItem("Compare Company Policies and Customer Support", "showComparepoliciesandcustomersupportSidebar")
-        .addItem("Compare Company Review & Star Rating", "showCompareproductsandreviewSidebar")
-        .addItem("Compare Performance & Functionaility", "showCompareperformanceandfunctionSidebar")
-        .addItem("Personal Shopper Based on Budget And Demographics", "showPersonalshopperSidebar")
       )
       .addSubMenu(ui.createMenu("Content Creation & SEO")
         .addItem("Answer A Question", "showAnswerthisSidebar")
@@ -393,18 +377,15 @@ function createProMenu() {
         .addItem("Fancy Titles", "showFancytitlesSidebar")
         .addItem("Find Questions By Keyword & Audience", "showFindquestionsSidebar")
         .addItem("Food Critic Resturant Reviewer", "showFoodcriticSidebar")
-        .addItem("Food Recipe For Busy People", "showFoodrecipeSidebar")
+        .addItem("Food Recipe", "showFoodrecipeSidebar")
         .addItem("F.A.Q on Subject/Item", "showFaqonitemSidebar")
         .addItem("Generate Product Description", "showProductdescriptionsSidebar")
-        .addItem("Generate Titles", "showTitlegenforwrittenworkSidebar")
         .addItem("MECE framework", "showMeceSidebar")
         .addItem("Miss Conceptions About Topic", "showMissconecptionsSidebar")
         .addItem("Most Popular Content in The Industry", "showMostpopularcontentforSidebar")
         .addItem("Resources For Subject Matter", "showResourcesonsubjectSidebar")
         .addItem('Tips On Subject Matter', 'showTipsonsubjectSidebar')
-        .addItem('Tech Writer for Instruction Guide', 'showTechwriterSidebar')
-        .addItem('Tech Reviewer For Product Vs Comepetiors', 'showTechreviewsSidebar')
-        .addItem('Personal Chef Food Plan Based On Diet and Allergies', 'showPersonalchefSidebar')
+        .addItem('Thumbnail Designer', 'showThumbnaildesignerSidebar')
       )
       .addSubMenu(ui.createMenu('Re-Writing')
         .addItem('Re-write To Be More Concise', 'showRewritemoreconciseSidebar')
@@ -422,29 +403,7 @@ function createProMenu() {
         .addItem('Re-write This Paragraph, Focus on Clarity & Brevity', 'showRewriteclaritySidebar')
         .addItem('Re-write This Paragraph in Simpler Words', 'showRewritesimplierwordsSidebar')
         .addItem("Re-write This Sentence To Sound Smarter and or more Professional", "showRewritesoundsmartSidebar")
-        
       )
-      .addSubMenu(ui.createMenu('Business')
-        .addItem('Start Up Idea Generator', 'showStartupgenSidebar')
-        .addItem('Solve IT Issues', 'showItexpertSidebar')
-        .addItem('Password Generator', 'showPasswordgenSidebar')
-        .addItem('Recruiter Idea Generator', 'showRecruiterSidebar')
-        .addItem('Advertising Plan Generator', 'showAdvertiserplanSidebar')
-        
-      )
-
-      .addSubMenu(ui.createMenu('Coding')
-        .addItem('Design Outline for Application', 'showFronenddevSidebarr')
-        .addItem('Regex Generator', 'showRegexgenSidebar')
-        .addItem('Design Outline Full Stack Application', 'showFullstackdevSidebar')
-        
-      )
-
-      .addSubMenu(ui.createMenu('Imaging')
-        .addItem('Midjourney Prompt Generator', 'showMidjourneypromptsSidebar')
-        
-      )
-    ;
     ;
 
   return proTierMenu;
@@ -507,6 +466,8 @@ function showPayPrompt() {
     .setTitle('Buy Authority Forge');
   DocumentApp.getUi().showSidebar(html);
 }
+
+
 
 // FUNCTION FOR AAE
 function showAaeSidebar() {
