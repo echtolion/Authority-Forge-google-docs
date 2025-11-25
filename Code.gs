@@ -1100,11 +1100,6 @@ function generateDannyPrompt(
 }
 
 // Add the following function to handle the success response from the client-side
-function handleGeneratedPrompt(generatedText) {
-  var document = DocumentApp.getActiveDocument();
-  var body = document.getBody();
-  body.appendParagraph(generatedText);
-}
 // END PROMPT //
 
 // FUNCTION START FOR FAB
@@ -1197,11 +1192,6 @@ function generateFabPrompt(
 }
 
 // Add the following function to handle the success response from the client-side
-function handleGeneratedPrompt(generatedText) {
-  var document = DocumentApp.getActiveDocument();
-  var body = document.getBody();
-  body.appendParagraph(generatedText);
-}
 // END PROMPT //
 
 // GENERATE PROMPT FOR FOG (Features, Objectives, Gains)//
@@ -1292,11 +1282,6 @@ function generateFogPrompt(
 }
 
 // Add the following function to handle the success response from the client-side
-function handleGeneratedPrompt(generatedText) {
-  var document = DocumentApp.getActiveDocument();
-  var body = document.getBody();
-  body.appendParagraph(generatedText);
-}
 // END PROMPT //
 
 // GENERATE PROMPT FOR FSI (Feature, Solution, Impact)//
@@ -1379,11 +1364,6 @@ function generateFogPrompt(
 }
 
 // Add the following function to handle the success response from the client-side
-function handleGeneratedPrompt(generatedText) {
-  var document = DocumentApp.getActiveDocument();
-  var body = document.getBody();
-  body.appendParagraph(generatedText);
-}
 // END PROMPT //
 
 // GENERATE PROMPT FOR FPP (Features, Pictures, Price)//
@@ -1467,11 +1447,6 @@ function generateFppPrompt(
 }
 
 // Add the following function to handle the success response from the client-side
-function handleGeneratedPrompt(generatedText) {
-  var document = DocumentApp.getActiveDocument();
-  var body = document.getBody();
-  body.appendParagraph(generatedText);
-}
 // END PROMPT //
 
 // GENERATE PROMPT FOR HOOK (Hook, Offer, Offer, Kicker) //
@@ -1553,11 +1528,6 @@ function generateHookPrompt(
 }
 
 // Add the following function to handle the success response from the client-side
-function handleGeneratedPrompt(generatedText) {
-  var document = DocumentApp.getActiveDocument();
-  var body = document.getBody();
-  body.appendParagraph(generatedText);
-}
 // END PROMPT //
 
 // GENERATE PROMPT FOR KISS (Keep It Simple, Stupid) //
@@ -1636,11 +1606,6 @@ function generateKissPrompt(
 }
 
 // Add the following function to handle the success response from the client-side
-function handleGeneratedPrompt(generatedText) {
-  var document = DocumentApp.getActiveDocument();
-  var body = document.getBody();
-  body.appendParagraph(generatedText);
-}
 // END PROMPT //
 
 // GENERATE P2P (Personalize, Promise, Prove) //
@@ -1720,11 +1685,6 @@ function generatePtopPrompt(
 }
 
 // Add the following function to handle the success response from the client-side
-function handleGeneratedPrompt(generatedText) {
-  var document = DocumentApp.getActiveDocument();
-  var body = document.getBody();
-  body.appendParagraph(generatedText);
-}
 // END PROMPT //
 
 // GENERATE PROMPT FOR  PAPA (Promise, Agitate, Prove, Ask)//
@@ -1790,11 +1750,6 @@ function generatePapaPrompt(
 }
 
 // Add the following function to handle the success response from the client-side
-function handleGeneratedPrompt(generatedText) {
-  var document = DocumentApp.getActiveDocument();
-  var body = document.getBody();
-  body.appendParagraph(generatedText);
-}
 // END PROMPT //
 
 // GENERATE PROMPT FOR P.A.S (Problem, Agitate, Solution)//
@@ -1858,11 +1813,6 @@ function generatePas(
 }
 
 // Add the following function to handle the success response from the client-side
-function handleGeneratedPrompt(generatedText) {
-  var document = DocumentApp.getActiveDocument();
-  var body = document.getBody();
-  body.appendParagraph(generatedText);
-}
 // END PROMPT //
 
 // GENERATE PROMPT FOR PPP (Passion, Promise, Prove)//
@@ -1932,11 +1882,6 @@ function generatePpp(
 }
 
 // Add the following function to handle the success response from the client-side
-function handleGeneratedPrompt(generatedText) {
-  var document = DocumentApp.getActiveDocument();
-  var body = document.getBody();
-  body.appendParagraph(generatedText);
-}
 // END PROMPT //
 
 // GENERATE PROMPT FOR PPPP of Marketing for Product/Service//
@@ -2007,11 +1952,6 @@ function generatePppp(
 }
 
 // Add the following function to handle the success response from the client-side
-function handleGeneratedPrompt(generatedText) {
-  var document = DocumentApp.getActiveDocument();
-  var body = document.getBody();
-  body.appendParagraph(generatedText);
-}
 // END PROMPT //
 
 // GENERATE PROMPT FOR SCORE (Simple, Concise, Outcome-driven, Relevant and Emotional)//
@@ -2096,11 +2036,6 @@ function generateScorePrompt(
 }
 
 // Add the following function to handle the success response from the client-side
-function handleGeneratedPrompt(generatedText) {
-  var document = DocumentApp.getActiveDocument();
-  var body = document.getBody();
-  body.appendParagraph(generatedText);
-}
 // END PROMPT //
 
 // GENERATE PROMPT FOR SLAP//
@@ -7927,11 +7862,6 @@ var maxTokens = 2060;
 }
 
 // Add the following function to handle the success response from the client-side
-function handleGeneratedPrompt(generatedText) {
-  var document = DocumentApp.getActiveDocument();
-  var body = document.getBody();
-  body.appendParagraph(generatedText);
-}
 // END PROMPT //
 
 
