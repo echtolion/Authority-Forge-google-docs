@@ -234,7 +234,6 @@ function createProMenu() {
   // Create the pro tier menu
   var proTierMenu = ui.createMenu('Pro Tier')
     .addSubMenu(ui.createMenu('Copy Writing')
-      //.addItem('AIDA (AIDA Attention-Interest-Desire-Action)', 'showAidaSidebar')
       .addItem('ACCA (Attention-Comprehension-Conviction-Action)', 'showAccaSidebar')
       .addItem('BAB (Before-After-Bridge)', 'showBabSidebar')
       .addItem('CAB (Clarity, Arousal, Benefits)', 'showCabSidebar')
@@ -545,7 +544,6 @@ function generateAaePrompt(role, language, tone, keyword, action, targetAudience
 
   return generatedText;
 }
-// END FUNCTION
 
 // FUNCTION FOR API KEY
 function showApiKeyPrompt() {
@@ -564,7 +562,6 @@ function showApiKeyPrompt() {
 function saveApiKey(apiKey) {
   PropertiesService.getScriptProperties().setProperty('openai_api_key', apiKey);
 }
-//END FUNCTION
 
 function showAidaSidebar() {
   var html = HtmlService.createHtmlOutputFromFile('aida_sidebar')
@@ -667,7 +664,6 @@ function generateAccaPrompt(role, keyword, challenge,product, benefits1, benefit
 function getGeneratedPrompt() {
   return generatedPrompt;
 }
-// END FUNCTION
 
 //FUNCTION FOR BAB
 function showBabSidebar() {
@@ -756,7 +752,6 @@ function generateBabPrompt(
 function getGeneratedPrompt() {
   return generatedPrompt;
 }
-// END FUNCTION
 
 
 //START FUNCTION C AND A
@@ -828,7 +823,6 @@ function generateCandaPrompt(role, product, tone, complication, answer, language
 function getGeneratedPrompt() {
   return generatedPrompt;
 }
-//END PROMPT
 
 // GENERATE PROMPT FOR CAB (Clarity, Arousal, Benefits)//
 function showCabSidebar() {
@@ -877,7 +871,6 @@ function generateCabPrompt(role,language,product,tone,message,benefits,buyer) {
 
    return generatedText;
 }
-// END FUNCTION
 
 // GENERATE PROMPT FOR CTA (Call-to-Action)//
 function showCtaSidebar() {
@@ -925,7 +918,6 @@ function generateCtaPromptAndAppend(role,language,tone,product,keyword,type) {
   var body = document.getBody();
   body.appendParagraph(generatedText);
 }
-// ****END PROMPT****
 
 // FUNCTION START FOR DDDD
 function showDdddSidebar() {
@@ -1011,7 +1003,6 @@ function generateDdddprompt(
   var body = document.getBody();
   body.appendParagraph(generatedText);
 }
-// END PROMPT //
 
 // FUNCTION START FOR Danny Iny’s 6+1 Formula
 function showDannySidebar() {
@@ -1099,13 +1090,6 @@ function generateDannyPrompt(
   body.appendParagraph(generatedText);
 }
 
-// Add the following function to handle the success response from the client-side
-function handleGeneratedPrompt(generatedText) {
-  var document = DocumentApp.getActiveDocument();
-  var body = document.getBody();
-  body.appendParagraph(generatedText);
-}
-// END PROMPT //
 
 // FUNCTION START FOR FAB
 function showFabSidebar() {
@@ -1196,13 +1180,6 @@ function generateFabPrompt(
   body.appendParagraph(generatedText);
 }
 
-// Add the following function to handle the success response from the client-side
-function handleGeneratedPrompt(generatedText) {
-  var document = DocumentApp.getActiveDocument();
-  var body = document.getBody();
-  body.appendParagraph(generatedText);
-}
-// END PROMPT //
 
 // GENERATE PROMPT FOR FOG (Features, Objectives, Gains)//
 function showFogSidebar() {
@@ -1291,13 +1268,6 @@ function generateFogPrompt(
   body.appendParagraph(generatedText);
 }
 
-// Add the following function to handle the success response from the client-side
-function handleGeneratedPrompt(generatedText) {
-  var document = DocumentApp.getActiveDocument();
-  var body = document.getBody();
-  body.appendParagraph(generatedText);
-}
-// END PROMPT //
 
 // GENERATE PROMPT FOR FSI (Feature, Solution, Impact)//
 function showFsiSidebar() {
@@ -1378,13 +1348,6 @@ function generateFogPrompt(
   body.appendParagraph(generatedText);
 }
 
-// Add the following function to handle the success response from the client-side
-function handleGeneratedPrompt(generatedText) {
-  var document = DocumentApp.getActiveDocument();
-  var body = document.getBody();
-  body.appendParagraph(generatedText);
-}
-// END PROMPT //
 
 // GENERATE PROMPT FOR FPP (Features, Pictures, Price)//
 function showFppSidebar() {
@@ -1466,13 +1429,6 @@ function generateFppPrompt(
   body.appendParagraph(generatedText);
 }
 
-// Add the following function to handle the success response from the client-side
-function handleGeneratedPrompt(generatedText) {
-  var document = DocumentApp.getActiveDocument();
-  var body = document.getBody();
-  body.appendParagraph(generatedText);
-}
-// END PROMPT //
 
 // GENERATE PROMPT FOR HOOK (Hook, Offer, Offer, Kicker) //
 function showHookSidebar() {
@@ -1552,13 +1508,6 @@ function generateHookPrompt(
   body.appendParagraph(generatedText);
 }
 
-// Add the following function to handle the success response from the client-side
-function handleGeneratedPrompt(generatedText) {
-  var document = DocumentApp.getActiveDocument();
-  var body = document.getBody();
-  body.appendParagraph(generatedText);
-}
-// END PROMPT //
 
 // GENERATE PROMPT FOR KISS (Keep It Simple, Stupid) //
 function showKissSidebar() {
@@ -1635,13 +1584,6 @@ function generateKissPrompt(
   body.appendParagraph(generatedText);
 }
 
-// Add the following function to handle the success response from the client-side
-function handleGeneratedPrompt(generatedText) {
-  var document = DocumentApp.getActiveDocument();
-  var body = document.getBody();
-  body.appendParagraph(generatedText);
-}
-// END PROMPT //
 
 // GENERATE P2P (Personalize, Promise, Prove) //
 function showPtopSidebar() {
@@ -1719,13 +1661,6 @@ function generatePtopPrompt(
   body.appendParagraph(generatedText);
 }
 
-// Add the following function to handle the success response from the client-side
-function handleGeneratedPrompt(generatedText) {
-  var document = DocumentApp.getActiveDocument();
-  var body = document.getBody();
-  body.appendParagraph(generatedText);
-}
-// END PROMPT //
 
 // GENERATE PROMPT FOR  PAPA (Promise, Agitate, Prove, Ask)//
 function showPapaSidebar() {
@@ -1789,13 +1724,6 @@ function generatePapaPrompt(
   body.appendParagraph(generatedText);
 }
 
-// Add the following function to handle the success response from the client-side
-function handleGeneratedPrompt(generatedText) {
-  var document = DocumentApp.getActiveDocument();
-  var body = document.getBody();
-  body.appendParagraph(generatedText);
-}
-// END PROMPT //
 
 // GENERATE PROMPT FOR P.A.S (Problem, Agitate, Solution)//
 function showPasSidebar() {
@@ -1857,13 +1785,6 @@ function generatePas(
   body.appendParagraph(generatedText);
 }
 
-// Add the following function to handle the success response from the client-side
-function handleGeneratedPrompt(generatedText) {
-  var document = DocumentApp.getActiveDocument();
-  var body = document.getBody();
-  body.appendParagraph(generatedText);
-}
-// END PROMPT //
 
 // GENERATE PROMPT FOR PPP (Passion, Promise, Prove)//
 function showPppSidebar() {
@@ -1931,13 +1852,6 @@ function generatePpp(
   body.appendParagraph(generatedText);
 }
 
-// Add the following function to handle the success response from the client-side
-function handleGeneratedPrompt(generatedText) {
-  var document = DocumentApp.getActiveDocument();
-  var body = document.getBody();
-  body.appendParagraph(generatedText);
-}
-// END PROMPT //
 
 // GENERATE PROMPT FOR PPPP of Marketing for Product/Service//
 function showPpppSidebar() {
@@ -2006,13 +1920,6 @@ function generatePppp(
   body.appendParagraph(generatedText);
 }
 
-// Add the following function to handle the success response from the client-side
-function handleGeneratedPrompt(generatedText) {
-  var document = DocumentApp.getActiveDocument();
-  var body = document.getBody();
-  body.appendParagraph(generatedText);
-}
-// END PROMPT //
 
 // GENERATE PROMPT FOR SCORE (Simple, Concise, Outcome-driven, Relevant and Emotional)//
 function showScoreSidebar() {
@@ -2095,13 +2002,6 @@ function generateScorePrompt(
   body.appendParagraph(generatedText);
 }
 
-// Add the following function to handle the success response from the client-side
-function handleGeneratedPrompt(generatedText) {
-  var document = DocumentApp.getActiveDocument();
-  var body = document.getBody();
-  body.appendParagraph(generatedText);
-}
-// END PROMPT //
 
 // GENERATE PROMPT FOR SLAP//
 function showSlapSidebar() {
@@ -2177,7 +2077,6 @@ function generateSlapPrompt(
   var body = document.getBody();
   body.appendParagraph(generatedText);
 }
-// END PROMPT //
 
 // GENERATE PROMPT FOR STAR, STORY, SOLUTION//
 function showStarstorysolutionSidebar() {
@@ -2255,7 +2154,6 @@ function generateStarstorysolutionPrompt(
   var body = document.getBody();
   body.appendParagraph(generatedText);
 }
-// END PROMPT //
 
 // GENERATE PROMPT FOR STRING OF PEARLS//
 function showStringofpearlsSidebar() {
@@ -2330,7 +2228,6 @@ function generateStringofpearls(
   var body = document.getBody();
   body.appendParagraph(generatedText);
 }
-// END PROMPT //
 
 // GENERATE PROMPT FOR SO WHAT?//
 function showSowhatSidebar() {
@@ -2403,7 +2300,6 @@ function generateSowhatPrompt(
   var body = document.getBody();
   body.appendParagraph(generatedText);
 }
-// END PROMPT //
 
 // GENERATE PROMPT FOR USP (Unique Selling Proposition)//
 function showUspSidebar() {
@@ -2462,7 +2358,6 @@ function generateUspPrompt(
   var body = document.getBody();
   body.appendParagraph(generatedText);
 }
-// END PROMPT //
 
 // GENERATE PROMPT FOR VAE (Value, Authority, Emotion)//
 function showVaeSidebar() {
@@ -2529,7 +2424,6 @@ function generateVaePrompt(
   var body = document.getBody();
   body.appendParagraph(generatedText);
 }
-// END PROMPT //
 
 // GENERATE PROMPT FOR WIIFM (What’s In It For Me)//
 function showWiifmSidebar() {
@@ -2594,7 +2488,6 @@ function generateWiifmPrompt(
   var body = document.getBody();
   body.appendParagraph(generatedText);
 }
-// END PROMPT //
 
 // GENERATE PROMPT FOR YAN (You, Action, Now)//
 function showYanSidebar() {
@@ -2662,7 +2555,6 @@ function generateYanPrompt(
   var body = document.getBody();
   body.appendParagraph(generatedText);
 }
-// END PROMPT //
 
 // ******************* START SOCIAL MEDIA PROMPTS ******************* //
 
@@ -2734,7 +2626,6 @@ function generateFacebookads(
   var body = document.getBody();
   body.appendParagraph(generatedText);
 }
-// END PROMPT //
 
 // GENERATE PROMPT FOR FACEBOOK AD FORMAT SCRIPT//
 function showFacebookformatSidebar() {
@@ -2795,7 +2686,6 @@ function generateFacebookformatPrompt(
   var body = document.getBody();
   body.appendParagraph(generatedText);
 }
-// END PROMPT //
 
 
 // GENERATE PROMPT FOR FACEBOOK BUSY SAVE TIME WITH SCRIPT//
@@ -2857,7 +2747,6 @@ function generateFacebookbusysavetimePrompt(
   var body = document.getBody();
   body.appendParagraph(generatedText);
 }
-// END PROMPT //
 
 // GENERATE PROMPT FOR FACEBOOK ECO SCRIPT//
 function showFacebookecoSidebar() {
@@ -2921,7 +2810,6 @@ function generateFacebookecoPrompt(
   var body = document.getBody();
   body.appendParagraph(generatedText);
 }
-// END PROMPT //
 
 // GENERATE PROMPT FOR FACEBOOK HEALTH BENEFITS AD COPY//
 function showFacebookhealthySidebar() {
@@ -3004,7 +2892,6 @@ function generateFacebookhealthyPrompt(
   var body = document.getBody();
   body.appendParagraph(generatedText);
 }
-// END PROMPT //
 
 // GENERATE PROMPT FOR FACEBOOK LIMITED DEAL AD COPY//
 function showFacebooklimiteddealSidebar() {
@@ -3087,7 +2974,6 @@ function generateFacebooklimiteddealPrompt(
   var body = document.getBody();
   body.appendParagraph(generatedText);
 }
-// END PROMPT //
 
 // GENERATE PROMPT FOR FACEBOOK MANGE BUSY LIFE AD COPY//
 function showFacebookmangebusylifeSidebar() {
@@ -3165,7 +3051,6 @@ function generateFacebookmangebusylifePrompt(
   var body = document.getBody();
   body.appendParagraph(generatedText);
 }
-// END PROMPT //
 
 // GENERATE PROMPT FOR FACEBOOK SOCIAL PROOF AD COPY//
 function showFacebooksocialproofSidebar() {
@@ -3266,7 +3151,6 @@ function generateFacebooksocialproofPrompt(
   var body = document.getBody();
   body.appendParagraph(generatedText);
 }
-//END PROMPT//
 
 
 
@@ -3346,7 +3230,6 @@ function generateYoutubecalltoactionPrompt(
   var body = document.getBody();
   body.appendParagraph(generatedText);
 }
-//END PROMPT//
 
 
 
@@ -3413,7 +3296,6 @@ function generateYoutubetosocialmediaPrompt(
   var body = document.getBody();
   body.appendParagraph(generatedText);
 }
-//END PROMPT//
 
 // GENERATE PROMPT FOR YOUTUBE VIDEO IDEA FOR UNIQUE FEATURES//
 function showYoutubeuniquefeaturesSidebar() {
@@ -3484,7 +3366,6 @@ function generateYoutubeuniquefeaturesPrompt(
   var body = document.getBody();
   body.appendParagraph(generatedText);
 }
-//END PROMPT//
 
 
 // GENERATE PROMPT FOR YOUTUBE VIDEO IDEA TO COMPARE PRODUCTS OR SERVICES//
@@ -3565,7 +3446,6 @@ function generateYoutubecomparePrompt(
   var body = document.getBody();
   body.appendParagraph(generatedText);
 }
-//END PROMPT//
 
 // GENERATE PROMPT FOR YOUTUBE VIDEO IDEA HELP WITH GOALS//
 function showYoutubehelpwithgoalsSidebar() {
@@ -3638,7 +3518,6 @@ function generateYoutubehelpwithgoalsPrompt(
   var body = document.getBody();
   body.appendParagraph(generatedText);
 }
-//END PROMPT//
 
 // GENERATE PROMPT FOR YOUTUBE VIDEO IDEA OVER COME OBJECTIVE//
 function showYoutubeovercomeobjectiveSidebar() {
@@ -3721,7 +3600,6 @@ function generateYoutubeovercomeobjectivePrompt(
   var body = document.getBody();
   body.appendParagraph(generatedText);
 }
-//END PROMPT//
 
 
 
@@ -3802,7 +3680,6 @@ function generateGooglelocaladscopyPrompt(
   var body = document.getBody();
   body.appendParagraph(generatedText);
 }
-//END PROMPT//
 
 
 
@@ -3873,7 +3750,6 @@ function generateGooglemybusinessreviewerPrompt(
   var body = document.getBody();
   body.appendParagraph(generatedText);
 }
-//END PROMPT//
 
 
 
@@ -3932,7 +3808,6 @@ function generateGooglehighctrPrompt(
   var body = document.getBody();
   body.appendParagraph(generatedText);
 }
-//END PROMPT//
 
 // GENERATE PROMPT FOR 5 GOOGLE MY BUSINESS Q&A//
 function generateGooglemybusinessqa() {
@@ -4013,7 +3888,6 @@ function generateGooglemybusinessqaPrompt(
   var body = document.getBody();
   body.appendParagraph(generatedText);
 }
-//END PROMPT//
 
 
 
@@ -4089,7 +3963,6 @@ function generateGooglemybusinesstenposts(
   var body = document.getBody();
   body.appendParagraph(generatedText);
 }
-//END PROMPT//
 
 
 
@@ -4169,7 +4042,6 @@ function generateLinkedinhooks(
   var body = document.getBody();
   body.appendParagraph(generatedText);
 }
-//END PROMPT//
 
 
 
@@ -4238,7 +4110,6 @@ function generateLinkedinbio(
   var body = document.getBody();
   body.appendParagraph(generatedText);
 }
-//END PROMPT//
 
 
 
@@ -4305,7 +4176,6 @@ function generateInboundcallScript(
   var body = document.getBody();
   body.appendParagraph(generatedText);
 }
-//END PROMPT//
 
 
 // SHOW ACTIONABLE BLOG TITLES SIDEBAR //
@@ -4375,7 +4245,6 @@ function generateEmailmarketinggen(
   body.appendParagraph(generatedText);
 }
 
-// ****** END FUNCTION  ******
 
 
 
@@ -4427,7 +4296,6 @@ function generateActionableBlogTitles(numberoftitles, keywords, topic) {
   body.appendParagraph(generatedText);
 }
 
-// ****** END FUNCTION  ******
 
 // SHOW CREATIVE BLOG TITLES SIDEBAR //
 function showCreativeblogtitlesSidebar() {
@@ -4477,7 +4345,6 @@ function generateCreativeBlogTitles(numberoftitles, keywords, topic) {
   body.appendParagraph(generatedText);
 }
 
-// ****** END FUNCTION  ******
 
 
 
@@ -4523,7 +4390,6 @@ function generateBlogIdeas(topic, wordCount) {
   body.appendParagraph(generatedText);
 }
 
-// ****** END FUNCTION  ******
 
 // FUNCTION FOR Call to Action Blog Titles
 function showCalltoactionblogtitlesSidebar() {
@@ -4573,7 +4439,6 @@ function generateCalltoactionblogtitlesPrompt(language, tone, number) {
   body.appendParagraph(generatedText);
 }
 
-// ****** END FUNCTION  ******
 
 // FUNCTION FOR Catchy Blog Titles
 function showCatchyblogtitlesSidebar() {
@@ -4623,7 +4488,6 @@ function generateCatchyblogtitlesPrompt(language, tone, number) {
   body.appendParagraph(generatedText);
 }
 
-// ****** END FUNCTION  ******
 
 
 // ****** FUNCTION TO SHOW TITLES SIDEBAR ******
@@ -4673,7 +4537,6 @@ function generateTitles(numberOfTitles, topic, language, tone, writingStyle, key
   body.appendParagraph(generatedText);
 }
 
-// ****** END FUNCTION  ******
 
 
 
@@ -4726,7 +4589,6 @@ function generateArticle(topic, language, tone, writingStyle, minwords, maxwords
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO SHOW KEYWORD LIST SIDEBAR ******
 function showKeywordlistSidebar() {
@@ -4777,7 +4639,6 @@ function generateKeywordlist(numberofkeywords,numberofingrams, topic1, topic2, t
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 
 // ****** FUNCTION TO SHOW ARTICLE TABLE OF CONTENT SIDEBAR ******
@@ -4829,7 +4690,6 @@ function generateArticletableofcontent(title, language, tone, writingStyle, numb
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO SHOW FOOD RECIPE SIDEBAR ******
 function showFoodrecipeSidebar() {
@@ -4880,7 +4740,6 @@ function generateFoodrecipe(keyword1, language, tone, writingStyle) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO SHOW REPLY TO EMAIL SIDEBAR ******
 function showReplytoemailSidebar() {
@@ -4931,7 +4790,6 @@ function generateReplytoemail(role, topic, language, tone) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 function showProductdescriptionsSidebar() {
   var html = HtmlService.createHtmlOutputFromFile('productdescriptions_sidebar')
@@ -4980,7 +4838,6 @@ function generateProductdescriptions(productName, language, writingStyle, featur
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 function generateSalesemail(companyName, service, serviceList, language) {
   var prompt = "Write a cold outbound email to a prospective customer from the company " + companyName + ". The service I am trying to sell is " + service + ". Here is a list of services we offer: " + serviceList + ". Write the email in " + language + " language. Use more casual, conversational language instead of overly formal or technical phrasing. Sprinkle in some slang, contractions, and everyday words. Introduce some Add some human-like Hesitations or filler words like um, uh, you know, etc.";
@@ -5023,7 +4880,6 @@ function generateSalesemail(companyName, service, serviceList, language) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO SHOW PHONE SCRIPT SIDEBAR ******
 function showPhonescriptSidebar() {
@@ -5074,7 +4930,6 @@ function generatePhonescript(service, businessType, businessname, employeename, 
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO SHOW FAQ SIDEBAR ******
 function showFaqSidebar() {
@@ -5125,7 +4980,6 @@ function generateFaq(numberofquestions, topic, language, tone, writingStyle) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO SHOW BRAINSTORM IDEAS SIDEBAR ******
 function showBrainstormideasSidebar() {
@@ -5176,7 +5030,6 @@ function generateBrainstormideas(numberofideas, topic, language, tone, writingSt
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO SHOW BRAINSTORM PRODUCTS SIDEBAR ******
 function showBrainstormproductsSidebar() {
@@ -5227,7 +5080,6 @@ function generateBrainstormproducts(numberofproducts, topic, language, tone, wri
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO SHOW BRAINSTORM WEBSITES SIDEBAR ******
 function showBrainstormwebsitesSidebar() {
@@ -5278,7 +5130,6 @@ function generateBrainstormwebsites(numberofwebsitenames, niche, language, tone,
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO GENERATE BRAINSTORM BRAND NAMES ******
 function generateBrainstormbrandnames(numberofbrandnames, niche, language, tone, writingStyle) {
@@ -5322,7 +5173,6 @@ function generateBrainstormbrandnames(numberofbrandnames, niche, language, tone,
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO SHOW LANDING PAGE COPY SIDEBAR ******
 function showWritelandpagecopySidebar() {
@@ -5373,7 +5223,6 @@ function generateWritelandpagecopy(product, serviceList, language, tone, writing
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 
 // ****** FUNCTION TO SHOW TRAVEL PLAN BLOG SIDEBAR ******
@@ -5425,7 +5274,6 @@ function generateTravelplanblogpost(location, typesOfPlaces, keyword1, language,
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO SHOW ADVERTISER PLAN SIDEBAR ******
 function showAdvertiserplanSidebar() {
@@ -5476,7 +5324,6 @@ function generateAdvertiserplan(productOrService, targetAudience,  language, ton
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO SHOW RECRUITER SIDEBAR ******
 function showRecruiterSidebar() {
@@ -5527,7 +5374,6 @@ function generateRecruiter(jobOpenings, language, tone, writingStyle) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 
 
@@ -5580,7 +5426,6 @@ function generateRealestateagent(homebuyer, budget, lifestyle, preferences, loca
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO GENERATE WEBSITE REDESIGN ******
 function generateWebsiteredesign(organization, goal1, goal2, goal3, keyword1, language, tone, writingStyle) {
@@ -5624,7 +5469,6 @@ function generateWebsiteredesign(organization, goal1, goal2, goal3, keyword1, la
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO SHOW FANCY TITLES SIDEBAR ******
 function showFancytitlesSidebar() {
@@ -5675,7 +5519,6 @@ function generateFancytitles(numberoftitles, keywords, language, tone, writingSt
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO GENERATE MIDJOURNEY PROMPTS ******
 function generateMidjourneyprompts(numberofprompts, keyword1, language, tone, writingStyle) {
@@ -5719,7 +5562,6 @@ function generateMidjourneyprompts(numberofprompts, keyword1, language, tone, wr
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO SHOW PASSWORD GENERATOR SIDEBAR ******
 function showPasswordgenSidebar() {
@@ -5770,7 +5612,6 @@ function generatePasswordgen(length, capitalized, lowercase, numbers, special, i
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO SHOW DOMAIN NAME GENERATOR SIDEBAR ******
 function showDomainnamesSidebar() {
@@ -5821,7 +5662,6 @@ function generateDomainnames(numberofdomains, company, keywords, language, tone,
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO SHOW SOCIAL MEDIA INFLUENCER SIDEBAR ******
 function showSocialmediainfluencerSidebar() {
@@ -5872,7 +5712,6 @@ function generateSocialmediainfluencer(niche, language, tone, writingStyle) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO SHOW SOCIAL MEDIA PLANNER SIDEBAR ******
 function showSocialmediaplannerSidebar() {
@@ -5923,7 +5762,6 @@ function generateSocialmediaplanner(niche, language, tone, writingStyle) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO GENERATE PERSONAL SHOPPER SUGGESTIONS ******
 function generatePersonalshopper(budget, preferences, numberofitems, keyword1, minage, maxage, language, tone, writingStyle) {
@@ -5967,7 +5805,6 @@ function generatePersonalshopper(budget, preferences, numberofitems, keyword1, m
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO SHOW FOOD CRITIC SIDEBAR ******
 function showFoodcriticSidebar() {
@@ -6018,7 +5855,6 @@ function generateFoodcritic(restaurant, dish, liked, disliked, language, tone, w
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO GENERATE SVG DESIGNER CODE ******
 function generateSvgdesigner(imageDescription) {
@@ -6062,7 +5898,6 @@ function generateSvgdesigner(imageDescription) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO SHOW IT EXPERT SIDEBAR ******
 function showItexpertSidebar() {
@@ -6113,7 +5948,6 @@ function generateItexpert(problem, keyword1, language, tone, writingStyle) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO SHOW FULL STACK DEVELOPER SIDEBAR ******
 function showFullstackdevSidebar() {
@@ -6164,7 +5998,6 @@ function generateFullstackdev(requirements, framework, keyword1, language, tone,
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO GENERATE REGEX EXPRESSIONS ******
 function generateRegexgen(keyword1) {
@@ -6208,7 +6041,6 @@ function generateRegexgen(keyword1) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO SHOW EMOJI TRANSLATOR SIDEBAR ******
 function showEmojitranslationsSidebar() {
@@ -6259,7 +6091,6 @@ function generateEmojitranslations(sentence) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 
 
@@ -6312,7 +6143,6 @@ function generateFrontenddev(projectDetails, tools, keyword1, language, tone, wr
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO SHOW STARTUP IDEA GENERATOR SIDEBAR ******
 function showStartupgenSidebar() {
@@ -6363,7 +6193,6 @@ function generateStartupgen(wishes, keyword1) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO GENERATE TITLES FOR WRITTEN WORK ******
 function generateTitlegenforwrittenwork(numberoftitles, topic, keywords, language, tone, writingStyle) {
@@ -6407,7 +6236,6 @@ function generateTitlegenforwrittenwork(numberoftitles, topic, keywords, languag
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 
 
@@ -6461,7 +6289,6 @@ function generateLinkedinmetadescription(keyword1, language, tone, writingStyle)
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 
 // ****** FUNCTION TO SHOW COMPARE PRODUCTS SIDEBAR ******
@@ -6513,7 +6340,6 @@ function generateCompareproducts(product1, product2, language, tone, writingStyl
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 
 // ****** FUNCTION TO SHOW COMPARE PRODUCT FEATURES SIDEBAR ******
@@ -6565,7 +6391,6 @@ function generateComparefeaturesandbenefitsproducts(product1, product2, language
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 
 
@@ -6618,111 +6443,6 @@ function generateReviewstrandweakness(product1, product2, language, tone, writin
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
-
-// ****** END FUNCTION  ******
-
-// ****** FUNCTION TO SHOW COMPARE PRODUCT PROS AND CONS SIDEBAR ******
-function showcompareprosandconsproductsSidebar() {
-  var html = HtmlService.createHtmlOutputFromFile('compareprosandconsproducts_sidebar')
-    .setTitle('Compare Product Pros and Cons Generator');
-  DocumentApp.getUi().showSidebar(html);
-}
-
-// ****** FUNCTION TO GENERATE COMPARE PRODUCT PROS AND CONS ******
-function generatecompareprosandconsproducts(product1, product2, language, tone, writingStyle) {
-  var prompt = "Generate a list of pros and cons for these two products: " + product1 + " and " + product2 + ". Highlight the positive and negative aspects of each product. Write in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.slee";
-  
-  var temperature = 0.6;
-  var maxTokens = 2096;
-
-  const requestBody = {
-    model: model,
-    messages: [{ role: 'system', content: prompt }],
-    temperature: temperature,
-    max_tokens: maxTokens,
-  };
-
-  const requestOptions = {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: 'Bearer ' + apiKey,
-    },
-    payload: JSON.stringify(requestBody),
-  };
-
-  // Call the OpenAI API
-  const response = UrlFetchApp.fetch(
-    'https://api.openai.com/v1/chat/completions',
-    requestOptions
-  );
-
-  // Parse the response and get the generated text
-  var responseText = response.getContentText();
-  var json = JSON.parse(responseText);
-  var generatedText = json.choices[0].message.content.trim();
-
-  // Write the generated prompt to the current Google Document
-  var document = DocumentApp.getActiveDocument();
-  var body = document.getBody();
-  body.appendParagraph(generatedText);
-
-  return generatedText;
-}
-
-// ****** END FUNCTION  ******
-
-// ****** FUNCTION TO SHOW COMPARE PRODUCT PRICE AND VALUE SIDEBAR ******
-function showComparefeaturesandbudgetproductsSidebar() {
-  var html = HtmlService.createHtmlOutputFromFile('comparefeaturesandbudgetproducts_sidebar')
-    .setTitle('Compare Product Price and Value Generator');
-  DocumentApp.getUi().showSidebar(html);
-}
-
-// ****** FUNCTION TO GENERATE COMPARE PRODUCT PRICE AND VALUE ******
-function generateComparefeaturesandbudgetproducts(product1, product2, language, tone, writingstyle, minwords) {
-  var prompt = "Write a comparison of price and value for money for these two products: " + product1 + " and " + product2 + ". Assess the pricing and evaluate the value users can expect from each product. Write in " + language + " language, with a " + tone + " tone, and follow a " + writingstyle + " writing style. min " + minwords + "words longs.";
-  
-  var temperature = 0.6;
-  var maxTokens = 2096;
-
-  const requestBody = {
-    model: model,
-    messages: [{ role: 'system', content: prompt }],
-    temperature: temperature,
-    max_tokens: maxTokens,
-  };
-
-  const requestOptions = {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: 'Bearer ' + apiKey,
-    },
-    payload: JSON.stringify(requestBody),
-  };
-
-  // Call the OpenAI API
-  const response = UrlFetchApp.fetch(
-    'https://api.openai.com/v1/chat/completions',
-    requestOptions
-  );
-
-  // Parse the response and get the generated text
-  var responseText = response.getContentText();
-  var json = JSON.parse(responseText);
-  var generatedText = json.choices[0].message.content.trim();
-
-  // Write the generated prompt to the current Google Document
-  var document = DocumentApp.getActiveDocument();
-  var body = document.getBody();
-  body.appendParagraph(generatedText);
-
-  return generatedText;
-}
-
-// ****** END FUNCTION  ******
 
 
 // ****** FUNCTION TO SHOW COMPARE PRODUCT PROS AND CONS SIDEBAR ******
@@ -6774,7 +6494,6 @@ function generatecompareprosandconsproducts(product1, product2, language, tone, 
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO SHOW COMPARE PRODUCT PRICE AND VALUE SIDEBAR ******
 function showComparefeaturesandbudgetproductsSidebar() {
@@ -6825,7 +6544,107 @@ function generateComparefeaturesandbudgetproducts(product1, product2, language, 
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
+
+
+// ****** FUNCTION TO SHOW COMPARE PRODUCT PROS AND CONS SIDEBAR ******
+function showcompareprosandconsproductsSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('compareprosandconsproducts_sidebar')
+    .setTitle('Compare Product Pros and Cons Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE COMPARE PRODUCT PROS AND CONS ******
+function generatecompareprosandconsproducts(product1, product2, language, tone, writingStyle) {
+  var prompt = "Generate a list of pros and cons for these two products: " + product1 + " and " + product2 + ". Highlight the positive and negative aspects of each product. Write in " + language + " language, with a " + tone + " tone, and follow a " + writingStyle + " writing style.slee";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
+
+// ****** FUNCTION TO SHOW COMPARE PRODUCT PRICE AND VALUE SIDEBAR ******
+function showComparefeaturesandbudgetproductsSidebar() {
+  var html = HtmlService.createHtmlOutputFromFile('comparefeaturesandbudgetproducts_sidebar')
+    .setTitle('Compare Product Price and Value Generator');
+  DocumentApp.getUi().showSidebar(html);
+}
+
+// ****** FUNCTION TO GENERATE COMPARE PRODUCT PRICE AND VALUE ******
+function generateComparefeaturesandbudgetproducts(product1, product2, language, tone, writingstyle, minwords) {
+  var prompt = "Write a comparison of price and value for money for these two products: " + product1 + " and " + product2 + ". Assess the pricing and evaluate the value users can expect from each product. Write in " + language + " language, with a " + tone + " tone, and follow a " + writingstyle + " writing style. min " + minwords + "words longs.";
+  
+  var temperature = 0.6;
+  var maxTokens = 2096;
+
+  const requestBody = {
+    model: model,
+    messages: [{ role: 'system', content: prompt }],
+    temperature: temperature,
+    max_tokens: maxTokens,
+  };
+
+  const requestOptions = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: 'Bearer ' + apiKey,
+    },
+    payload: JSON.stringify(requestBody),
+  };
+
+  // Call the OpenAI API
+  const response = UrlFetchApp.fetch(
+    'https://api.openai.com/v1/chat/completions',
+    requestOptions
+  );
+
+  // Parse the response and get the generated text
+  var responseText = response.getContentText();
+  var json = JSON.parse(responseText);
+  var generatedText = json.choices[0].message.content.trim();
+
+  // Write the generated prompt to the current Google Document
+  var document = DocumentApp.getActiveDocument();
+  var body = document.getBody();
+  body.appendParagraph(generatedText);
+
+  return generatedText;
+}
+
 
 // ****** FUNCTION TO SHOW COMPARE PRODUCT REVIEWS AND RATINGS SIDEBAR ******
 function showCompareproductsandreviewSidebar() {
@@ -6876,7 +6695,6 @@ function generateCompareproductsandreview(product1, product2, language, tone, wr
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO SHOW COMPARE PRODUCT DESIGN AND AESTHETICS SIDEBAR ******
 function showComparedesignandaestheticsproductsSidebar() {
@@ -6927,7 +6745,6 @@ function generateComparedesignandaestheticsproducts(product1, product2, language
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 
 // ****** FUNCTION TO SHOW COMPARE PRODUCT DURABILITY AND LIFESPAN SIDEBAR ******
@@ -6979,7 +6796,6 @@ function generateComparedurabilityandlifespan(product1, product2, language, tone
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO SHOW COMPARE PRODUCT PERFORMANCE AND FUNCTIONALITY SIDEBAR ******
 function showCompareperformanceandfunctionSidebar() {
@@ -7030,7 +6846,6 @@ function generateCompareperformanceandfunction(product1, product2, language, ton
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO SHOW COMPARE COMPANY POLICIES AND CUSTOMER SUPPORT SIDEBAR ******
 function showComparepoliciesandcustomersupportSidebar() {
@@ -7081,7 +6896,6 @@ function generateComparepoliciesandcustomersupport(product1, product2, language,
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO SHOW WEBSITE HEADER 1 SIDEBAR ******
 function showHeadersoneSidebar() {
@@ -7132,7 +6946,6 @@ function generateHeadersone(numberofheaders, topic, language, tone, format) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO SHOW WEBSITE HEADER 2 SIDEBAR ******
 function showHeaderstwoSidebar() {
@@ -7183,7 +6996,6 @@ function generateHeaderstwo(numberofheaders, topic, language, tone, format) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO SHOW WEBSITE HEADER 3 SIDEBAR ******
 function showHeadersthreeSidebar() {
@@ -7234,7 +7046,6 @@ function generateHeadersthree(numberofheaders, topic, language, tone, format) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 
 // ****** FUNCTION TO SHOW WEBSITE SUBHEADERS SIDEBAR ******
@@ -7286,7 +7097,6 @@ function generateSubheaders(topic, language, tone, format) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 
 
@@ -7340,7 +7150,6 @@ function generateChapterorsectiontitlesintopic(numberofheaders, topic, language,
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 
 
@@ -7394,7 +7203,6 @@ function generateHeadersquestionstopic(numberofheaders, topic, language, tone, f
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 
 
@@ -7450,7 +7258,6 @@ function generateHeaderfactorstat(numberofheaders, topic, language, tone, format
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 
 // ****** FUNCTION TO SHOW HEADERS WITH LISTS OR NUMBERS SIDEBAR ******
@@ -7502,7 +7309,6 @@ function generateHeaderslistornumber(headernumber, topic, language) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 
 // ****** FUNCTION TO SHOW THUMBNAIL DESIGNER SIDEBAR ******
@@ -7554,7 +7360,6 @@ function generateThumbnaildesigner(title) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 
 // ****** FUNCTION TO SHOW CONTENT OUTLINE GENERATOR SIDEBAR ******
@@ -7606,7 +7411,6 @@ function generateContentoutlinegen(language, tone, title) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO SHOW YOUTUBE TO BLOG SIDEBAR ******
 function showYoutubetoblogSidebar() {
@@ -7657,7 +7461,6 @@ function generateYoutubetoblog(transcript, language, tone) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 
 // ****** FUNCTION TO SHOW PROOFREADING SIDEBAR ******
@@ -7709,7 +7512,6 @@ function generateProofreading(article) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO SHOW PROMOTIONAL EMAIL GENERATOR SIDEBAR ******
 function showPromoemailmarketinggenSidebar() {
@@ -7761,7 +7563,6 @@ function generatePromoemailmarketinggen(blogtitle, benefits, features) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 
 // ****** FUNCTION TO SHOW BETTER GOOGLE ADS GENERATOR SIDEBAR ******
@@ -7819,7 +7620,6 @@ function generateBetterGoogleAds(language, service, region, contact) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ****** FUNCTION TO SHOW PRODUCT DESCRIPTION FROM LIST SIDEBAR ******
 function showProductdescriptionfromlistSidebar() {
@@ -7878,7 +7678,6 @@ function generateProductdescriptionfromlist(role, language, product1, product2, 
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // ******  FUNCTION TO SHOW HASHTAGS GENERATOR SIDEBAR ******
 function showHashtagmakerSidebar() {
@@ -7926,13 +7725,6 @@ var maxTokens = 2060;
   body.appendParagraph(generatedText);
 }
 
-// Add the following function to handle the success response from the client-side
-function handleGeneratedPrompt(generatedText) {
-  var document = DocumentApp.getActiveDocument();
-  var body = document.getBody();
-  body.appendParagraph(generatedText);
-}
-// END PROMPT //
 
 
 
@@ -7985,13 +7777,11 @@ function generateUniquessocialmediaposts(keyword1, keyword2, keyword3) {
   body.appendParagraph(generatedText);
 }
 
-// Add the following function to handle the success response from the client-side
 function handleGeneratedPrompt(generatedText) {
   var document = DocumentApp.getActiveDocument();
   var body = document.getBody();
   body.appendParagraph(generatedText);
 }
-// END PROMPT //
 }
 
 
@@ -8044,7 +7834,6 @@ function generateDescriptiveBlogTitles(numberoftitles, keywords, topic) {
   body.appendParagraph(generatedText);
 }
 
-// ****** END FUNCTION  ******
 
 
 // SHOW RESOURCE FOR SUBJECT SIDEBAR //
@@ -8095,7 +7884,6 @@ function generateResourcesonsubject(numberofresources, topic, keywords) {
   body.appendParagraph(generatedText);
 }
 
-// ****** END FUNCTION  ******
 
 // SHOW TIPS FOR SUBJECT SIDEBAR //
 function showTipsonsubjectSidebar() {
@@ -8145,7 +7933,6 @@ function generateTipsonsubject(numberofresources, topic, keywords) {
   body.appendParagraph(generatedText);
 }
 
-// ****** END FUNCTION  ******
 
 // SHOW TECH WRITER SIDEBAR //
 function showTechwriterSidebar() {
@@ -8196,7 +7983,6 @@ function generateTechwriter(appFunctionality, language, tone, writingStyle) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // SHOW TECH REVIEWER SIDEBAR //
 function showTechreviewsSidebar() {
@@ -8247,7 +8033,6 @@ function generateTechreviews(technology, language, tone, writingStyle, benefits,
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // SHOW PERSONAL CHEF SIDEBAR //
 function showPersonalchefSidebar() {
@@ -8298,7 +8083,6 @@ function generatePersonalchef(dietaryPreferences, allergies, language, tone, wri
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 
 
@@ -8352,7 +8136,6 @@ function generateRewritemoreconcise(text, wordCount, tone, style, language) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // SHOW Re-write To Improve Flow and Coherence //
 function showRewriteflowSidebar() {
@@ -8403,7 +8186,6 @@ function generateRewriteflow(text, tone, language) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // SHOW Re-write To Be More Engaging //
 function showRewriteengagingSidebar() {
@@ -8454,7 +8236,6 @@ function generateRewriteengaging(text, tone, language) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 
 // SHOW Re-write To Be More Persuasive //
@@ -8506,7 +8287,6 @@ function generateRewritepersuasive(text, audience, style, language) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // SHOW Re-write To Be More Formal //
 function showRewriteformalSidebar() {
@@ -8557,7 +8337,6 @@ function generateRewriteformal(text,context, tone, language) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // SHOW Re-write To Be More Informal //
 function showRewriteinformalSidebar() {
@@ -8608,7 +8387,6 @@ function generateRewriteinformal(text, style, tone, language) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // SHOW Re-write To Be More Detailed //
 function showRewritemoredetailedSidebar() {
@@ -8659,7 +8437,6 @@ function generateRewritemoredetailed(text, detailType, tone, language) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // SHOW Re-write To Remove Unnecessary Words //
 function showRewriteremovewordsSidebar() {
@@ -8710,7 +8487,6 @@ function generateRewriteremovewords(text, tone, language) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 
 // SHOW Re-write To Change the Tone //
@@ -8762,7 +8538,6 @@ function generateRewritechangetone(text,tone, language) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // SHOW Re-write To Be More Accurate //
 function showRewritemoreaccurateSidebar() {
@@ -8813,7 +8588,6 @@ function generateRewritemoreaccurate(text,language) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // SHOW Re-write To use more synonyms //
 function showRewriteusingsynsSidebar() {
@@ -8864,7 +8638,6 @@ function generateRewriteusingsyns(text, language) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // SHOW Re-write To Change the Flow or Focus //
 function showRewritefocusorflowSidebar() {
@@ -8915,7 +8688,6 @@ function generateRewritefocusorflow(text, goal, language) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
 
 // SHOW Re-write This Paragraph, Focus on Clarity & Brevity //
 function showRewriteclaritySidebar() {
@@ -8966,4 +8738,3 @@ function generateRewriteclarity(paragraph, language) {
   return generatedText;
 }
 
-// ****** END FUNCTION  ******
